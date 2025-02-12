@@ -4,20 +4,31 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import '@fontsource/nunito/700.css'
 
-import { ThemeProvider } from '@emotion/react'
-import { mainTheme } from './theme'
-import { TextField } from '@mui/material'
+// import { Chip } from '@mui/material'
+import CustomThemeProvider from './providers/CustomThemeProvider'
+import { useState } from 'react'
+
+import HomeIcon from '@mui/icons-material/Home'
+import ChipComponent from '@shared/ui/chipComponent/ChipComponent'
 
 function App() {
+    const [isClicked, setIsClicked] = useState(false)
+
+    const toggleChipClick = () => {
+        setIsClicked((isClicked) => !isClicked)
+    }
+
     return (
-        <ThemeProvider theme={mainTheme}>
-            <TextField
-                fullWidth
-                variant="outlined"
-                // multiline
-                // placeholder="Название"
-            ></TextField>
-        </ThemeProvider>
+        <CustomThemeProvider>
+            <ChipComponent
+                label="some"
+                icon={<HomeIcon />}
+                isActive={isClicked}
+                activeColor={'#da0f13'}
+                onClick={toggleChipClick}
+                onDelete={isClicked ? toggleChipClick : undefined}
+            ></ChipComponent>
+        </CustomThemeProvider>
     )
 }
 
