@@ -1,0 +1,2 @@
+export const HABIT_TRACKER_WIDTH = 101
+export const HABIT_TRACKER_HEIGHT = 101

@@ -25,7 +25,10 @@
         "baseUrl": ".",
         "paths": {
             "@assets/*": ["src/shared/assets/*"],
-            "@shared/*": ["src/shared/*"]
+            "@shared/*": ["src/shared/*"],
+            "@entities/*": ["src/entities/*"],
+            "@features/*": ["src/features/*"],
+            "@widgets/*": ["src/widgets/*"]
         }
     },
     "include": ["src"]

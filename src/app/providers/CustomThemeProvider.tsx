@@ -1,6 +1,6 @@
 import { ThemeProvider } from '@mui/material'
 import { ReactNode } from 'react'
-import { mainTheme } from '@shared/config/theme'
+import { mainTheme } from '@shared/config'
 
 interface IProps {
     children: ReactNode
