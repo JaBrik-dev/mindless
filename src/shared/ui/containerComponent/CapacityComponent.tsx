@@ -11,7 +11,7 @@ interface IProps {
     values: ITracker[]
 }
 
-function ContainerComponent({ values }: IProps) {
+function CapacityElement({ values }: IProps) {
     const trackers = values.map(({ color, value }, i) => {
         function isValueInRange(value: number) {
             return checkNumberRange(value, 0, 100)
@@ -45,4 +45,4 @@ function ContainerComponent({ values }: IProps) {
     )
 }
 
-export default ContainerComponent
+export default CapacityElement

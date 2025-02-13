@@ -1,11 +1,11 @@
 import GaugeComponent from './gaugeComponent/GaugeComponent'
 import ChipButtonComponent from './chipButtonComponent/ChipButtonComponent'
 import CounterComponent from './counterComponent/CounterComponent'
-import ContainerComponent from './containerComponent/ContainerComponent'
+import CapacityElement from './containerComponent/CapacityComponent'
 
 export {
     GaugeComponent,
     ChipButtonComponent,
     CounterComponent,
-    ContainerComponent,
+    CapacityElement as ContainerComponent,
 }
