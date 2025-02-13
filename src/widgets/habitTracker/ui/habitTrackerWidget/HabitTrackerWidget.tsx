@@ -38,7 +38,7 @@ function HabitTrackerWidget({ habitId }: IProps) {
     }
 
     return (
-        <Box width={HABIT_TRACKER_WIDTH} height={HABIT_TRACKER_HEIGHT}>
+        <Box width={HABIT_TRACKER_WIDTH}>
             <HabitProgressComponent
                 width={HABIT_TRACKER_WIDTH}
                 height={HABIT_TRACKER_HEIGHT}
