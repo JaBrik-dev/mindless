@@ -1,7 +1,8 @@
 import { habitsApi } from '../api'
 
-import { IInitialHabitSliceState } from './types'
-import { StateMachineStatuses } from '@shared/api/types'
+import IInitialHabitSliceState from './IInitialHabitSliceState.interface'
+
+import { StateMachineStatuses } from '@shared/model'
 
 import { createSlice } from '@reduxjs/toolkit'
 

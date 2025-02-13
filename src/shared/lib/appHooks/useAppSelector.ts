@@ -1,4 +1,4 @@
-import { RootState } from '@shared/config/redux/types'
+import { RootState } from '@shared/model'
 
 import { useSelector } from 'react-redux'
 

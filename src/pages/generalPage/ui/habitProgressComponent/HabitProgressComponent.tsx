@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import { GaugeComponent } from '@shared/ui'
 
-import { IHabit } from '@entities/habit/api/types'
+import { IHabit } from '@entities/habit/model'
 
 interface IProps {
     habit: IHabit

@@ -1,6 +1,6 @@
-import { StateMachineStatuses } from '@shared/api/types'
+import { StateMachineStatuses } from '@shared/model'
 
-import { IHabit } from '@entities/habit/api/types'
+import IHabit from './IHabit.interface'
 
 interface IInitialHabitSliceState {
     habits: IHabit[]

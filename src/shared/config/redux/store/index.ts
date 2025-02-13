@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 
-import habits from '@entities/habit/model/habitsSlice'
+import { habits } from '@entities/habit/model'
 
 const store = configureStore({
     reducer: habits,

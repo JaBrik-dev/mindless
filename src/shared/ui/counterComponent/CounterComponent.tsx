@@ -2,7 +2,7 @@ import { Box, IconButton, Typography } from '@mui/material'
 
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import { CounterSizes, ICounterProps } from '@shared/ui/types'
+import { CounterSizes, ICounterProps } from '@shared/model'
 
 const sizes = {
     [CounterSizes.Medium]: 16,

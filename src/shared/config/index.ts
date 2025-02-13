@@ -1,5 +1,5 @@
-import mainTheme from '@shared/config/theme/mainTheme'
-import backendBaseUrl from '@shared/config/backend'
+import mainTheme from './theme/mainTheme'
+import backendBaseUrl from './backend'
 import store from './redux/store'
 
 export { mainTheme, backendBaseUrl, store }

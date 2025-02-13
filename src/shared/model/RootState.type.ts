@@ -1,4 +1,4 @@
-import store from '../store'
+import store from '../config/redux/store'
 
 type RootState = ReturnType<typeof store.getState>
 

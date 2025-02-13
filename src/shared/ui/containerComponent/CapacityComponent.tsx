@@ -1,4 +1,4 @@
-import { checkNumberRange } from '@shared/lib/typeGuards'
+import { numberUtilities } from '@shared/lib'
 
 import { VolumeSliderElement, VolumeTracker } from './styles'
 
@@ -14,7 +14,7 @@ interface IProps {
 function CapacityElement({ values }: IProps) {
     const trackers = values.map(({ color, value }, i) => {
         function isValueInRange(value: number) {
-            return checkNumberRange(value, 0, 100)
+            return numberUtilities.checkNumberRange(value, 0, 100)
         }
 
         const prevTracker = values[i - 1]

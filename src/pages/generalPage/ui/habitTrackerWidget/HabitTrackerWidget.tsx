@@ -1,15 +1,16 @@
-import { HabitProgressComponent } from '@features/habitProgress/ui'
-import { HabitTracker } from '@features/trackHabit/ui'
+import { useState } from 'react'
+
+import HabitProgressComponent from '../habitProgressComponent/HabitProgressComponent'
+import HabitTracker from '../habitTracker/HabitTracker'
 
 import OpacityIcon from '@mui/icons-material/Opacity'
 
 import { Box } from '@mui/material'
 
 import {
-    HABIT_TRACKER_WIDTH,
     HABIT_TRACKER_HEIGHT,
-} from '@widgets/habitTracker/model/constants'
-import { useState } from 'react'
+    HABIT_TRACKER_WIDTH,
+} from '@pages/generalPage/model'
 
 interface IProps {
     habitId: string

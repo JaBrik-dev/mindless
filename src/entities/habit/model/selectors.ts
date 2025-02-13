@@ -1,4 +1,4 @@
-import { RootState } from '@shared/config/redux/types'
+import { RootState } from '@shared/model'
 
 export function getHabits(state: RootState) {
     const habits = state.habits
