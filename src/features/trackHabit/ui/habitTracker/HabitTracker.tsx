@@ -3,17 +3,13 @@ import { Box, IconButton, Typography } from '@mui/material'
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 
-import { IHabit } from '@entities/habit/api/types'
-
 interface IProps {
-    habit: IHabit
+    count: number
     onMinusCount?: (count: number) => void
     onPlusCount?: (count: number) => void
 }
 
-function HabitTracker({ habit, onMinusCount, onPlusCount }: IProps) {
-    const { currentCount } = habit
-
+function HabitTracker({ count, onMinusCount, onPlusCount }: IProps) {
     return (
         <Box
             sx={{
@@ -26,18 +22,18 @@ function HabitTracker({ habit, onMinusCount, onPlusCount }: IProps) {
                 color="secondary"
                 onClick={() => {
                     if (onMinusCount) {
-                        onMinusCount(currentCount)
+                        onMinusCount(count)
                     }
                 }}
             >
                 <RemoveCircleOutlineIcon />
             </IconButton>
-            <Typography>{currentCount}</Typography>
+            <Typography>{count}</Typography>
             <IconButton
                 color="secondary"
                 onClick={() => {
                     if (onPlusCount) {
-                        onPlusCount(currentCount)
+                        onPlusCount(count)
                     }
                 }}
             >

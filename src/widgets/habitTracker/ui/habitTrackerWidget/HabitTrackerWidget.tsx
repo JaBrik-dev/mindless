@@ -47,7 +47,7 @@ function HabitTrackerWidget({ habitId }: IProps) {
             <HabitTracker
                 onPlusCount={onAddHabit}
                 onMinusCount={onDeleteHabit}
-                habit={habit}
+                count={habit.currentCount}
             />
         </Box>
     )
