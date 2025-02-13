@@ -4,13 +4,13 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import '@fontsource/nunito/700.css'
 
-import { HabitTrackerWidget } from '@widgets/habitTracker/ui'
 import GeneralProvider from './providers/GeneralProvider'
+import { EmotionContainerComponent } from '@features/emotionContainer/ui'
 
 function App() {
     return (
         <GeneralProvider>
-            <HabitTrackerWidget habitId="1" />
+            <EmotionContainerComponent />
         </GeneralProvider>
     )
 }

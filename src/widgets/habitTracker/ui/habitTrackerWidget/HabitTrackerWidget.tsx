@@ -27,27 +27,25 @@ const habitObj = {
 function HabitTrackerWidget({ habitId }: IProps) {
     const [habit, setHabit] = useState(habitObj)
 
-    console.log(habitId)
-
-    const onDeleteHabit = (count: number) => {
-        setHabit((habit) => ({ ...habit, currentCount: count - 1 }))
-    }
-
-    const onAddHabit = (count: number) => {
-        setHabit((habit) => ({ ...habit, currentCount: count + 1 }))
-    }
-
     return (
-        <Box width={HABIT_TRACKER_WIDTH}>
+        <Box
+            sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+            }}
+            width={HABIT_TRACKER_WIDTH}
+        >
             <HabitProgressComponent
                 width={HABIT_TRACKER_WIDTH}
                 height={HABIT_TRACKER_HEIGHT}
                 habit={habit}
             />
             <HabitTracker
-                onPlusCount={onAddHabit}
-                onMinusCount={onDeleteHabit}
-                count={habit.currentCount}
+                sx={{
+                    marginTop: '-10px',
+                }}
+                habitId={habitId}
             />
         </Box>
     )

@@ -23,6 +23,8 @@ function HabitProgressComponent({ habit, width, height }: IProps) {
                 transformText="translate(0px, 13%)"
                 value={habit.percentage}
                 fillColor={habit.color}
+                width={width}
+                height={height}
             />
             <Box
                 sx={{
@@ -32,6 +34,9 @@ function HabitProgressComponent({ habit, width, height }: IProps) {
                     transform: 'translate(-50%, -50%)',
                     color: habit.color,
                     fontSize: width ? Math.floor(width / 4) : null,
+                    '& > svg': {
+                        fontSize: 'inherit',
+                    },
                 }}
             >
                 {habit.icon}
