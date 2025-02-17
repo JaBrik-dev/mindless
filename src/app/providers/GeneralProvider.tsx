@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 
 import CustomThemeProvider from './CustomThemeProvider'
 import ReduxProvider from './ReduxProvider'
+import LocaleProvider from './LocaleProvider'
 
 interface IProps {
     children: ReactNode
@@ -10,7 +11,9 @@ interface IProps {
 function GeneralProvider({ children }: IProps) {
     return (
         <CustomThemeProvider>
-            <ReduxProvider>{children}</ReduxProvider>
+            <LocaleProvider>
+                <ReduxProvider>{children}</ReduxProvider>
+            </LocaleProvider>
         </CustomThemeProvider>
     )
 }

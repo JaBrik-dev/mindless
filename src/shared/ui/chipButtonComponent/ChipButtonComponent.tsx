@@ -1,4 +1,4 @@
-import { alpha, Chip, ChipProps, useTheme } from '@mui/material'
+import { Chip, ChipProps, useTheme } from '@mui/material'
 import { useMemo } from 'react'
 
 interface IProps extends ChipProps {
@@ -17,17 +17,6 @@ function ChipComponent({ activeColor, isActive, sx, ...props }: IProps) {
         return null
     }, [activeColor, theme])
 
-    const gradientColor = useMemo(() => {
-        if (activeColor) {
-            return `linear-gradient(0deg, ${alpha(activeColor, 1)} 24%, ${alpha(
-                activeColor,
-                0.5
-            )} 100%)`
-        }
-
-        return null
-    }, [activeColor])
-
     return (
         <Chip
             {...props}
@@ -37,8 +26,9 @@ function ChipComponent({ activeColor, isActive, sx, ...props }: IProps) {
                     ? {
                           ...sx,
                           '&.MuiChip-root': {
-                              background: gradientColor,
-                              color: contrastColor,
+                              //   background: `${gradientColor} !important`,
+                              background: `${activeColor} !important`,
+                              color: `${contrastColor} !important`,
                           },
                           '& .MuiChip-icon': {
                               color: contrastColor,

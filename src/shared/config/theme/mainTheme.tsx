@@ -8,7 +8,6 @@ const mainTheme = createTheme({
         primary: { main: '#FFF' },
         secondary: { main: '#000000', light: '#b576c4' },
         error: { main: '#da0f13' },
-
         text: { disabled: '#ececec' },
     },
     typography: {
@@ -20,6 +19,17 @@ const mainTheme = createTheme({
                 deleteIcon: <CloseIcon />,
             },
             styleOverrides: {
+                filled: ({ theme, ownerState }) => {
+                    let color = theme.palette.primary.main
+
+                    if (isKeyInObject(ownerState.color, theme.palette)) {
+                        color = theme.palette[ownerState.color].main
+                    }
+
+                    return {
+                        background: `${color} !important`,
+                    }
+                },
                 root: ({ ownerState, theme }) => {
                     let color = theme.palette.primary.main
                     const deleteIconColor = '#FFF'
@@ -30,53 +40,32 @@ const mainTheme = createTheme({
 
                     const contrastColor = theme.palette.getContrastText(color)
 
-                    const chipStyles = {
-                        filled: {
-                            '&.MuiChip-filled': {
-                                background: `linear-gradient(0deg, ${alpha(
-                                    color,
-                                    1
-                                )} 24%, ${alpha(color, 0.5)} 100%)`,
+                    return {
+                        '& .MuiChip-icon': {
+                            color: contrastColor,
+                        },
+                        '&.MuiChip-root': {
+                            borderRadius: '12px',
+                            fontWeight: 700,
+                            borderColor: 'transparent',
+                            boxShadow: `0px 0px 4px -2px #000000`,
+                            color: contrastColor,
+                            '&:hover': {
+                                backgroundColor: 'inherit',
                             },
                         },
-                        general: {
-                            '& .MuiChip-icon': {
-                                color: contrastColor,
-                            },
-                            '&.MuiChip-root': {
-                                borderRadius: '12px',
-                                fontWeight: 700,
-                                borderColor: 'transparent',
-                                boxShadow: `0px 0px 4px -2px #000000`,
-                                color: contrastColor,
-                                '&:hover': {
-                                    backgroundColor: 'inherit',
-                                },
-                            },
-                            '& .MuiChip-deleteIcon': {
+                        '& .MuiChip-deleteIcon': {
+                            color: deleteIconColor,
+                            position: 'absolute',
+                            top: '-10px',
+                            right: '-13px',
+                            '&:hover': {
                                 color: deleteIconColor,
-                                position: 'absolute',
-                                top: '-10px',
-                                right: '-13px',
-                                '&:hover': {
-                                    color: deleteIconColor,
-                                },
-                            },
-                            '& .MuiChip-label': {
-                                padding: '0px 12px',
                             },
                         },
-                    }
-
-                    const variant = ownerState.variant
-
-                    if (isKeyInObject(variant, chipStyles)) {
-                        return {
-                            ...chipStyles[variant],
-                            ...chipStyles.general,
-                        }
-                    } else {
-                        return chipStyles.general
+                        '& .MuiChip-label': {
+                            padding: '0px 12px',
+                        },
                     }
                 },
             },
