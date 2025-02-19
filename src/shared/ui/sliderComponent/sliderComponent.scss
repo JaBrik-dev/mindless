@@ -1,7 +1,10 @@
 .embla {
     position: relative;
     max-width: 250px;
-    margin: auto;
+    width: 70%;
+    // padding-right: 50px;
+    // padding-left: 50px;
+    // margin: auto;
     &__button {
         position: absolute !important;
         top: 50%;
@@ -13,10 +16,10 @@
             // font-size: 10px !important;
             // min-width: 36px !important;
             // height: 36px;
-            right: -50px;
+            right: 0;
         }
         &-left {
-            left: -50px;
+            left: 0;
         }
     }
     &__viewport {

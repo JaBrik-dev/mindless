@@ -7,27 +7,50 @@ import { SliderComponent } from '@shared/ui'
 import HabitTrackerWidget from '../habitTrackerWidget/HabitTrackerWidget'
 import AddButton from '@assets/icons/add-icon.svg?react'
 
+import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
+
 function GeneralPageComponent() {
     return (
         <>
-            <IconButton
+            <Box
                 sx={{
-                    position: 'absolute',
-                    left: '20px',
-                    top: '50px',
-                    fontSize: '36px',
+                    display: 'flex',
+                    width: '100%',
+                    justifyContent: 'space-around',
+                    alignItems: 'center',
                 }}
             >
-                <AddButton />
-            </IconButton>
-            <SliderComponent
-                slides={[
-                    <HabitTrackerWidget habitId="1" />,
-                    <HabitTrackerWidget habitId="1" />,
-                    <HabitTrackerWidget habitId="1" />,
-                    <HabitTrackerWidget habitId="1" />,
-                ]}
-            />
+                <IconButton
+                    sx={{
+                        // position: 'absolute',
+                        // left: '20px',
+                        // top: '50px',
+                        fontSize: '36px',
+                    }}
+                >
+                    <AddButton />
+                </IconButton>
+                <SliderComponent
+                    slides={[
+                        <HabitTrackerWidget habitId="1" />,
+                        <HabitTrackerWidget habitId="1" />,
+                        <HabitTrackerWidget habitId="1" />,
+                        <HabitTrackerWidget habitId="1" />,
+                    ]}
+                />
+                <Button
+                    variant="contained"
+                    sx={{
+                        fontSize: '20px !important',
+                        minWidth: '36px !important',
+                        height: '36px',
+                    }}
+                    color="secondary"
+                    disabled
+                >
+                    <RightArrow />
+                </Button>
+            </Box>
             <Button
                 sx={{
                     mt: '24px',

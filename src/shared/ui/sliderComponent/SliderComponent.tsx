@@ -2,13 +2,10 @@ import './sliderComponent.scss'
 
 import { useMemo, useState } from 'react'
 
-// import HabitTrackerWidget from '@pages/generalPage/ui/habitTrackerWidget/HabitTrackerWidget'
-
 import useEmblaCarousel from 'embla-carousel-react'
 
 import { Box, Button } from '@mui/material'
 
-import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
 import LeftArrow from '@assets/icons/slider-icons/chevron-left.svg?react'
 
 interface IProps {
@@ -20,22 +17,22 @@ interface IProps {
 function SliderComponent({ slides, slideSize, slideSpacing }: IProps) {
     const [emblaRef, emblaApi] = useEmblaCarousel({ slidesToScroll: 'auto' })
 
-    const [isCanScrollNext, setIsCanScrollNext] = useState(true)
+    // const [isCanScrollNext, setIsCanScrollNext] = useState(true)
     const [isCanScrollPrev, setIsCanScrollPrev] = useState(false)
 
     const checkSideScrolls = () => {
         if (!emblaApi) return
 
         setIsCanScrollPrev(emblaApi.canScrollPrev())
-        setIsCanScrollNext(emblaApi.canScrollNext())
+        // setIsCanScrollNext(emblaApi.canScrollNext())
     }
 
-    const handleNextSlide = () => {
-        if (!emblaApi) return
+    // const handleNextSlide = () => {
+    //     if (!emblaApi) return
 
-        emblaApi.scrollNext()
-        checkSideScrolls()
-    }
+    //     emblaApi.scrollNext()
+    //     checkSideScrolls()
+    // }
 
     const handlePrevSlide = () => {
         if (!emblaApi) return
@@ -57,7 +54,7 @@ function SliderComponent({ slides, slideSize, slideSpacing }: IProps) {
     return (
         <Box
             sx={{
-                '--slide-spacing': slideSpacing ?? '50px',
+                '--slide-spacing': slideSpacing ?? '45px',
                 '--slide-size': slideSize ?? '28%',
             }}
             className="embla"
@@ -75,7 +72,7 @@ function SliderComponent({ slides, slideSize, slideSpacing }: IProps) {
             <div className="embla__viewport" ref={emblaRef}>
                 <div className="embla__container">{items}</div>
             </div>
-            {isCanScrollNext ? (
+            {/* {isCanScrollNext ? (
                 <Button
                     variant="contained"
                     className="embla__button embla__button-right"
@@ -85,7 +82,7 @@ function SliderComponent({ slides, slideSize, slideSpacing }: IProps) {
                 >
                     <RightArrow />
                 </Button>
-            ) : null}
+            ) : null} */}
         </Box>
     )
 }
