@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 
-import { Box, Checkbox, Typography } from '@mui/material'
+import { Box, Checkbox, Typography, useTheme } from '@mui/material'
 
 import { ITask } from '@entities/task/model'
 
@@ -32,6 +32,8 @@ function TaskComponent({ task }: IProps) {
         setIsChecked((checked) => !checked)
     }, [])
 
+    const theme = useTheme()
+
     return (
         <TaskWrapper>
             <Box
@@ -44,7 +46,13 @@ function TaskComponent({ task }: IProps) {
                 <Typography fontSize={'0.625rem'} fontWeight={500}>
                     {dayjs(date).format('hh:mm')}
                 </Typography>
-                <RoundedButton isActive activeColor={category.color} disabled>
+                <RoundedButton
+                    isActive
+                    activeColor={
+                        isChecked ? theme.palette.text.disabled : category.color
+                    }
+                    disabled
+                >
                     {category.icon}
                 </RoundedButton>
                 <Box>
