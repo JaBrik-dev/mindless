@@ -21,7 +21,7 @@ const habitObj = {
     finalCount: 10,
     currentCount: 1,
     percentage: 10,
-    color: 'blue',
+    color: '#3997CA',
     icon: <OpacityIcon />,
 }
 

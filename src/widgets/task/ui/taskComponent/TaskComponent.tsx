@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import { Box, Checkbox, Typography } from '@mui/material'
 
@@ -16,13 +16,16 @@ import { RoundedButton } from '@shared/ui'
 
 interface IProps {
     task: ITask
+    handleDestroy: (taskId: string) => void
+    destroyTimeSec?: number
 }
 
-function TaskComponent({ task }: IProps) {
+function TaskComponent({ task, handleDestroy, destroyTimeSec = 0.5 }: IProps) {
     const { subtitle, title, category, isFavorite, date } = task
 
     const [isChecked, setIsChecked] = useState(false)
     const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
+    const [opacity, setOpacity] = useState<1 | 0>(1)
 
     const handleToggleFavorite = useCallback(() => {
         setIsFavoriteChecked((favorite) => !favorite)
@@ -32,8 +35,23 @@ function TaskComponent({ task }: IProps) {
         setIsChecked((checked) => !checked)
     }, [])
 
+    useEffect(() => {
+        if (isChecked) {
+            setOpacity(0)
+            setTimeout(() => {
+                handleDestroy(task.id)
+            }, 1000 * destroyTimeSec)
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isChecked])
+
     return (
-        <TaskWrapper>
+        <TaskWrapper
+            sx={{
+                opacity: opacity,
+                transition: `${destroyTimeSec}s opacity`,
+            }}
+        >
             <Box
                 sx={{
                     display: 'flex',
