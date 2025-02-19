@@ -1,22 +1,19 @@
-import { Chip, ChipProps, useTheme } from '@mui/material'
-import { useMemo } from 'react'
+import { Chip, ChipProps /* useTheme */ } from '@mui/material'
+// import { useMemo } from 'react'
 
 interface IProps extends ChipProps {
     activeColor?: string | null
     isActive?: boolean
+    contrastColor?: string
 }
 
-function ChipComponent({ activeColor, isActive, sx, ...props }: IProps) {
-    const theme = useTheme()
-
-    const contrastColor = useMemo(() => {
-        if (activeColor) {
-            return theme.palette.getContrastText(activeColor)
-        }
-
-        return null
-    }, [activeColor, theme])
-
+function ChipComponent({
+    activeColor,
+    isActive,
+    contrastColor,
+    sx,
+    ...props
+}: IProps) {
     return (
         <Chip
             {...props}

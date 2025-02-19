@@ -6,9 +6,9 @@ import CloseIcon from '@assets/icons/close-icon.svg?react'
 const mainTheme = createTheme({
     palette: {
         primary: { main: '#FFF' },
-        secondary: { main: '#000000', light: '#b576c4' },
+        secondary: { main: '#343333', light: '#b576c4', dark: '#ececec' },
         error: { main: '#da0f13' },
-        text: { disabled: '#ececec' },
+        text: { disabled: '#555555' },
     },
     typography: {
         fontFamily: ['Nunito', 'Roboto', 'Arial', 'sans-serif'].join(','),
@@ -143,23 +143,21 @@ const mainTheme = createTheme({
                         color = theme.palette[ownerState.color].light
                     }
 
+                    console.log(color)
+
                     const buttonStyles = {
                         contained: {
-                            '&.MuiButtonBase-root': {
-                                color: theme.palette.getContrastText(color),
-                                background: `linear-gradient(60deg, ${alpha(
-                                    '#4397CC',
-                                    1
-                                )} 6%, ${alpha(color, 1)} 63%)`,
-                            },
+                            color: theme.palette.getContrastText(color),
+                            background: `linear-gradient(60deg, ${alpha(
+                                '#4397CC',
+                                1
+                            )} 6%, ${alpha(color, 1)} 63%)`,
                         },
                         general: {
-                            '&.MuiButtonBase-root': {
-                                borderRadius: '12px',
-                                textTransform: 'initial',
-                                fontSize: '16px',
-                                padding: '16px 60px',
-                            },
+                            borderRadius: '12px',
+                            textTransform: 'initial',
+                            fontSize: '16px',
+                            padding: '10px 0px',
                         },
                     }
 
@@ -167,11 +165,15 @@ const mainTheme = createTheme({
 
                     if (isKeyInObject(variant, buttonStyles)) {
                         return {
-                            ...buttonStyles[variant],
-                            ...buttonStyles.general,
+                            '&.MuiButtonBase-root': {
+                                ...buttonStyles[variant],
+                                ...buttonStyles.general,
+                            },
                         }
                     } else {
-                        return buttonStyles.general
+                        return {
+                            '&.MuiButtonBase-root': buttonStyles.general,
+                        }
                     }
                 },
             },

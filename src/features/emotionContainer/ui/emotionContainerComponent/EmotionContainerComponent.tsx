@@ -42,7 +42,7 @@ function EmotionContainerComponent({ colors, value, ...props }: IProps) {
     return (
         <CapacityComponent
             {...props}
-            color={gradientColor ?? 'red'}
+            color={gradientColor ?? 'transparent'}
             value={volumeValue}
         />
     )

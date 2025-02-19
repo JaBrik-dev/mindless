@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from 'react'
 import CalendarDayComponent from '../calendarDayComponent/CalendarDayComponent'
 import { getDaysInMonth, setDate, startOfMonth, startOfWeek } from 'date-fns'
-import { CalendarWrapper, ColoredText, DaysWrapper } from './styles'
+import { ColoredText, DaysWrapper } from './styles'
 import { resetHours } from '@shared/lib/hours'
 import { getFirstDay } from '@features/calendar/lib/calendar'
-import { Typography } from '@mui/material'
+import { alpha, Box, Typography } from '@mui/material'
 import dayjs from 'dayjs'
-import { firstLetterToUppercase } from '@shared/lib/string'
+import { firstLetterToUppercase } from '@shared/lib/strings'
 
 interface IDay {
     color: string
@@ -18,9 +18,12 @@ interface IProps {
     disableSelect?: boolean
     selectedDays?: { [key: string]: IDay }
     activeColor?: string
+    contrastColor?: string
     onDateSelect?: (date: Date) => void
     toggleDay?: boolean
     startDay?: Date
+    nobg?: boolean
+    width?: string | number
 }
 
 const currDate = new Date()
@@ -31,9 +34,15 @@ function CalendarComponent({
     toggleDay = false,
     disableSelect = false,
     allowMultiplySelect = false,
-    activeColor = '#FF0000',
+    activeColor = `linear-gradient(60deg, ${alpha('#4397CC', 1)} 6%, ${alpha(
+        '#b576c4',
+        1
+    )} 63%)`,
+    contrastColor = '#FFF',
     onDateSelect,
+    nobg,
     startDay = currDate,
+    width,
 }: IProps) {
     const [month] = useState(startDay)
     const [selectedDates, setSelectedDates] = useState(
@@ -98,7 +107,9 @@ function CalendarComponent({
             return (
                 <CalendarDayComponent
                     key={dayNumber}
+                    nobg={nobg}
                     date={day}
+                    contrastColor={contrastColor}
                     isActive={selectedDay ? true : false}
                     activeColor={selectedDay ? selectedDay.color : undefined}
                     onSelectDate={handleSelectDate}
@@ -107,16 +118,36 @@ function CalendarComponent({
         })
 
         return daysItems
-    }, [isWeeklyCalendar, month, selectedDates, handleSelectDate])
+    }, [
+        isWeeklyCalendar,
+        month,
+        selectedDates,
+        nobg,
+        contrastColor,
+        handleSelectDate,
+    ])
 
     return (
-        <CalendarWrapper>
-            <Typography variant="h6">
+        <Box width={width ?? '100%'}>
+            <Typography
+                color="secondary"
+                letterSpacing={0}
+                fontWeight={700}
+                variant="h5"
+            >
                 {firstLetterToUppercase(dayjs(month).format('MMMM'))}{' '}
                 <ColoredText>{dayjs(month).format('YYYY')}</ColoredText> г.
             </Typography>
-            <DaysWrapper>{days}</DaysWrapper>
-        </CalendarWrapper>
+            <DaysWrapper
+                sx={{
+                    marginLeft: '-8px',
+                    mt: '20px',
+                    justifyContent: 'space-between',
+                }}
+            >
+                {days}
+            </DaysWrapper>
+        </Box>
     )
 }
 

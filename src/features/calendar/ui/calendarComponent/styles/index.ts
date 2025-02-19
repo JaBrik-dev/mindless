@@ -1,14 +1,10 @@
 import { alpha, Box, styled } from '@mui/material'
 
-export const CalendarWrapper = styled(Box)({
-    width: '500px',
-})
-
 export const DaysWrapper = styled(Box)({
     width: '100%',
     display: 'flex',
     flexWrap: 'wrap',
-    gap: '10px',
+    // gap: '10px',
 })
 
 export const ColoredText = styled('span')(({ theme }) => ({

@@ -1,0 +1,39 @@
+.embla {
+    position: relative;
+    max-width: 250px;
+    margin: auto;
+    &__button {
+        position: absolute !important;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 20px !important;
+        min-width: 36px !important;
+        height: 36px;
+        &-right {
+            // font-size: 10px !important;
+            // min-width: 36px !important;
+            // height: 36px;
+            right: -50px;
+        }
+        &-left {
+            left: -50px;
+        }
+    }
+    &__viewport {
+        overflow: hidden;
+    }
+    &__container {
+        display: flex;
+        touch-action: pan-y pinch-zoom;
+        margin-left: calc(var(--slide-spacing) * -1);
+    }
+    &__slide {
+        transform: translate3d(0, 0, 0);
+        flex: 0 0 var(--slide-size);
+        min-width: 0;
+        padding-left: var(--slide-spacing);
+        &:last-of-type {
+            padding-right: calc(var(--slide-spacing) / 2);
+        }
+    }
+}

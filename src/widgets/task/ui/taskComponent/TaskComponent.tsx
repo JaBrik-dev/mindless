@@ -1,0 +1,99 @@
+import { useCallback, useState } from 'react'
+
+import { Box, Checkbox, Typography } from '@mui/material'
+
+import { ITask } from '@entities/task/model'
+
+import dayjs from 'dayjs'
+
+import { TaskWrapper } from './styles'
+
+import StarIcon from '@assets/icons/star-icon.svg?react'
+import CheckedStarIcon from '@assets/icons/star-icon-filled.svg?react'
+import PrimaryCheckbox from '@assets/icons/primary-checkbox.svg?react'
+import PrimaryCheckboxChecked from '@assets/icons/primary-checkbox-filled.svg?react'
+import { RoundedButton } from '@shared/ui'
+
+interface IProps {
+    task: ITask
+}
+
+function TaskComponent({ task }: IProps) {
+    const { subtitle, title, category, isFavorite, date } = task
+
+    const [isChecked, setIsChecked] = useState(false)
+    const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
+
+    const handleToggleFavorite = useCallback(() => {
+        setIsFavoriteChecked((favorite) => !favorite)
+    }, [])
+
+    const handleToggleChecked = useCallback(() => {
+        setIsChecked((checked) => !checked)
+    }, [])
+
+    return (
+        <TaskWrapper>
+            <Box
+                sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                }}
+            >
+                <Typography fontSize={'0.625rem'} fontWeight={500}>
+                    {dayjs(date).format('hh:mm')}
+                </Typography>
+                <RoundedButton isActive activeColor={category.color} disabled>
+                    {category.icon}
+                </RoundedButton>
+                <Box>
+                    <Typography
+                        lineHeight={'1.1'}
+                        color={isChecked ? 'textDisabled' : 'secondary'}
+                        sx={
+                            isChecked
+                                ? {
+                                      textDecoration: 'line-through',
+                                      textDecorationThickness: '2px',
+                                  }
+                                : null
+                        }
+                        fontWeight={700}
+                        variant="h5"
+                    >
+                        {title}
+                    </Typography>
+                    <Typography
+                        fontWeight={500}
+                        color={isChecked ? 'textDisabled' : 'secondary'}
+                        fontSize={'0.625rem'}
+                    >
+                        {subtitle}
+                    </Typography>
+                </Box>
+            </Box>
+            <TaskWrapper>
+                <Checkbox
+                    icon={<StarIcon />}
+                    checked={isFavoriteChecked}
+                    onClick={handleToggleFavorite}
+                    checkedIcon={<CheckedStarIcon />}
+                />
+                <Checkbox
+                    icon={<PrimaryCheckbox />}
+                    sx={{
+                        '& > svg': {
+                            fontSize: '32px',
+                        },
+                    }}
+                    checked={isChecked}
+                    onClick={handleToggleChecked}
+                    checkedIcon={<PrimaryCheckboxChecked />}
+                />
+            </TaskWrapper>
+        </TaskWrapper>
+    )
+}
+
+export default TaskComponent

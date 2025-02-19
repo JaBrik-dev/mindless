@@ -26,7 +26,7 @@ const habitObj = {
 }
 
 function HabitTrackerWidget({ habitId }: IProps) {
-    const [habit, setHabit] = useState(habitObj)
+    const [habit] = useState(habitObj)
 
     return (
         <Box

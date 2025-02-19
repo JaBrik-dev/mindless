@@ -12,12 +12,31 @@ import GeneralProvider from './providers/GeneralProvider'
 // import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 // import { ChipButtonComponent } from '@shared/ui'
 // import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
-import { TaskComponent } from '@features/task/ui'
+// import { TaskComponent } from '@widgets/task/ui'
+// import { ITask } from '@entities/task/model'
+
+// import Icon from '@assets/icons/category-icons/briefcase.svg?react'
+// import { Box } from '@mui/material'
+import GeneralPageComponent from '@pages/generalPage/ui'
+
+// const task: ITask = {
+//     id: '1',
+//     date: new Date(),
+//     title: 'Сдать проект',
+//     subtitle: 'Написать реферат',
+//     isFavorite: true,
+//     category: {
+//         id: '1',
+//         name: 'work',
+//         color: '#FF8696',
+//         icon: <Icon />,
+//     },
+// }
 
 function App() {
     return (
         <GeneralProvider>
-            <TaskComponent />
+            <GeneralPageComponent />
         </GeneralProvider>
     )
 }

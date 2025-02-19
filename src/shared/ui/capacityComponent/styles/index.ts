@@ -1,10 +1,10 @@
 import { styled, Box } from '@mui/material'
 
-export const VolumeSliderElement = styled(Box)(({ theme }) => ({
+export const VolumeSliderElement = styled(Box)(() => ({
     touchAction: 'none',
     position: 'relative',
     outline: 'none',
-    backgroundColor: theme.palette.text.disabled,
+    boxShadow: `0px 0px 5px -3px #000000`,
     overflow: 'hidden',
     borderRadius: '12px',
     cursor: 'pointer',

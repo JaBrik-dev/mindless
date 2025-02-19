@@ -48,8 +48,6 @@ function GaugeComponent({
             sx={(theme) => {
                 const color = fillColor ?? theme.palette.secondary.main
 
-                console.log(sx)
-
                 return {
                     ...sx,
                     [`& .${gaugeClasses.valueText}`]: {
@@ -64,7 +62,7 @@ function GaugeComponent({
                         fill: color,
                     },
                     [`& .${gaugeClasses.referenceArc}`]: {
-                        fill: theme.palette.text.disabled,
+                        fill: theme.palette.secondary.dark,
                     },
                 }
             }}

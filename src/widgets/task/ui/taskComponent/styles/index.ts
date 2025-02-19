@@ -10,7 +10,8 @@ export const TaskCategory = styled(Box)({
     display: 'flex',
     borderRadius: '40px',
     alignItems: 'center',
-    width: '52px',
-    height: '52px',
+    minWidth: '68px',
+    minHeight: '68px',
+    fontSize: '40px',
     justifyContent: 'center',
 })

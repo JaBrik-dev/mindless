@@ -1,0 +1,28 @@
+<svg
+    width="1em"
+    height="1em"
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <path
+        d="M38 20.0001L20 20.0001M20 20.0001L2 20.0002M20 20.0001L20 2M20 20.0001V38"
+        stroke="url(#paint0_linear_37_4510)"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <defs>
+        <linearGradient
+            id="paint0_linear_37_4510"
+            x1="19.8062"
+            y1="38"
+            x2="20.1938"
+            y2="2"
+            gradientUnits="userSpaceOnUse"
+        >
+            <stop stop-color="#4397CC" />
+            <stop offset="1" stop-color="#C181D0" />
+        </linearGradient>
+    </defs>
+</svg>

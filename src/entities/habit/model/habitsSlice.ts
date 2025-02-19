@@ -1,15 +1,13 @@
-import { habitsApi } from '../api'
+import { fetchHabits } from '../api'
 
-import IInitialHabitSliceState from './IInitialHabitSliceState.interface'
-
-import { StateMachineStatuses } from '@shared/model'
+import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
 
 import { createSlice } from '@reduxjs/toolkit'
+import { getDefaultExtraReducers } from '@shared/lib/reduxSliceHelpers'
+import IHabit from './IHabit.interface'
 
-const { fetchHabits } = new habitsApi()
-
-const initialState: IInitialHabitSliceState = {
-    habits: [],
+const initialState: IDefaultInitialSliceState<IHabit[]> = {
+    data: [],
     status: StateMachineStatuses.Idle,
 }
 
@@ -18,17 +16,11 @@ const habitsSlice = createSlice({
     initialState,
     reducers: {},
     extraReducers: (builder) => {
-        builder
-            .addCase(fetchHabits.pending, (state) => {
-                state.status = StateMachineStatuses.Loading
-            })
-            .addCase(fetchHabits.fulfilled, (state, action) => {
-                state.habits = action.payload
-                state.status = StateMachineStatuses.Idle
-            })
-            .addCase(fetchHabits.rejected, (state) => {
-                state.status = StateMachineStatuses.Error
-            })
+        getDefaultExtraReducers<
+            typeof initialState,
+            IHabit[],
+            typeof fetchHabits
+        >(builder, fetchHabits)
     },
 })
 

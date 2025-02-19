@@ -4,15 +4,11 @@ import { baseApiInstance } from '@shared/api'
 
 import { habitsPath } from '@entities/habit/config'
 
-import { IHabit } from './types'
+import { IHabit } from '../model'
 
-class habitsApi {
-    api = baseApiInstance
+const api = baseApiInstance
 
-    fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
-        const response = await this.api.get<IHabit[]>(`${habitsPath}`)
-        return response.data
-    })
-}
-
-export default habitsApi
+export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
+    const response = await api.get<IHabit[]>(`${habitsPath}`)
+    return response.data
+})
