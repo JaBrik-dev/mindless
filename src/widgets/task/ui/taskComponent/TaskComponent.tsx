@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-import { Box, Checkbox, Typography, useTheme } from '@mui/material'
+import { Box, BoxProps, Checkbox, Typography, useTheme } from '@mui/material'
 
 import { ITask } from '@entities/task/model'
 
@@ -14,18 +14,22 @@ import PrimaryCheckbox from '@assets/icons/primary-checkbox.svg?react'
 import PrimaryCheckboxChecked from '@assets/icons/primary-checkbox-filled.svg?react'
 import { RoundedButton } from '@shared/ui'
 
-interface IProps {
+interface IProps extends BoxProps {
     task: ITask
     handleDestroy: (taskId: string) => void
     destroyTimeSec?: number
 }
 
-function TaskComponent({ task, handleDestroy, destroyTimeSec = 0.5 }: IProps) {
+function TaskComponent({
+    task,
+    handleDestroy,
+    destroyTimeSec = 0.5,
+    sx,
+}: IProps) {
     const { subtitle, title, category, isFavorite, date } = task
 
     const [isChecked, setIsChecked] = useState(false)
     const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
-    const [opacity, setOpacity] = useState<1 | 0>(1)
 
     const handleToggleFavorite = useCallback(() => {
         setIsFavoriteChecked((favorite) => !favorite)
@@ -39,19 +43,36 @@ function TaskComponent({ task, handleDestroy, destroyTimeSec = 0.5 }: IProps) {
 
     useEffect(() => {
         if (isChecked) {
-            setOpacity(0)
-            setTimeout(() => {
-                handleDestroy(task.id)
-            }, 1000 * destroyTimeSec)
+            handleDestroy(task.id)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isChecked])
 
     return (
         <TaskWrapper
+            initial={{ height: 'auto', opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{
+                opacity: 0,
+                height: 0,
+                margin: 0,
+                transition: {
+                    duration: destroyTimeSec,
+                    height: {
+                        delay: destroyTimeSec,
+                        duration: destroyTimeSec,
+                        ease: 'easeInOut',
+                    },
+                    margin: {
+                        delay: destroyTimeSec,
+                        duration: destroyTimeSec,
+                        ease: 'easeInOut',
+                    },
+                },
+            }}
+            transition={{ duration: destroyTimeSec }}
             sx={{
-                opacity: opacity,
-                transition: `${destroyTimeSec}s opacity`,
+                ...sx,
             }}
         >
             <Box

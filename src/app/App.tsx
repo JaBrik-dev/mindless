@@ -17,7 +17,8 @@ import GeneralProvider from './providers/GeneralProvider'
 
 // import Icon from '@assets/icons/category-icons/briefcase.svg?react'
 // import { Box } from '@mui/material'
-import GeneralPageComponent from '@pages/generalPage/ui'
+import GeneralPageComponent from '@pages/general/ui'
+import { TasksPageComponent } from '@pages/tasks/ui'
 
 // const task: ITask = {
 //     id: '1',
@@ -37,6 +38,7 @@ function App() {
     return (
         <GeneralProvider>
             <GeneralPageComponent />
+            {/* <TasksPageComponent /> */}
         </GeneralProvider>
     )
 }

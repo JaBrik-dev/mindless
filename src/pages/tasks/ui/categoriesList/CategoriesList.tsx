@@ -1,0 +1,101 @@
+import { ICategory } from '@entities/taskCategory/model'
+import Home from '@assets/icons/category-icons/briefcase.svg?react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ChipButtonComponent } from '@shared/ui'
+import { Box, BoxProps } from '@mui/material'
+
+interface IProps extends BoxProps {
+    onSelectCategory: (categoryId?: string) => void
+}
+
+const data: ICategory[] = [
+    {
+        id: '1',
+        name: 'Дом',
+        color: '#88A4C9',
+        icon: <Home />,
+    },
+    {
+        id: '2',
+        name: 'Работа',
+        color: '#88A4C9',
+        icon: <Home />,
+    },
+    {
+        id: '3',
+        name: 'Здоровье',
+        color: '#88A4C9',
+        icon: <Home />,
+    },
+]
+
+function CategoriesList({ onSelectCategory, sx, ...props }: IProps) {
+    const [categories, setCategories] = useState<
+        (ICategory & { isActive: boolean })[]
+    >([])
+
+    useEffect(() => {
+        const categoriesWithActiveProp = data.map((category) => ({
+            ...category,
+            isActive: false,
+        }))
+
+        setCategories(categoriesWithActiveProp)
+    }, [])
+
+    const handleDelete = useCallback(() => {
+        setCategories((categories) =>
+            categories.map(({ ...category }) => {
+                return { ...category, isActive: false }
+            })
+        )
+        onSelectCategory()
+    }, [onSelectCategory])
+
+    const handleSelect = useCallback(
+        (categoryId: string) => {
+            setCategories((categories) =>
+                categories.map(({ id, ...category }) => {
+                    return { ...category, id, isActive: id === categoryId }
+                })
+            )
+
+            onSelectCategory(categoryId)
+        },
+        [onSelectCategory]
+    )
+
+    const items = useMemo(() => {
+        return categories.map(({ isActive, name, color, icon, id }) => {
+            return (
+                <ChipButtonComponent
+                    key={id}
+                    label={name}
+                    onClick={() => handleSelect(id)}
+                    onDelete={isActive ? handleDelete : undefined}
+                    icon={icon}
+                    isActive={isActive}
+                    activeColor={color}
+                    contrastColor={'#FFF'}
+                />
+            )
+        })
+    }, [categories, handleDelete, handleSelect])
+
+    return (
+        <Box
+            {...props}
+            sx={{
+                ...sx,
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-around',
+                gap: '32px',
+            }}
+        >
+            {items}
+        </Box>
+    )
+}
+
+export default CategoriesList

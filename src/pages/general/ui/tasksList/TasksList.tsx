@@ -4,6 +4,7 @@ import { TaskComponent } from '@widgets/task/ui'
 import Icon from '@assets/icons/category-icons/briefcase.svg?react'
 import { Box, BoxProps } from '@mui/material'
 import { useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 
 const data: ITask[] = [
     {
@@ -52,6 +53,9 @@ function TasksList({ ...props }: BoxProps) {
             <TaskComponent
                 handleDestroy={handleDestroy}
                 key={task.id}
+                sx={{
+                    mt: '32px',
+                }}
                 task={task}
             />
         )
@@ -62,11 +66,10 @@ function TasksList({ ...props }: BoxProps) {
             sx={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '32px',
             }}
             {...props}
         >
-            {items}
+            <AnimatePresence>{items}</AnimatePresence>
         </Box>
     )
 }

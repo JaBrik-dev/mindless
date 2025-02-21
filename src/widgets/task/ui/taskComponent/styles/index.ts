@@ -1,8 +1,10 @@
 import { Box, styled } from '@mui/material'
+import { motion } from 'framer-motion'
 
-export const TaskWrapper = styled(Box)({
+export const TaskWrapper = styled(motion.div)({
     display: 'flex',
     justifyContent: 'space-between',
+    // overflow: 'hidden',
     alignItems: 'center',
 })
 

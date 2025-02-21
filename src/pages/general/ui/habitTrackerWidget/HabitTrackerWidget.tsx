@@ -7,10 +7,7 @@ import OpacityIcon from '@mui/icons-material/Opacity'
 
 import { Box } from '@mui/material'
 
-import {
-    HABIT_TRACKER_HEIGHT,
-    HABIT_TRACKER_WIDTH,
-} from '@pages/generalPage/model'
+import { HABIT_TRACKER_HEIGHT, HABIT_TRACKER_WIDTH } from '@pages/general/model'
 
 interface IProps {
     habitId: string
