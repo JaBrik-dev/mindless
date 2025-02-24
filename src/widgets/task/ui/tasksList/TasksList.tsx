@@ -1,12 +1,13 @@
+import { useEffect, useState } from 'react'
+
 import { ITask } from '@entities/task/model'
 import { TaskComponent } from '@widgets/task/ui'
 
 import { AnimatePresence } from 'framer-motion'
 import { Box, BoxProps, Button, Typography } from '@mui/material'
-import { useEffect, useState } from 'react'
 
 interface IProps extends BoxProps {
-    label: string
+    label?: string
     items: ITask[]
     handleDestroy: (taskId: string) => void
 }
@@ -41,14 +42,16 @@ function TasksList({ items, label, handleDestroy, ...props }: IProps) {
                 }}
                 {...props}
             >
-                <Button
-                    fullWidth
-                    disabled
-                    color="secondary"
-                    variant="contained"
-                >
-                    {label}
-                </Button>
+                {label ? (
+                    <Button
+                        fullWidth
+                        disabled
+                        color="secondary"
+                        variant="contained"
+                    >
+                        {label}
+                    </Button>
+                ) : null}
                 <AnimatePresence>
                     {renderItems.length ? (
                         renderItems

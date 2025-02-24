@@ -1,15 +1,56 @@
+import { useCallback, useState } from 'react'
+
 import { Box, Button, IconButton } from '@mui/material'
 
 import EmotionsCalendar from '../emotionsCalendar/EmotionsCalendar'
-import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
-import TasksList from '../tasksList/TasksList'
-import { SliderComponent } from '@shared/ui'
 import HabitTrackerWidget from '../habitTrackerWidget/HabitTrackerWidget'
-import AddButton from '@assets/icons/add-icon.svg?react'
 
+import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
+import { SliderComponent } from '@shared/ui'
+import { TasksList } from '@widgets/task/ui'
+
+import { ITask } from '@entities/task/model'
+
+import AddButton from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
+import Icon from '@assets/icons/category-icons/briefcase.svg?react'
+
+const data: ITask[] = [
+    {
+        id: '1',
+        date: new Date(),
+        title: 'Сдать проект',
+        subtitle: 'Написать реферат',
+        isFavorite: true,
+        category: {
+            id: '1',
+            name: 'work',
+            color: '#FF8696',
+            icon: <Icon />,
+        },
+    },
+    {
+        id: '2',
+        date: new Date(),
+        title: 'Сдать проект',
+        subtitle: 'Написать реферат',
+        isFavorite: true,
+        category: {
+            id: '1',
+            name: 'work',
+            color: '#FF8696',
+            icon: <Icon />,
+        },
+    },
+]
 
 function GeneralPageComponent() {
+    const [tasks, setTasks] = useState(data)
+
+    const handleDestroy = useCallback((taskId: string) => {
+        setTasks((tasks) => tasks.filter(({ id }) => id !== taskId))
+    }, [])
+
     return (
         <>
             <Box
@@ -22,9 +63,6 @@ function GeneralPageComponent() {
             >
                 <IconButton
                     sx={{
-                        // position: 'absolute',
-                        // left: '20px',
-                        // top: '50px',
                         fontSize: '36px',
                     }}
                 >
@@ -75,7 +113,11 @@ function GeneralPageComponent() {
             <Box mt={'24px'}>
                 <CalendarComponent width={'100%'} isWeeklyCalendar nobg />
             </Box>
-            <TasksList mt={'34px'} />
+            <TasksList
+                handleDestroy={handleDestroy}
+                items={tasks}
+                mt={'34px'}
+            />
         </>
     )
 }

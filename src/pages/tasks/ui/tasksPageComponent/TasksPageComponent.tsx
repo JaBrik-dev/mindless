@@ -1,17 +1,17 @@
+import { useCallback, useMemo, useState } from 'react'
+
+import { tasksCategories } from '@pages/tasks/config'
+
 import { Typography } from '@mui/material'
+
 import CategoriesList from '../categoriesList/CategoriesList'
-import TasksList from '../tasksList/TasksList'
-import {
-    isThisWeek,
-    isToday,
-    isTomorrow,
-    startOfToday,
-    startOfTomorrow,
-    startOfWeek,
-} from 'date-fns'
-import Icon from '@assets/icons/category-icons/briefcase.svg?react'
+
+import { startOfToday, startOfTomorrow, startOfWeek } from 'date-fns'
+
 import { ITask } from '@entities/task/model'
-import { useState } from 'react'
+import { TasksList } from '@widgets/task/ui'
+
+import Icon from '@assets/icons/category-icons/briefcase.svg?react'
 
 const data: ITask[] = [
     {
@@ -31,6 +31,19 @@ const data: ITask[] = [
         id: '9',
         date: startOfTomorrow(),
         title: 'Сдать проект',
+        subtitle: 'Написать реферат',
+        isFavorite: true,
+        category: {
+            id: '1',
+            name: 'work',
+            color: '#FF8696',
+            icon: <Icon />,
+        },
+    },
+    {
+        id: '10',
+        date: startOfTomorrow(),
+        title: 'Сдать проект завтра',
         subtitle: 'Написать реферат',
         isFavorite: true,
         category: {
@@ -84,7 +97,7 @@ const data: ITask[] = [
 function TasksPageComponent() {
     const [tasks, setTasks] = useState(data)
 
-    const handleDestroy = (taskId: string) => {
+    const handleDestroy = useCallback((taskId: string) => {
         setTasks((tasks) =>
             tasks.filter(({ id }) => {
                 console.log(id === taskId)
@@ -92,14 +105,23 @@ function TasksPageComponent() {
                 return id !== taskId
             })
         )
-    }
+    }, [])
 
-    const todayItems = tasks.filter(({ date }) => isToday(date))
-    const tomorrowItems = tasks.filter(({ date }) => isTomorrow(date))
-    const weekItems = tasks.filter(
-        ({ date }) => isThisWeek(date) && !isTomorrow(date) && !isToday(date)
-    )
-    const otherItems = tasks.filter(({ date }) => !isThisWeek(date))
+    const items = useMemo(() => {
+        return tasksCategories.map(({ name, filter, id }) => {
+            const items = tasks.filter(({ date }) => filter(date))
+
+            return (
+                <TasksList
+                    handleDestroy={handleDestroy}
+                    mt={'24px'}
+                    key={id}
+                    items={items}
+                    label={name}
+                />
+            )
+        })
+    }, [handleDestroy, tasks])
 
     return (
         <>
@@ -115,31 +137,7 @@ function TasksPageComponent() {
                 mt={'24px'}
                 onSelectCategory={(categoryId) => console.log(categoryId)}
             />
-            <TasksList
-                handleDestroy={handleDestroy}
-                mt={'24px'}
-                items={todayItems}
-                label="Сегодня"
-            />
-
-            <TasksList
-                handleDestroy={handleDestroy}
-                mt={'24px'}
-                items={tomorrowItems}
-                label="Завтра"
-            />
-            <TasksList
-                handleDestroy={handleDestroy}
-                mt={'24px'}
-                items={weekItems}
-                label="На неделе"
-            />
-            <TasksList
-                handleDestroy={handleDestroy}
-                mt={'24px'}
-                items={otherItems}
-                label="Позже"
-            />
+            {items}
         </>
     )
 }
