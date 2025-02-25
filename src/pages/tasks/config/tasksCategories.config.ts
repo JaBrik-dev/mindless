@@ -1,4 +1,4 @@
-import { isThisWeek, isToday, isTomorrow } from 'date-fns'
+import { isAfter, isThisWeek, isToday, isTomorrow } from 'date-fns'
 
 const tasksCategories: {
     id: string
@@ -23,7 +23,7 @@ const tasksCategories: {
     },
     {
         name: 'Позже',
-        filter: (date) => !isThisWeek(date),
+        filter: (date) => !isThisWeek(date) && isAfter(date, new Date()),
         id: '4',
     },
 ]

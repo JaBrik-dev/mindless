@@ -1,8 +1,9 @@
 import { ICategory } from '@entities/taskCategory/model'
-import Home from '@assets/icons/category-icons/briefcase.svg?react'
+import home from '@assets/icons/category-icons/briefcase.svg'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChipButtonComponent } from '@shared/ui'
 import { Box, BoxProps } from '@mui/material'
+import SVG from 'react-inlinesvg'
 
 interface IProps extends BoxProps {
     onSelectCategory: (categoryId?: string) => void
@@ -11,21 +12,21 @@ interface IProps extends BoxProps {
 const data: ICategory[] = [
     {
         id: '1',
-        name: 'Дом',
+        name: 'Работа',
         color: '#88A4C9',
-        icon: <Home />,
+        icon: home,
     },
     {
         id: '2',
-        name: 'Работа',
+        name: 'Дом',
         color: '#88A4C9',
-        icon: <Home />,
+        icon: home,
     },
     {
         id: '3',
         name: 'Здоровье',
         color: '#88A4C9',
-        icon: <Home />,
+        icon: home,
     },
 ]
 
@@ -73,7 +74,7 @@ function CategoriesList({ onSelectCategory, sx, ...props }: IProps) {
                     label={name}
                     onClick={() => handleSelect(id)}
                     onDelete={isActive ? handleDelete : undefined}
-                    icon={icon}
+                    icon={<SVG src={icon} />}
                     isActive={isActive}
                     activeColor={color}
                     contrastColor={'#FFF'}

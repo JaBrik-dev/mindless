@@ -37,8 +37,8 @@ import { TasksPageComponent } from '@pages/tasks/ui'
 function App() {
     return (
         <GeneralProvider>
-            <GeneralPageComponent />
-            {/* <TasksPageComponent /> */}
+            {/* <GeneralPageComponent /> */}
+            <TasksPageComponent />
         </GeneralProvider>
     )
 }

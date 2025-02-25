@@ -14,6 +14,9 @@ import PrimaryCheckbox from '@assets/icons/primary-checkbox.svg?react'
 import PrimaryCheckboxChecked from '@assets/icons/primary-checkbox-filled.svg?react'
 import { RoundedButton } from '@shared/ui'
 
+import SVG from 'react-inlinesvg'
+import { isToday, isTomorrow } from 'date-fns'
+
 interface IProps extends BoxProps {
     task: ITask
     handleDestroy: (taskId: string) => void
@@ -83,7 +86,9 @@ function TaskComponent({
                 }}
             >
                 <Typography fontSize={'0.625rem'} fontWeight={500}>
-                    {dayjs(date).format('hh:mm')}
+                    {isToday(date) || isTomorrow(date)
+                        ? dayjs(date).format('hh:mm')
+                        : dayjs(date).format('DD.MM')}
                 </Typography>
                 <RoundedButton
                     isActive
@@ -92,7 +97,7 @@ function TaskComponent({
                     }
                     disabled
                 >
-                    {category.icon}
+                    <SVG src={category.icon} />
                 </RoundedButton>
                 <Box>
                     <Typography

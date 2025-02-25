@@ -2,7 +2,7 @@ interface ICategory {
     id: string
     name: string
     color: string
-    icon: React.JSX.Element
+    icon: string
 }
 
 export default ICategory
