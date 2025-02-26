@@ -111,7 +111,6 @@ function TaskComponent({
                                   }
                                 : null
                         }
-                        fontWeight={700}
                         variant="h5"
                     >
                         {title}

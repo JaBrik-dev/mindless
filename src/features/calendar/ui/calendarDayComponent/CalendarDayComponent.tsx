@@ -1,8 +1,6 @@
-import { Box, Typography } from '@mui/material'
-import { firstLetterToUppercase } from '@shared/lib/strings'
+import { Box } from '@mui/material'
 import { ChipButtonComponent } from '@shared/ui'
 import { getDate, isValid } from 'date-fns'
-import dayjs from 'dayjs'
 import { useMemo } from 'react'
 
 interface IProps {
@@ -12,6 +10,7 @@ interface IProps {
     onSelectDate: (date: Date) => void
     nobg?: boolean
     date: Date
+    disabled?: boolean
 }
 
 function CalendarDayComponent({
@@ -21,6 +20,7 @@ function CalendarDayComponent({
     onSelectDate,
     date,
     nobg,
+    disabled = false,
 }: IProps) {
     const day = useMemo(() => {
         if (date && isValid(date)) {
@@ -40,14 +40,8 @@ function CalendarDayComponent({
                 alignItems: 'center',
             }}
         >
-            <Typography
-                sx={(theme) => ({
-                    color: theme.palette.primary.dark,
-                })}
-            >
-                {firstLetterToUppercase(dayjs(date).format('dd'))}
-            </Typography>
             <ChipButtonComponent
+                clickable={!disabled}
                 isActive={isActive}
                 activeColor={activeColor}
                 contrastColor={contrastColor}

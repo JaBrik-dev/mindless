@@ -13,12 +13,12 @@ import { ITask } from '@entities/task/model'
 
 import AddButton from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
-import Icon from '@assets/icons/category-icons/briefcase.svg?react'
+import icon from '@assets/icons/category-icons/briefcase.svg'
 
 const data: ITask[] = [
     {
         id: '1',
-        date: new Date(),
+        date: `${new Date()}`,
         title: 'Сдать проект',
         subtitle: 'Написать реферат',
         isFavorite: true,
@@ -26,12 +26,12 @@ const data: ITask[] = [
             id: '1',
             name: 'work',
             color: '#FF8696',
-            icon: <Icon />,
+            icon: icon,
         },
     },
     {
         id: '2',
-        date: new Date(),
+        date: `${new Date()}`,
         title: 'Сдать проект',
         subtitle: 'Написать реферат',
         isFavorite: true,
@@ -39,7 +39,7 @@ const data: ITask[] = [
             id: '1',
             name: 'work',
             color: '#FF8696',
-            icon: <Icon />,
+            icon: icon,
         },
     },
 ]

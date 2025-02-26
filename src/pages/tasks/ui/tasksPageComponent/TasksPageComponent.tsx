@@ -330,12 +330,7 @@ function TasksPageComponent() {
 
     return (
         <>
-            <Typography
-                textAlign={'center'}
-                letterSpacing={0}
-                fontWeight={700}
-                variant="h5"
-            >
+            <Typography textAlign={'center'} variant="h5">
                 Дневник задач
             </Typography>
             <CategoriesList

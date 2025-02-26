@@ -1,87 +1,53 @@
-import { EmotionContainerComponent } from '@features/emotionContainer/ui'
-import { Box, BoxProps, Typography } from '@mui/material'
+import { IEmotionListProps } from '@widgets/emotionsList/model'
+import { EmotionsListComponent } from '@widgets/emotionsList/ui'
 
 const emotions = [
     {
-        day: 'Пн',
+        id: '1',
+        label: 'Пн',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
-        day: 'Вт',
+        id: '2',
+        label: 'Вт',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
-        day: 'Ср',
+        id: '3',
+        label: 'Ср',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
-        day: 'Чт',
+        id: '4',
+        label: 'Чт',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
-        day: 'Пт',
+        id: '5',
+        label: 'Пт',
         value: 0,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
-        day: 'Сб',
+        id: '6',
+        label: 'Сб',
         value: 0,
         colors: [],
     },
     {
-        day: 'Вс',
+        id: '7',
+        label: 'Вс',
         value: 0,
         colors: [],
     },
 ]
 
-const emotionsGap = '10'
-
-function EmotionsCalendar({ sx, ...props }: BoxProps) {
-    const items = emotions.map(({ day, colors, value }) => {
-        return (
-            <Box
-                key={day}
-                sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    flexDirection: 'column',
-                    width: `calc(100%/${emotions.length} - ${emotionsGap}px)`,
-                    maxWidth: '44px',
-                    height: '144px',
-                }}
-            >
-                <EmotionContainerComponent
-                    width={'100%'}
-                    height={'100%'}
-                    value={value}
-                    colors={colors}
-                />
-                <Typography>{day}</Typography>
-            </Box>
-        )
-    })
-
-    return (
-        <Box
-            {...props}
-            sx={{
-                ...sx,
-                display: 'flex',
-                alignItems: 'center',
-                gap: `${emotionsGap}px`,
-                justifyContent: 'center',
-                width: '100%',
-                flexWrap: 'wrap',
-            }}
-        >
-            {items}
-        </Box>
-    )
+function EmotionsCalendar({ ...props }: Omit<IEmotionListProps, 'emotions'>) {
+    return <EmotionsListComponent {...props} emotions={emotions} />
 }
 
 export default EmotionsCalendar

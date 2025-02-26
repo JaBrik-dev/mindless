@@ -1,21 +1,22 @@
 import { useCallback, useMemo, useState } from 'react'
 import CalendarDayComponent from '../calendarDayComponent/CalendarDayComponent'
 import { getDaysInMonth, setDate, startOfMonth, startOfWeek } from 'date-fns'
-import { ColoredText, DaysWrapper } from './styles'
+import { ColoredText } from './styles'
 import { resetHours } from '@shared/lib/hours'
 import { getFirstDay } from '@features/calendar/lib/calendar'
-import { alpha, Box, Typography } from '@mui/material'
+import { alpha, Box, BoxProps, Grid2, Typography } from '@mui/material'
 import dayjs from 'dayjs'
 import { firstLetterToUppercase } from '@shared/lib/strings'
+import weekNames from '@features/calendar/config/weekNames.config'
 
 interface IDay {
     color: string
 }
 
-interface IProps {
+interface IProps extends BoxProps {
     isWeeklyCalendar?: boolean
     allowMultiplySelect?: boolean
-    disableSelect?: boolean
+    disabled?: boolean
     selectedDays?: { [key: string]: IDay }
     activeColor?: string
     contrastColor?: string
@@ -32,7 +33,7 @@ function CalendarComponent({
     isWeeklyCalendar = false,
     selectedDays,
     toggleDay = false,
-    disableSelect = false,
+    disabled = false,
     allowMultiplySelect = false,
     activeColor = `linear-gradient(60deg, ${alpha('#4397CC', 1)} 6%, ${alpha(
         '#b576c4',
@@ -43,6 +44,7 @@ function CalendarComponent({
     nobg,
     startDay = currDate,
     width,
+    ...props
 }: IProps) {
     const [month] = useState(startDay)
     const [selectedDates, setSelectedDates] = useState(
@@ -55,7 +57,7 @@ function CalendarComponent({
 
     const handleSelectDate = useCallback(
         (date: Date) => {
-            if (disableSelect) return
+            if (disabled) return
 
             if (onDateSelect) {
                 onDateSelect(date)
@@ -80,13 +82,7 @@ function CalendarComponent({
                     : newDate
             })
         },
-        [
-            activeColor,
-            allowMultiplySelect,
-            disableSelect,
-            onDateSelect,
-            toggleDay,
-        ]
+        [activeColor, allowMultiplySelect, disabled, onDateSelect, toggleDay]
     )
 
     const days = useMemo(() => {
@@ -105,15 +101,20 @@ function CalendarComponent({
             const selectedDay = selectedDates[`${day}`]
 
             return (
-                <CalendarDayComponent
-                    key={dayNumber}
-                    nobg={nobg}
-                    date={day}
-                    contrastColor={contrastColor}
-                    isActive={selectedDay ? true : false}
-                    activeColor={selectedDay ? selectedDay.color : undefined}
-                    onSelectDate={handleSelectDate}
-                />
+                <Grid2 size={1.7}>
+                    <CalendarDayComponent
+                        key={dayNumber}
+                        disabled={disabled}
+                        nobg={nobg}
+                        date={day}
+                        contrastColor={contrastColor}
+                        isActive={selectedDay ? true : false}
+                        activeColor={
+                            selectedDay ? selectedDay.color : undefined
+                        }
+                        onSelectDate={handleSelectDate}
+                    />
+                </Grid2>
             )
         })
 
@@ -122,31 +123,46 @@ function CalendarComponent({
         isWeeklyCalendar,
         month,
         selectedDates,
+        disabled,
         nobg,
         contrastColor,
         handleSelectDate,
     ])
 
+    const headerWeekNames = useMemo(() => {
+        return weekNames.map((name) => {
+            return (
+                <Grid2 size={1.7}>
+                    <Typography
+                        sx={(theme) => ({
+                            color: theme.palette.primary.dark,
+                        })}
+                        key={name}
+                    >
+                        {name}
+                    </Typography>
+                </Grid2>
+            )
+        })
+    }, [])
+
     return (
-        <Box width={width ?? '100%'}>
-            <Typography
-                color="secondary"
-                letterSpacing={0}
-                fontWeight={700}
-                variant="h5"
-            >
+        <Box
+            margin={'0 auto'}
+            maxWidth={!isWeeklyCalendar ? '500px' : undefined}
+            width={width ?? '100%'}
+            {...props}
+        >
+            <Typography color="secondary" variant="h5">
                 {firstLetterToUppercase(dayjs(month).format('MMMM'))}{' '}
                 <ColoredText>{dayjs(month).format('YYYY')}</ColoredText> г.
             </Typography>
-            <DaysWrapper
-                sx={{
-                    marginLeft: '-8px',
-                    mt: '20px',
-                    justifyContent: 'space-between',
-                }}
-            >
+            <Grid2 ml={'10px'} mt={'20px'} container spacing={2.5}>
+                {headerWeekNames}
+            </Grid2>
+            <Grid2 /* ml={'-10px'} */ container spacing={1}>
                 {days}
-            </DaysWrapper>
+            </Grid2>
         </Box>
     )
 }

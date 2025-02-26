@@ -12,6 +12,10 @@ const mainTheme = createTheme({
     },
     typography: {
         fontFamily: ['Nunito', 'Roboto', 'Arial', 'sans-serif'].join(','),
+        h5: {
+            letterSpacing: 0,
+            fontWeight: 700,
+        },
     },
     components: {
         MuiChip: {

@@ -4,6 +4,7 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import '@fontsource/nunito/700.css'
 import '@fontsource/nunito/500.css'
+import '@fontsource/nunito/600.css'
 
 import GeneralProvider from './providers/GeneralProvider'
 // import { EmotionContainerComponent } from '@features/emotionContainer/ui'
@@ -11,14 +12,17 @@ import GeneralProvider from './providers/GeneralProvider'
 // import { DateCalendar, LocalizationProvider } from '@mui/x-date-pickers'
 // import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 // import { ChipButtonComponent } from '@shared/ui'
-// import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
+import { CalendarComponent } from '@features/calendar/ui'
 // import { TaskComponent } from '@widgets/task/ui'
 // import { ITask } from '@entities/task/model'
 
 // import Icon from '@assets/icons/category-icons/briefcase.svg?react'
 // import { Box } from '@mui/material'
 import GeneralPageComponent from '@pages/general/ui'
-import { TasksPageComponent } from '@pages/tasks/ui'
+import { EmotionsPageComponent } from '@pages/emotions/ui'
+// import { TasksPageComponent } from '@pages/tasks/ui'
+// import EmotionComponent from '@pages/emotions/ui/emotionComponent/EmotionComponent'
+// import { Box } from '@mui/material'
 
 // const task: ITask = {
 //     id: '1',
@@ -38,7 +42,9 @@ function App() {
     return (
         <GeneralProvider>
             {/* <GeneralPageComponent /> */}
-            <TasksPageComponent />
+            <EmotionsPageComponent />
+            {/* <TasksPageComponent /> */}
+            {/* <CalendarComponent /> */}
         </GeneralProvider>
     )
 }
