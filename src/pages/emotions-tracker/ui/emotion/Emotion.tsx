@@ -1,4 +1,5 @@
 import { alpha } from '@mui/material'
+import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 import ClickableEmotion from '@pages/emotions-tracker/model/ClickableEmotion.type'
 
 import { ChipComponent } from '@shared/ui'
@@ -9,6 +10,8 @@ interface IProps {
 }
 
 function Emotion({ emotion, onClick }: IProps) {
+    const { selectedMood } = useTrackerData()
+
     return (
         <>
             <ChipComponent
@@ -16,9 +19,9 @@ function Emotion({ emotion, onClick }: IProps) {
                 label={emotion.label}
                 contrastColor={'#FFF'}
                 activeColor={`linear-gradient(0deg, ${alpha(
-                    '#FF9600',
+                    selectedMood?.color ?? '#FFF',
                     1
-                )} 0%, ${alpha('#FF9600', 0.7)} 100%)`}
+                )} 0%, ${alpha(selectedMood?.color ?? '#FFF', 0.7)} 100%)`}
                 onClick={onClick ? () => onClick(emotion.id) : undefined}
             />
         </>

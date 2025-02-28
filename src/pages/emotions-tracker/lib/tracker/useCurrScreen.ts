@@ -28,7 +28,12 @@ function useCurrScreen() {
         dispatch(changeScreen(currScreenNum - 1))
     }
 
-    return { currScreen, nextScreen, prevScreen }
+    return {
+        currScreen,
+        nextScreen,
+        prevScreen,
+        currScreenNum,
+    }
 }
 
 export default useCurrScreen

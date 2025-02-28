@@ -1,19 +1,25 @@
-import { Box } from '@mui/material'
+import { Box, BoxProps } from '@mui/material'
 import Emotion from '../emotion/Emotion'
 
-import { IEmotion } from '@entities/emotion/model'
+import ClickableEmotion from '@pages/emotions-tracker/model/ClickableEmotion.type'
 
-interface IProps {
-    emotions: IEmotion[]
+interface IProps extends BoxProps {
+    emotions: ClickableEmotion[]
     onEmotionClick?: (emotionId: string) => void
 }
 
-function EmotionList({ onEmotionClick: onEmotionClick, emotions }: IProps) {
+function EmotionList({
+    onEmotionClick: onEmotionClick,
+    emotions,
+    sx,
+    ...props
+}: IProps) {
     const emotionItems = emotions.map((emotion) => {
         return (
             <Emotion
+                key={emotion.id}
                 onClick={onEmotionClick}
-                emotion={{ ...emotion, isActive: true }}
+                emotion={emotion}
             />
         )
     })
@@ -27,8 +33,9 @@ function EmotionList({ onEmotionClick: onEmotionClick, emotions }: IProps) {
                 justifyContent: 'center',
                 alignItems: 'center',
                 flexWrap: 'wrap',
-                margin: '0 auto',
+                ...sx,
             }}
+            {...props}
         >
             {emotionItems}
         </Box>

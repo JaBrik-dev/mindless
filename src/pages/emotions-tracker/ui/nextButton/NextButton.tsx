@@ -1,7 +1,7 @@
 import { Box, Button, ButtonProps } from '@mui/material'
 import useCurrScreen from '@pages/emotions-tracker/lib/tracker/useCurrScreen'
 
-function NextButton({ children, ...props }: ButtonProps) {
+function NextButton({ children, onClick, ...props }: ButtonProps) {
     const { nextScreen } = useCurrScreen()
 
     return (
@@ -14,7 +14,12 @@ function NextButton({ children, ...props }: ButtonProps) {
         >
             <Button
                 {...props}
-                onClick={nextScreen}
+                onClick={(e) => {
+                    nextScreen()
+                    if (onClick) {
+                        onClick(e)
+                    }
+                }}
                 sx={{
                     padding: '10px 70px !important',
                 }}

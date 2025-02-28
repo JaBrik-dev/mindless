@@ -1,11 +1,31 @@
-export function getCurrScreenNum(state: RootState) {
-    const { currScreenNum } = state.emotionPage
+// export function getCurrScreenNum(state: RootState) {
+//     const { currScreenNum } = state.emotionPage
 
-    return currScreenNum
-}
+import { createSelector } from '@reduxjs/toolkit'
 
-// export function getHabitById(state: RootState, habitId: string) {
-//     const habit = state.habits.find(({ id }) => habitId === id)
-
-//     return habit
+//     return currScreenNum
 // }
+// export function getSendData(state: RootState) {
+//     const { selectedEmotions, selectedCategory, selectedMood } =
+//         state.emotionPage
+
+//     return { selectedEmotions, selectedCategory, selectedMood }
+// }
+
+export const getCurrScreenNum = createSelector(
+    (state: RootState) => state.emotionPage,
+    (state) => {
+        const { currScreenNum } = state
+
+        return currScreenNum
+    }
+)
+
+export const getSendData = createSelector(
+    (state: RootState) => state.emotionPage,
+    (state) => {
+        const { selectedEmotions, selectedCategory, selectedMood } = state
+
+        return { selectedEmotions, selectedCategory, selectedMood }
+    }
+)

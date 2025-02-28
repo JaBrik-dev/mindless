@@ -71,6 +71,8 @@ const mainTheme = createTheme({
                             position: 'absolute',
                             top: '-10px',
                             right: '-13px',
+                            borderRadius: '100%',
+                            boxShadow: `0px 0px 4px -2px #000000`,
                             '&:hover': {
                                 color: deleteIconColor,
                             },

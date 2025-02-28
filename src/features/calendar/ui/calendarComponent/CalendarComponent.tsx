@@ -153,10 +153,18 @@ function CalendarComponent({
             width={width ?? '100%'}
             {...props}
         >
-            <Typography color="secondary" variant="h5">
-                {firstLetterToUppercase(dayjs(month).format('MMMM'))}{' '}
-                <ColoredText>{dayjs(month).format('YYYY')}</ColoredText> г.
-            </Typography>
+            <Box
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                }}
+            >
+                <Typography color="secondary" variant="h5">
+                    {firstLetterToUppercase(dayjs(month).format('MMMM'))}{' '}
+                    <ColoredText>{dayjs(month).format('YYYY')}</ColoredText> г.
+                </Typography>
+            </Box>
             <Grid2 ml={'10px'} mt={'20px'} container spacing={2.5}>
                 {headerWeekNames}
             </Grid2>

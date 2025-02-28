@@ -2,9 +2,9 @@ import { IEmotion } from '@entities/emotion/model'
 import { Box } from '@mui/material'
 import ClickableEmotion from '@pages/emotions-tracker/model/ClickableEmotion.type'
 import { useCallback, useEffect, useState } from 'react'
-// import Emotion from '../emotion/Emotion'
 import NextButton from '../nextButton/NextButton'
 import EmotionList from '../emotionList/EmotionList'
+import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 
 const data: IEmotion[] = [
     { label: 'Спокойствие', id: '1' },
@@ -18,16 +18,25 @@ const data: IEmotion[] = [
 ]
 
 function EmotionsChooseScreen() {
+    const { setEmotions: setSelectedEmotions, selectedEmotions } =
+        useTrackerData()
+
     const [emotions, setEmotions] = useState<ClickableEmotion[]>([])
-    const [selectedEmotions, setSelectedEmotions] = useState<string[]>([])
 
     useEffect(() => {
-        const emotions = data.map((emotion) => ({
-            ...emotion,
-            isActive: false,
-        }))
+        const emotions = data.map((emotion) => {
+            const isThatEmotionSelected = selectedEmotions.find(
+                ({ id }) => id === emotion.id
+            )?.isActive
+
+            return {
+                ...emotion,
+                isActive: isThatEmotionSelected ?? false,
+            }
+        })
 
         setEmotions(emotions)
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const handleChooseEmotion = useCallback((emotionId: string) => {
@@ -43,33 +52,13 @@ function EmotionsChooseScreen() {
     }, [])
 
     useEffect(() => {
-        const selectedEmotions = emotions
-            .filter(({ isActive }) => isActive)
-            .map(({ id }) => id)
-
-        setSelectedEmotions(selectedEmotions)
-    }, [emotions])
-
-    // const items = emotions.map((emotion) => {
-    //     return <Emotion emotion={emotion} onClick={handleChooseEmotion} />
-    // })
+        setSelectedEmotions(emotions.filter(({ isActive }) => isActive))
+    }, [emotions, setSelectedEmotions])
 
     return (
         <Box paddingTop={'40px'}>
-            {/* <Box
-                sx={{
-                    width: '80%',
-                    gap: '12px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    margin: '0 auto',
-                }}
-            >
-                {items}
-            </Box> */}
             <EmotionList
+                m={'0 auto'}
                 onEmotionClick={handleChooseEmotion}
                 emotions={emotions}
             />

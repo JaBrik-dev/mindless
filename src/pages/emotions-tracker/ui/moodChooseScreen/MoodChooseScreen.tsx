@@ -2,15 +2,16 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { Box, Typography } from '@mui/material'
 import Mood from '../mood/Mood'
-import ClickableMood from '@pages/emotions-tracker/model/ClickableMood.type'
 import NextButton from '../nextButton/NextButton'
 
+import ClickableMood from '@pages/emotions-tracker/model/ClickableMood.type'
 import { IMood } from '@entities/mood/model'
 
 import goodIcon from '@assets/icons/moods/good.svg'
 import terribleIcon from '@assets/icons/moods/terrible.svg'
 import sadIcon from '@assets/icons/moods/sad.svg'
 import normalIcon from '@assets/icons/moods/normal.svg'
+import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 
 const data: IMood[] = [
     {
@@ -40,22 +41,26 @@ const data: IMood[] = [
 ]
 
 function MoodChooseScreen() {
+    const { setMood, selectedMood } = useTrackerData()
+
     const [moods, setMoods] = useState<ClickableMood[]>([])
-    const [selectedMoods, setSelectedMoods] = useState<string[]>([])
 
     useEffect(() => {
-        const items = data.map((mood) => ({ ...mood, isActive: false }))
+        const items = data.map((mood) => ({
+            ...mood,
+            isActive: mood.id === selectedMood?.id,
+        }))
 
         setMoods(items)
-    }, [])
+    }, [selectedMood?.id])
 
     useEffect(() => {
-        const selectedMoods = moods
-            .filter(({ isActive }) => isActive)
-            .map(({ id }) => id)
+        const selectedMood = moods.find(({ isActive }) => isActive)
 
-        setSelectedMoods(selectedMoods)
-    }, [moods])
+        if (selectedMood) {
+            setMood(selectedMood)
+        }
+    }, [moods, setMood])
 
     const handleChooseMood = useCallback((moodId: string) => {
         setMoods((moods) => {
@@ -66,7 +71,7 @@ function MoodChooseScreen() {
     }, [])
 
     const renderItems = moods.map((mood) => {
-        return <Mood mood={mood} onClick={handleChooseMood} />
+        return <Mood key={mood.id} mood={mood} onClick={handleChooseMood} />
     })
 
     return (
@@ -88,7 +93,7 @@ function MoodChooseScreen() {
             >
                 {renderItems}
             </Box>
-            <NextButton disabled={!selectedMoods.length}>Продолжить</NextButton>
+            <NextButton disabled={!selectedMood}>Продолжить</NextButton>
         </Box>
     )
 }

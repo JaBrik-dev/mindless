@@ -1,24 +1,51 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-interface IInitialState {
-    currScreenNum: number
-}
+import IInitialEmotionTrackerState from './IInitialEmotionTrackerState.interface'
 
-const initialState: IInitialState = {
+const initialState: IInitialEmotionTrackerState = {
     currScreenNum: 0,
+    selectedMood: null,
+    selectedEmotions: [],
+    selectedCategory: null,
 }
 
-const tasksSlice = createSlice({
-    name: 'tasks',
+const emotionTrackerSlice = createSlice({
+    name: 'emotionTracker',
     initialState,
     reducers: {
-        changeScreen: (state, action: { payload: number }) => {
+        changeScreen: (
+            state,
+            action: { payload: IInitialEmotionTrackerState['currScreenNum'] }
+        ) => {
             state.currScreenNum = action.payload
+        },
+        setSelectedMood: (
+            state,
+            action: { payload: IInitialEmotionTrackerState['selectedMood'] }
+        ) => {
+            state.selectedMood = action.payload
+        },
+        setSelectedEmotions: (
+            state,
+            action: { payload: IInitialEmotionTrackerState['selectedEmotions'] }
+        ) => {
+            state.selectedEmotions = action.payload
+        },
+        setSelectedCategory: (
+            state,
+            action: { payload: IInitialEmotionTrackerState['selectedCategory'] }
+        ) => {
+            state.selectedCategory = action.payload
         },
     },
 })
 
-const { reducer, actions } = tasksSlice
-export const { changeScreen } = actions
+const { reducer, actions } = emotionTrackerSlice
+export const {
+    changeScreen,
+    setSelectedCategory,
+    setSelectedEmotions,
+    setSelectedMood,
+} = actions
 
 export default reducer

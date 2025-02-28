@@ -1,78 +1,48 @@
-import { Box, TextField, Typography } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 
-import { IEmotion } from '@entities/emotion/model'
-import { IMood } from '@entities/mood/model'
-
-import goodIcon from '@assets/icons/moods/good.svg'
+// import { IEmotion } from '@entities/emotion/model'
 import Mood from '../mood/Mood'
-import Emotion from '../emotion/Emotion'
+// import Emotion from '../emotion/Emotion'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import NextButton from '../nextButton/NextButton'
-import { useState } from 'react'
+import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
+import EmotionList from '../emotionList/EmotionList'
+import { MiniRoundedInput } from '@shared/ui'
 
-const emotions: IEmotion[] = [
-    { label: 'Спокойствие', id: '1' },
-    { label: 'Усталость', id: '2' },
-    { label: 'Усталость', id: '3' },
-]
-
-const mood: IMood = {
-    name: 'Отличное',
-    color: '#FF9600',
-    id: 'good',
-    icon: goodIcon,
-}
+// const emotions: IEmotion[] = [
+//     { label: 'Спокойствие', id: '1' },
+//     { label: 'Усталость', id: '2' },
+//     { label: 'Усталость', id: '3' },
+// ]
 
 function SummaryScreen() {
-    const [selectedCategory, setSelectedCategory] = useState<string | null>(
-        null
-    )
-
-    const emotionItems = emotions.map((emotion) => {
-        return (
-            <Emotion
-                key={emotion.id}
-                emotion={{ ...emotion, isActive: true }}
-            />
-        )
-    })
+    const {
+        selectedEmotions,
+        selectedMood,
+        selectedCategory,
+        setCategory,
+        sendData,
+    } = useTrackerData()
 
     function handleSelectCategory(categoryId?: string) {
-        setSelectedCategory(categoryId ?? null)
+        setCategory(categoryId ?? null)
     }
 
     return (
         <Box paddingTop={'40px'}>
-            <Mood mood={{ ...mood, isActive: true }} />
-            <Box
-                sx={{
-                    width: '80%',
-                    gap: '12px',
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    margin: '20px auto',
-                }}
-            >
-                {emotionItems}
-            </Box>
+            {selectedMood ? <Mood mood={selectedMood} /> : null}
+            <EmotionList m={'20px auto'} emotions={selectedEmotions} />
             <Box
                 sx={{
                     display: 'flex',
                     justifyContent: 'center',
                 }}
             >
-                <TextField
-                    color="secondary"
+                <MiniRoundedInput
                     disabled
                     sx={{
                         maxWidth: '98px',
-                        '& .MuiInputBase-input': {
-                            padding: '4px 16px',
-                        },
                     }}
-                    variant="outlined"
                     value={'12:00'}
                 />
             </Box>
@@ -90,7 +60,9 @@ function SummaryScreen() {
                     mt={'20px'}
                 />
             </Box>
-            <NextButton disabled={!selectedCategory}>Внести</NextButton>
+            <NextButton onClick={() => sendData()} disabled={!selectedCategory}>
+                Внести
+            </NextButton>
         </Box>
     )
 }

@@ -11,18 +11,14 @@ import GeneralProvider from './providers/GeneralProvider'
 // import { PickersDay } from '@mui/x-date-pickers/PickersDay'
 // import { DateCalendar, LocalizationProvider } from '@mui/x-date-pickers'
 // import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { CalendarComponent } from '@features/calendar/ui'
 // import { TaskComponent } from '@widgets/task/ui'
 // import { ITask } from '@entities/task/model'
 
 // import Icon from '@assets/icons/category-icons/briefcase.svg?react'
 // import { Box } from '@mui/material'
-import GeneralPageComponent from '@pages/general/ui'
-import { EmotionsPageComponent } from '@pages/emotions/ui'
-import MoodChooseScreen from '@pages/emotions-tracker/ui/moodChooseScreen/MoodChooseScreen'
-import EmotionsChooseScreen from '@pages/emotions-tracker/ui/emotionsChooseScreen/EmotionsChooseScreen'
-import SummaryScreen from '@pages/emotions-tracker/ui/summaryScreen/SummaryScreen'
+
 import EmotionsTracker from '@pages/emotions-tracker/ui/emotionsTracker/EmotionsTracker'
+import { TaskCreate } from '@pages/task-create/ui'
 // import { TasksPageComponent } from '@pages/tasks/ui'
 // import EmotionComponent from '@pages/emotions/ui/emotionComponent/EmotionComponent'
 // import { Box } from '@mui/material'
@@ -51,7 +47,8 @@ function App() {
             {/* <MoodChooseScreen /> */}
             {/* <EmotionsChooseScreen /> */}
             {/* <SummaryScreen /> */}
-            <EmotionsTracker />
+            {/* <EmotionsTracker /> */}
+            <TaskCreate />
         </GeneralProvider>
     )
 }
