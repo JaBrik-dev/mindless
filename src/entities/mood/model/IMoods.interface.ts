@@ -1,10 +1,10 @@
-import IMood from './IMood.interface'
+import IMoodTrack from './IMoodTrack.interface'
 
 interface IMoods {
-    good: IMood
-    normal: IMood
-    sad: IMood
-    terrible: IMood
+    good: IMoodTrack
+    normal: IMoodTrack
+    sad: IMoodTrack
+    terrible: IMoodTrack
 }
 
 export default IMoods

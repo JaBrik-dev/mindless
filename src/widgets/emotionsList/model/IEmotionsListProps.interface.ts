@@ -1,9 +1,9 @@
-import { IEmotion } from '@entities/emotion/model'
+import { IEmotionContainer } from '@entities/emotion/model'
 
 import { BoxProps } from '@mui/material'
 
 interface IEmotionListProps extends BoxProps {
-    emotions: IEmotion[]
+    emotions: IEmotionContainer[]
     itemHeight?: string
     maxItemWidth?: string
     emotionsGap?: string

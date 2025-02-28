@@ -1,7 +1,7 @@
 import { ICategory } from '@entities/taskCategory/model'
 import home from '@assets/icons/category-icons/briefcase.svg'
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { ChipButtonComponent } from '@shared/ui'
+import { ChipComponent } from '@shared/ui'
 import { Box, BoxProps } from '@mui/material'
 import SVG from 'react-inlinesvg'
 
@@ -69,7 +69,7 @@ function CategoriesList({ onSelectCategory, sx, ...props }: IProps) {
     const items = useMemo(() => {
         return categories.map(({ isActive, name, color, icon, id }) => {
             return (
-                <ChipButtonComponent
+                <ChipComponent
                     key={id}
                     label={name}
                     onClick={() => handleSelect(id)}

@@ -8,18 +8,26 @@ const moods: IMoods = {
     sad: {
         percents: 20,
         color: '#3997CA',
+        id: 'normal',
+        name: 'Грустное',
     },
     good: {
         percents: 40,
         color: '#FED101',
+        id: 'normal',
+        name: 'Отличное',
     },
     normal: {
         percents: 50,
         color: '#E98900',
+        id: 'normal',
+        name: 'Нормальное',
     },
     terrible: {
         percents: 100,
         color: '#9358A0',
+        id: 'normal',
+        name: 'Ужасное',
     },
 }
 

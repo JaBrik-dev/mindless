@@ -1,0 +1,43 @@
+<svg
+    width="98"
+    height="98"
+    viewBox="0 0 98 98"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <rect width="98" height="98" rx="12" fill="url(#terrible-mood_gradient)" />
+    <path
+        d="M19 59.9412L27.2353 53.4706L19 47"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M78.2939 59.9412L70.0586 53.4706L78.2939 47"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M80 79L69.5 74L59 79L48.5 74L38 79L27.5 74L17 79"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <defs>
+        <linearGradient
+            id="terrible-mood_gradient"
+            x1="47.3038"
+            y1="98"
+            x2="50.6962"
+            y2="-1.33521e-06"
+            gradientUnits="userSpaceOnUse"
+        >
+            <stop stop-color="var(--color-stop)" />
+            <stop offset="1" stop-color="var(--color-bot)" />
+        </linearGradient>
+    </defs>
+</svg>

@@ -1,0 +1,43 @@
+<svg
+    width="98"
+    height="98"
+    viewBox="0 0 98 98"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <rect width="98" height="98" rx="12" fill="url(#sad-mood_gradient)" />
+    <path
+        d="M22 47V53"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M78 53V47"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M80 79C71.2128 75.8484 60.5262 74 49 74C37.4738 74 26.7872 75.8484 18 79"
+        stroke="white"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <defs>
+        <linearGradient
+            id="sad-mood_gradient"
+            x1="49.792"
+            y1="98"
+            x2="48.208"
+            y2="1.75421e-06"
+            gradientUnits="userSpaceOnUse"
+        >
+            <stop stop-color="var(--color-stop)" />
+            <stop offset="1" stop-color="var(--color-bot)" />
+        </linearGradient>
+    </defs>
+</svg>

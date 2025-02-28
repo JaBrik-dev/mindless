@@ -2,7 +2,7 @@ import { ReactNode } from 'react'
 
 import { Provider } from 'react-redux'
 
-import { store } from '@shared/config'
+import store from '../config/redux/store'
 
 interface IProps {
     children: ReactNode

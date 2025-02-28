@@ -1,5 +1,5 @@
 import { Box } from '@mui/material'
-import { ChipButtonComponent } from '@shared/ui'
+import { ChipComponent } from '@shared/ui'
 import { getDate, isValid } from 'date-fns'
 import { useMemo } from 'react'
 
@@ -40,7 +40,7 @@ function CalendarDayComponent({
                 alignItems: 'center',
             }}
         >
-            <ChipButtonComponent
+            <ChipComponent
                 clickable={!disabled}
                 isActive={isActive}
                 activeColor={activeColor}

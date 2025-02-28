@@ -5,7 +5,6 @@ import { ITask } from '@entities/task/model'
 import { tasksCategories } from '@pages/tasks/config'
 
 import { Typography } from '@mui/material'
-import CategoriesList from '../categoriesList/CategoriesList'
 import { TasksList } from '@widgets/task/ui'
 
 // import { startOfToday, startOfTomorrow, startOfWeek } from 'date-fns'
@@ -13,6 +12,7 @@ import { TasksList } from '@widgets/task/ui'
 import icon from '@assets/icons/category-icons/briefcase.svg'
 import getTaskCategoryLabelByDate from '@pages/tasks/lib/tasks/getTaskCategoryByDate'
 import { StateMachineStatuses } from '@shared/model'
+import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 
 const data: ITask[] = [
     {
@@ -333,7 +333,7 @@ function TasksPageComponent() {
             <Typography textAlign={'center'} variant="h5">
                 Дневник задач
             </Typography>
-            <CategoriesList
+            <CategoriesListComponent
                 mt={'24px'}
                 onSelectCategory={handleFilterTasksByCategory}
             />

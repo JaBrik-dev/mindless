@@ -1,5 +1,3 @@
-import RootState from './RootState.type'
-
 import ICounterProps from './ICounterProps.interface'
 import ITracker from './ITracker.interface'
 import ICapacityComponentProps from './ICapacityComponentProps.interface'
@@ -11,7 +9,6 @@ import CounterSizes from './CounterSizes.enum'
 export type {
     ICounterProps,
     IDefaultInitialSliceState,
-    RootState,
     ITracker,
     ICapacityComponentProps,
 }

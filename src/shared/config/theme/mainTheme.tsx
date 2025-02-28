@@ -45,7 +45,10 @@ const mainTheme = createTheme({
                     const contrastColor = theme.palette.getContrastText(color)
 
                     return {
-                        padding: '8px 16px',
+                        padding: '12px 16px',
+                        //     paddingTop: '12px',
+                        // paddingBottom: '12px',
+                        height: 'auto',
                         '& .MuiChip-icon': {
                             color: contrastColor,
                             padding: '0',

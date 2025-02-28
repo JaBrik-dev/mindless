@@ -1,3 +1,4 @@
+import IEmotionContainer from './IEmotionContainer.interface'
 import IEmotion from './IEmotion.interface'
 
-export type { IEmotion }
+export type { IEmotionContainer, IEmotion }
