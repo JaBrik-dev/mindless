@@ -1,4 +1,4 @@
-import { Box, IconButton, TextField, Typography } from '@mui/material'
+import { Box, Button, IconButton, TextField, Typography } from '@mui/material'
 import { useState, useCallback } from 'react'
 
 import CloseIcon from '@assets/icons/close-icon.svg?react'
@@ -87,11 +87,27 @@ function TaskCreate() {
                 }}
             >
                 <DatePicker />
-                <TimeInput 
-                    initialTime={selectedTime} 
+                <TimeInput
+                    initialTime={selectedTime}
                     onChange={handleTimeChange}
-                    label="Время"
                 />
+            </Box>
+            <Box
+                sx={{
+                    mt: '52px',
+                    display: 'flex',
+                    justifyContent: 'center',
+                }}
+            >
+                <Button
+                    sx={{
+                        padding: '10px 70px !important',
+                    }}
+                    color="secondary"
+                    variant="contained"
+                >
+                    Создать задачу
+                </Button>
             </Box>
         </Box>
     )
