@@ -3,6 +3,7 @@ import { Box, IconButton, TextField, Typography } from '@mui/material'
 import CloseIcon from '@assets/icons/close-icon.svg?react'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { MiniRoundedInput } from '@shared/ui'
+import DatePicker from '../datePicker/DatePicker'
 
 function TaskCreate() {
     return (
@@ -77,11 +78,12 @@ function TaskCreate() {
                     mt: '24px',
                 }}
             >
-                <MiniRoundedInput
+                {/* <MiniRoundedInput
                     sx={{
                         width: '117px',
                     }}
-                />
+                /> */}
+                <DatePicker />
                 <MiniRoundedInput
                     sx={{
                         width: '98px',

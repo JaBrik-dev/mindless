@@ -4,6 +4,14 @@ import { isKeyInObject } from '@shared/lib/typescriptGuards'
 import CloseIcon from '@assets/icons/close-icon.svg?react'
 
 const mainTheme = createTheme({
+    breakpoints: {
+        values: {
+            smallMobile: 375,
+            mobile: 450,
+            tablet: 600,
+            desktop: 950,
+        },
+    },
     palette: {
         primary: { main: '#FFF' },
         secondary: { main: '#343333', light: '#b576c4', dark: '#ececec' },
@@ -73,6 +81,8 @@ const mainTheme = createTheme({
                             right: '-13px',
                             borderRadius: '100%',
                             boxShadow: `0px 0px 4px -2px #000000`,
+                            borderColor: 'transparent',
+                            background: deleteIconColor,
                             '&:hover': {
                                 color: deleteIconColor,
                             },
@@ -161,17 +171,22 @@ const mainTheme = createTheme({
 
                     const buttonStyles = {
                         contained: {
-                            color: theme.palette.getContrastText(color),
                             background: `linear-gradient(60deg, ${alpha(
                                 '#4397CC',
                                 1
                             )} 6%, ${alpha(color, 1)} 63%)`,
                         },
                         general: {
+                            border: 'none',
                             borderRadius: '12px',
                             textTransform: 'initial',
+                            color: theme.palette.getContrastText(color),
                             fontSize: '16px',
                             padding: '10px 0px',
+                        },
+                        outlined: {
+                            boxShadow: '0px 0px 5px -3px #000000',
+                            padding: '0',
                         },
                     }
 
@@ -180,8 +195,8 @@ const mainTheme = createTheme({
                     if (isKeyInObject(variant, buttonStyles)) {
                         return {
                             '&.MuiButtonBase-root': {
-                                ...buttonStyles[variant],
                                 ...buttonStyles.general,
+                                ...buttonStyles[variant],
                             },
                         }
                     } else {
@@ -189,6 +204,19 @@ const mainTheme = createTheme({
                             '&.MuiButtonBase-root': buttonStyles.general,
                         }
                     }
+                },
+            },
+        },
+        MuiDialog: {
+            styleOverrides: {
+                root: {
+                    '& .MuiPaper-root': {
+                        borderRadius: '12px',
+                    },
+                    '& .MuiDialogContent-root': {
+                        padding: '47px 16px',
+                        paddingBottom: '23px',
+                    },
                 },
             },
         },

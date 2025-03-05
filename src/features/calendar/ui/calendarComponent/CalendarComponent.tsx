@@ -1,13 +1,24 @@
 import { useCallback, useMemo, useState } from 'react'
 import CalendarDayComponent from '../calendarDayComponent/CalendarDayComponent'
-import { getDaysInMonth, setDate, startOfMonth, startOfWeek } from 'date-fns'
+import {
+    addMonths,
+    getDaysInMonth,
+    setDate,
+    startOfMonth,
+    startOfWeek,
+    subMonths,
+} from 'date-fns'
 import { ColoredText } from './styles'
 import { resetHours } from '@shared/lib/hours'
 import { getFirstDay } from '@features/calendar/lib/calendar'
 import { alpha, Box, BoxProps, Grid2, Typography } from '@mui/material'
-import dayjs from 'dayjs'
-import { firstLetterToUppercase } from '@shared/lib/strings'
 import weekNames from '@features/calendar/config/weekNames.config'
+import formatDateToMonth from '@features/calendar/lib/date/formatDateToMonth'
+import formatDateToYear from '@features/calendar/lib/date/formatDateToYear'
+
+import RightArrow from '@assets/icons/calendar-icons/arrow-right.svg?react'
+import LeftArrow from '@assets/icons/calendar-icons/arrow-left.svg?react'
+import ButtonWithIcon from '../buttonWithIcon/ButtonWithIcon'
 
 interface IDay {
     color: string
@@ -25,6 +36,8 @@ interface IProps extends BoxProps {
     startDay?: Date
     nobg?: boolean
     width?: string | number
+    withoutBtns?: boolean
+    onMonthChange?: (date: Date) => void
 }
 
 const currDate = new Date()
@@ -44,15 +57,36 @@ function CalendarComponent({
     nobg,
     startDay = currDate,
     width,
+    onMonthChange,
+    withoutBtns,
     ...props
 }: IProps) {
-    const [month] = useState(startDay)
+    const [month, setMonth] = useState(startDay)
     const [selectedDates, setSelectedDates] = useState(
         selectedDays ?? {
             [`${getFirstDay(isWeeklyCalendar, month)}`]: {
                 color: activeColor,
             },
         }
+    )
+
+    const handleChangeMonth = useCallback(
+        (direction: 'next' | 'prev') => {
+            setMonth((currMonth) => {
+                let month: Date = subMonths(currMonth, 1)
+
+                if (direction === 'next') {
+                    month = addMonths(currMonth, 1)
+                }
+
+                if (onMonthChange) {
+                    onMonthChange(month)
+                }
+
+                return month
+            })
+        },
+        [onMonthChange]
     )
 
     const handleSelectDate = useCallback(
@@ -101,7 +135,7 @@ function CalendarComponent({
             const selectedDay = selectedDates[`${day}`]
 
             return (
-                <Grid2 size={1.7}>
+                <Grid2 size={1.71428571429}>
                     <CalendarDayComponent
                         key={dayNumber}
                         disabled={disabled}
@@ -132,7 +166,7 @@ function CalendarComponent({
     const headerWeekNames = useMemo(() => {
         return weekNames.map((name) => {
             return (
-                <Grid2 size={1.7}>
+                <Grid2 size={1.71428571429}>
                     <Typography
                         sx={(theme) => ({
                             color: theme.palette.primary.dark,
@@ -153,22 +187,43 @@ function CalendarComponent({
             width={width ?? '100%'}
             {...props}
         >
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                }}
-            >
-                <Typography color="secondary" variant="h5">
-                    {firstLetterToUppercase(dayjs(month).format('MMMM'))}{' '}
-                    <ColoredText>{dayjs(month).format('YYYY')}</ColoredText> г.
-                </Typography>
-            </Box>
+            <Grid2 width={'100%'} spacing={0} container>
+                <Grid2 size={{ smallMobile: 8.8, mobile: 9.45, desktop: 10 }}>
+                    <Typography color="secondary" variant="h5">
+                        {formatDateToMonth(month)}{' '}
+                        <ColoredText>{formatDateToYear(month)}</ColoredText> г.
+                    </Typography>
+                </Grid2>
+                {!withoutBtns ? (
+                    <Grid2
+                        size={{ smallMobile: 3.2, mobile: 2.45, desktop: 2 }}
+                    >
+                        <Box
+                            sx={{
+                                width: '72px',
+                                justifyContent: 'space-between',
+                            }}
+                            display={'flex'}
+                        >
+                            <ButtonWithIcon
+                                onClick={() => handleChangeMonth('prev')}
+                            >
+                                <LeftArrow />
+                            </ButtonWithIcon>
+                            <ButtonWithIcon
+                                onClick={() => handleChangeMonth('next')}
+                            >
+                                <RightArrow />
+                            </ButtonWithIcon>
+                        </Box>
+                    </Grid2>
+                ) : null}
+            </Grid2>
+
             <Grid2 ml={'10px'} mt={'20px'} container spacing={2.5}>
                 {headerWeekNames}
             </Grid2>
-            <Grid2 /* ml={'-10px'} */ container spacing={1}>
+            <Grid2 container spacing={1}>
                 {days}
             </Grid2>
         </Box>
