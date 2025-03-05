@@ -1,11 +1,23 @@
 import { CalendarComponent } from '@features/calendar/ui'
 import { Button, Dialog, DialogContent } from '@mui/material'
 import formatDate from '@pages/task-create/lib/dates/formatDate'
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 
-function DatePicker() {
-    const [pickedDate, setPickedDate] = useState<Date>(new Date())
+interface DatePickerProps {
+    selectedDate?: Date;
+    onDateChange?: (date: Date) => void;
+}
+
+function DatePicker({ selectedDate, onDateChange }: DatePickerProps) {
+    const [pickedDate, setPickedDate] = useState<Date>(selectedDate || new Date())
     const [isDialogOpen, setIsDialogOpen] = useState(false)
+
+    // Sync internal state with external prop
+    useEffect(() => {
+        if (selectedDate) {
+            setPickedDate(selectedDate)
+        }
+    }, [selectedDate])
 
     const handleOpenDialog = useCallback(() => {
         setIsDialogOpen(true)
@@ -19,8 +31,13 @@ function DatePicker() {
         (date: Date) => {
             setPickedDate(date)
             handleCloseDialog()
+            
+            // Notify parent component about date change
+            if (onDateChange) {
+                onDateChange(date)
+            }
         },
-        [handleCloseDialog]
+        [handleCloseDialog, onDateChange]
     )
 
     return (

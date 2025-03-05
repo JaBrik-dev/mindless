@@ -1,5 +1,5 @@
 import { Box, Button, IconButton, TextField, Typography } from '@mui/material'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 
 import CloseIcon from '@assets/icons/close-icon.svg?react'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
@@ -7,12 +7,53 @@ import DatePicker from '../datePicker/DatePicker'
 import TimeInput from '../timeInput/TimeInput'
 
 function TaskCreate() {
+    const [taskTitle, setTaskTitle] = useState('')
+    const [taskDescription, setTaskDescription] = useState('')
     const [selectedTime, setSelectedTime] = useState('')
+    const [selectedDate, setSelectedDate] = useState<Date>(new Date())
+    const [selectedCategory, setSelectedCategory] = useState<string | undefined>()
+    const [isFormValid, setIsFormValid] = useState(false)
 
     const handleTimeChange = useCallback((time: string) => {
         setSelectedTime(time)
-        console.log('Selected time:', time)
     }, [])
+
+    const handleDateChange = useCallback((date: Date) => {
+        setSelectedDate(date)
+    }, [])
+
+    const handleCategorySelect = useCallback((categoryId?: string) => {
+        setSelectedCategory(categoryId)
+    }, [])
+
+    // Validate form inputs
+    useEffect(() => {
+        const isTitleValid = taskTitle.trim() !== ''
+        const isDescriptionValid = taskDescription.trim() !== ''
+        const isTimeValid = selectedTime !== ''
+        const isCategoryValid = !!selectedCategory
+        
+        setIsFormValid(
+            isTitleValid && 
+            isDescriptionValid && 
+            isTimeValid && 
+            isCategoryValid
+        )
+    }, [taskTitle, taskDescription, selectedTime, selectedCategory])
+
+    const handleCreateTask = useCallback(() => {
+        // Task creation logic will go here
+        const taskData = {
+            title: taskTitle,
+            subtitle: taskDescription,
+            date: selectedDate.toISOString(),
+            time: selectedTime,
+            category: selectedCategory,
+        }
+        
+        console.log('Task data to submit:', taskData)
+        // Add code to dispatch a create task action here
+    }, [taskTitle, taskDescription, selectedDate, selectedTime, selectedCategory])
 
     return (
         <Box>
@@ -53,7 +94,9 @@ function TaskCreate() {
                     variant="outlined"
                     placeholder="Название"
                     fullWidth
-                ></TextField>
+                    value={taskTitle}
+                    onChange={(e) => setTaskTitle(e.target.value)}
+                />
                 <TextField
                     sx={{
                         mt: '17px',
@@ -63,14 +106,16 @@ function TaskCreate() {
                     variant="outlined"
                     fullWidth
                     multiline
-                ></TextField>
+                    value={taskDescription}
+                    onChange={(e) => setTaskDescription(e.target.value)}
+                />
             </Box>
             <Typography align="center" variant="h5">
                 Выберите категорию задачи
             </Typography>
 
             <CategoriesListComponent
-                onSelectCategory={(id) => console.log(id)}
+                onSelectCategory={handleCategorySelect}
                 sx={{
                     justifyContent: 'center',
                     gap: '8px',
@@ -86,7 +131,7 @@ function TaskCreate() {
                     mt: '24px',
                 }}
             >
-                <DatePicker />
+                <DatePicker selectedDate={selectedDate} onDateChange={handleDateChange} />
                 <TimeInput
                     initialTime={selectedTime}
                     onChange={handleTimeChange}
@@ -105,6 +150,8 @@ function TaskCreate() {
                     }}
                     color="secondary"
                     variant="contained"
+                    disabled={!isFormValid}
+                    onClick={handleCreateTask}
                 >
                     Создать задачу
                 </Button>
