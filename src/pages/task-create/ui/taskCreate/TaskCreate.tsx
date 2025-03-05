@@ -1,11 +1,19 @@
 import { Box, IconButton, TextField, Typography } from '@mui/material'
+import { useState, useCallback } from 'react'
 
 import CloseIcon from '@assets/icons/close-icon.svg?react'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
-import { MiniRoundedInput } from '@shared/ui'
 import DatePicker from '../datePicker/DatePicker'
+import TimeInput from '../timeInput/TimeInput'
 
 function TaskCreate() {
+    const [selectedTime, setSelectedTime] = useState('')
+
+    const handleTimeChange = useCallback((time: string) => {
+        setSelectedTime(time)
+        console.log('Selected time:', time)
+    }, [])
+
     return (
         <Box>
             <Box
@@ -78,16 +86,11 @@ function TaskCreate() {
                     mt: '24px',
                 }}
             >
-                {/* <MiniRoundedInput
-                    sx={{
-                        width: '117px',
-                    }}
-                /> */}
                 <DatePicker />
-                <MiniRoundedInput
-                    sx={{
-                        width: '98px',
-                    }}
+                <TimeInput 
+                    initialTime={selectedTime} 
+                    onChange={handleTimeChange}
+                    label="Время"
                 />
             </Box>
         </Box>
