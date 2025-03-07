@@ -1,13 +1,78 @@
-// import { RootState } from '@shared/model'
+import { RootState } from '@app/config/redux/store'
+import { isToday, isTomorrow, isThisWeek } from 'date-fns'
+import { createSelector } from '@reduxjs/toolkit'
 
-// export function getHabits(state: RootState) {
-//     const habits = state.habits
+// Base selector
+export const getTasks = (state: RootState) => state.tasks?.data || []
 
-//     return habits
-// }
+// Memoized selectors for better performance
+export const getTaskById = (state: RootState, taskId: string) => 
+    getTasks(state).find(({ id }) => id === taskId)
 
-// export function getHabitById(state: RootState, habitId: string) {
-//     const habit = state.habits.find(({ id }) => habitId === id)
+export const getTasksByCategory = createSelector(
+    [getTasks, (_, categoryId: string) => categoryId],
+    (tasks, categoryId) => {
+        if (categoryId === 'all') {
+            return tasks
+        }
+        return tasks.filter(task => task.category.id === categoryId)
+    }
+)
 
-//     return habit
-// }
+export const getTodayTasks = createSelector(
+    [getTasks],
+    (tasks) => {
+        return tasks.filter(task => {
+            try {
+                return isToday(new Date(task.date))
+            } catch (error) {
+                return false
+            }
+        })
+    }
+)
+
+export const getTomorrowTasks = createSelector(
+    [getTasks],
+    (tasks) => {
+        return tasks.filter(task => {
+            try {
+                return isTomorrow(new Date(task.date))
+            } catch (error) {
+                return false
+            }
+        })
+    }
+)
+
+export const getThisWeekTasks = createSelector(
+    [getTasks],
+    (tasks) => {
+        return tasks.filter(task => {
+            try {
+                const taskDate = new Date(task.date)
+                return isThisWeek(taskDate) && !isToday(taskDate) && !isTomorrow(taskDate)
+            } catch (error) {
+                return false
+            }
+        })
+    }
+)
+
+export const getLaterTasks = createSelector(
+    [getTasks],
+    (tasks) => {
+        return tasks.filter(task => {
+            try {
+                return !isThisWeek(new Date(task.date))
+            } catch (error) {
+                return false
+            }
+        })
+    }
+)
+
+export const getFavoriteTasks = createSelector(
+    [getTasks],
+    (tasks) => tasks.filter(task => task.isFavorite)
+)

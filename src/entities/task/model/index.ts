@@ -1,7 +1,26 @@
-import habits from './tasksSlice'
-// import { getHabits, getHabitById } from './selectors'
+import tasks from './tasksSlice'
+import {
+    getTasks,
+    getTaskById,
+    getTasksByCategory,
+    getTodayTasks,
+    getTomorrowTasks,
+    getThisWeekTasks,
+    getLaterTasks,
+    getFavoriteTasks
+} from './selectors'
 import ITask from './ITask.interface'
 
 export type { ITask }
 
-export { /* getHabitById, getHabits, */ habits }
+export {
+    tasks,
+    getTasks,
+    getTaskById,
+    getTasksByCategory,
+    getTodayTasks,
+    getTomorrowTasks,
+    getThisWeekTasks,
+    getLaterTasks,
+    getFavoriteTasks
+}

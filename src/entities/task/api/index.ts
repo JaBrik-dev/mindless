@@ -1,1 +1,7 @@
-export { fetchTasks } from './habitsApi'
+export {
+    fetchTasks,
+    toggleFavoriteTask,
+    createTask,
+    deleteTask,
+    updateTask
+} from './tasksApi'

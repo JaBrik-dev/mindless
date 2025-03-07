@@ -1,4 +1,10 @@
-import { fetchTasks } from '../api'
+import {
+    fetchTasks,
+    toggleFavoriteTask,
+    createTask,
+    deleteTask,
+    updateTask
+} from '../api'
 
 import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
 
@@ -21,6 +27,34 @@ const tasksSlice = createSlice({
             ITask[],
             typeof fetchTasks
         >(builder, fetchTasks)
+        .addCase(toggleFavoriteTask.fulfilled, (state, action) => {
+            const { id, isFavorite } = action.payload
+            state.data = state.data.map(task => {
+                if (task.id === id) {
+                    return {
+                        ...task,
+                        isFavorite: !task.isFavorite
+                    }
+                }
+                return task
+            })
+        })
+        .addCase(createTask.fulfilled, (state, action) => {
+            state.data.push(action.payload)
+        })
+        .addCase(deleteTask.fulfilled, (state, action) => {
+            const taskId = action.payload
+            state.data = state.data.filter(task => task.id !== taskId)
+        })
+        .addCase(updateTask.fulfilled, (state, action) => {
+            const updatedTask = action.payload
+            state.data = state.data.map(task => {
+                if (task.id === updatedTask.id) {
+                    return updatedTask
+                }
+                return task
+            })
+        })
     },
 })
 
