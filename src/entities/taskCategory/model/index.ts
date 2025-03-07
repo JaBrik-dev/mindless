@@ -1,6 +1,6 @@
 import taskCategories from './taskCategoriesSlice'
-import ICategory from './ICategory.interface'
+import ITaskCategory from './ITaskCategory.interface'
 
-export type { ICategory }
+export type { ITaskCategory }
 
 export { taskCategories }

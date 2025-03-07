@@ -1,4 +1,4 @@
-import { ICategory } from '@entities/taskCategory/@x/task'
+import { ITaskCategory } from '@entities/taskCategory/@x/task'
 
 interface ITask {
     id: string
@@ -6,7 +6,7 @@ interface ITask {
     title: string
     subtitle: string
     isFavorite: boolean
-    category: ICategory
+    category: ITaskCategory
 }
 
 export default ITask

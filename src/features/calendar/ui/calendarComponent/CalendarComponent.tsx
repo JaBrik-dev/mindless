@@ -135,9 +135,8 @@ function CalendarComponent({
             const selectedDay = selectedDates[`${day}`]
 
             return (
-                <Grid2 size={1.71428571429}>
+                <Grid2 key={dayNumber} size={1.71428571429}>
                     <CalendarDayComponent
-                        key={dayNumber}
                         disabled={disabled}
                         nobg={nobg}
                         date={day}
@@ -166,12 +165,11 @@ function CalendarComponent({
     const headerWeekNames = useMemo(() => {
         return weekNames.map((name) => {
             return (
-                <Grid2 size={1.71428571429}>
+                <Grid2 key={name} size={1.71428571429}>
                     <Typography
                         sx={(theme) => ({
                             color: theme.palette.primary.dark,
                         })}
-                        key={name}
                     >
                         {name}
                     </Typography>

@@ -1,8 +1,8 @@
-interface ICategory {
+interface ITaskCategory {
     id: string
     name: string
     color: string
     icon: string
 }
 
-export default ICategory
+export default ITaskCategory

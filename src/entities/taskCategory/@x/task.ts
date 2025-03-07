@@ -1,3 +1,3 @@
-import ICategory from '../model/ICategory.interface'
+import ITaskCategory from '../model/ITaskCategory.interface'
 
-export type { ICategory }
+export type { ITaskCategory }

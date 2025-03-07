@@ -1,4 +1,4 @@
-import { ICategory } from '@entities/taskCategory/model'
+import { ITaskCategory } from '@entities/taskCategory/model'
 import home from '@assets/icons/category-icons/briefcase.svg'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChipComponent } from '@shared/ui'
@@ -9,7 +9,7 @@ interface IProps extends BoxProps {
     onSelectCategory: (categoryId?: string) => void
 }
 
-const data: ICategory[] = [
+const data: ITaskCategory[] = [
     {
         id: '1',
         name: 'Работа',
@@ -32,7 +32,7 @@ const data: ICategory[] = [
 
 function CategoriesList({ onSelectCategory, sx, ...props }: IProps) {
     const [categories, setCategories] = useState<
-        (ICategory & { isActive: boolean })[]
+        (ITaskCategory & { isActive: boolean })[]
     >([])
 
     useEffect(() => {

@@ -1,7 +1,10 @@
 import { Box, IconButton, Typography } from '@mui/material'
 
-import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+// import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline'
+// import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
+import IncrIcon from '@assets/icons/counter-icons/incr-icon.svg?react'
+import DecrIcon from '@assets/icons/counter-icons/decr-icon.svg?react'
+
 import { CounterSizes, ICounterProps } from '@shared/model'
 
 const sizes = {
@@ -39,7 +42,7 @@ function CounterComponent({
                     }
                 }}
             >
-                <RemoveCircleOutlineIcon fontSize="inherit" />
+                <DecrIcon fontSize="inherit" />
             </IconButton>
             <Typography fontSize={fontSize}>{count}</Typography>
             <IconButton
@@ -51,7 +54,7 @@ function CounterComponent({
                     }
                 }}
             >
-                <AddCircleOutlineIcon fontSize="inherit" />
+                <IncrIcon fontSize="inherit" />
             </IconButton>
         </Box>
     )

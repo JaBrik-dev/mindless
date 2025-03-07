@@ -20,6 +20,7 @@ import GeneralProvider from './providers/GeneralProvider'
 import EmotionsTracker from '@pages/emotions-tracker/ui/emotionsTracker/EmotionsTracker'
 import { TaskCreate } from '@pages/task-create/ui'
 import { CalendarComponent } from '@features/calendar/ui'
+import { HabitCreate } from '@pages/habit-create/ui'
 // import { TasksPageComponent } from '@pages/tasks/ui'
 // import EmotionComponent from '@pages/emotions/ui/emotionComponent/EmotionComponent'
 // import { Box } from '@mui/material'
@@ -49,7 +50,8 @@ function App() {
             {/* <EmotionsChooseScreen /> */}
             {/* <SummaryScreen /> */}
             {/* <EmotionsTracker /> */}
-            <TaskCreate />
+            {/* <TaskCreate /> */}
+            <HabitCreate />
         </GeneralProvider>
     )
 }

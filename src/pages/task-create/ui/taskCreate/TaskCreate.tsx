@@ -1,17 +1,20 @@
-import { Box, Button, IconButton, TextField, Typography } from '@mui/material'
+import { Box, Button, TextField, Typography } from '@mui/material'
 import { useState, useCallback, useEffect } from 'react'
 
-import CloseIcon from '@assets/icons/close-icon.svg?react'
+// import CloseIcon from '@assets/icons/close-icon.svg?react'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import DatePicker from '../datePicker/DatePicker'
 import TimeInput from '../timeInput/TimeInput'
+import { CreatePageLayout } from '@shared/ui'
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
     const [taskDescription, setTaskDescription] = useState('')
     const [selectedTime, setSelectedTime] = useState('')
     const [selectedDate, setSelectedDate] = useState<Date>(new Date())
-    const [selectedCategory, setSelectedCategory] = useState<string | undefined>()
+    const [selectedCategory, setSelectedCategory] = useState<
+        string | undefined
+    >()
     const [isFormValid, setIsFormValid] = useState(false)
 
     const handleTimeChange = useCallback((time: string) => {
@@ -32,12 +35,9 @@ function TaskCreate() {
         const isDescriptionValid = taskDescription.trim() !== ''
         const isTimeValid = selectedTime !== ''
         const isCategoryValid = !!selectedCategory
-        
+
         setIsFormValid(
-            isTitleValid && 
-            isDescriptionValid && 
-            isTimeValid && 
-            isCategoryValid
+            isTitleValid && isDescriptionValid && isTimeValid && isCategoryValid
         )
     }, [taskTitle, taskDescription, selectedTime, selectedCategory])
 
@@ -50,36 +50,19 @@ function TaskCreate() {
             time: selectedTime,
             category: selectedCategory,
         }
-        
+
         console.log('Task data to submit:', taskData)
         // Add code to dispatch a create task action here
-    }, [taskTitle, taskDescription, selectedDate, selectedTime, selectedCategory])
+    }, [
+        taskTitle,
+        taskDescription,
+        selectedDate,
+        selectedTime,
+        selectedCategory,
+    ])
 
     return (
-        <Box>
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'flex-end',
-                    alignItems: 'center',
-                }}
-            >
-                <IconButton
-                    LinkComponent={'a'}
-                    href="/"
-                    sx={{
-                        fontSize: '32px',
-                    }}
-                    color="primary"
-                >
-                    <CloseIcon
-                        style={{
-                            borderRadius: '100%',
-                            boxShadow: `0px 0px 4px -2px #000000`,
-                        }}
-                    />
-                </IconButton>
-            </Box>
+        <CreatePageLayout>
             <Typography align="center" variant="h5">
                 Создайте новую задачу
             </Typography>
@@ -110,7 +93,7 @@ function TaskCreate() {
                     onChange={(e) => setTaskDescription(e.target.value)}
                 />
             </Box>
-            <Typography align="center" variant="h5">
+            <Typography align="center" variant="h6">
                 Выберите категорию задачи
             </Typography>
 
@@ -131,7 +114,10 @@ function TaskCreate() {
                     mt: '24px',
                 }}
             >
-                <DatePicker selectedDate={selectedDate} onDateChange={handleDateChange} />
+                <DatePicker
+                    selectedDate={selectedDate}
+                    onDateChange={handleDateChange}
+                />
                 <TimeInput
                     initialTime={selectedTime}
                     onChange={handleTimeChange}
@@ -156,7 +142,7 @@ function TaskCreate() {
                     Создать задачу
                 </Button>
             </Box>
-        </Box>
+        </CreatePageLayout>
     )
 }
 

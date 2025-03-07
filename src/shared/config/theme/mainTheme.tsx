@@ -24,6 +24,10 @@ const mainTheme = createTheme({
             letterSpacing: 0,
             fontWeight: 700,
         },
+        h6: {
+            fontWeight: 700,
+            fontSize: '16px',
+        },
     },
     components: {
         MuiChip: {

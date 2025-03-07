@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { ICategory } from '@entities/taskCategory/model'
+import { ITaskCategory } from '@entities/taskCategory/model'
 
 import { Box, BoxProps } from '@mui/material'
 import { ChipComponent } from '@shared/ui'
@@ -13,7 +13,7 @@ interface IProps extends BoxProps {
     disableDelete?: boolean
 }
 
-const data: ICategory[] = [
+const data: ITaskCategory[] = [
     {
         id: '1',
         name: 'Работа',
@@ -41,7 +41,7 @@ function CategoriesListComponent({
     ...props
 }: IProps) {
     const [categories, setCategories] = useState<
-        (ICategory & { isActive: boolean })[]
+        (ITaskCategory & { isActive: boolean })[]
     >([])
 
     useEffect(() => {
