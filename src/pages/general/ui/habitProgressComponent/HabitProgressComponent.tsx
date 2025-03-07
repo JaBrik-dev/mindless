@@ -2,6 +2,9 @@ import { Box } from '@mui/material'
 import { GaugeComponent } from '@shared/ui'
 
 import { IHabit } from '@entities/habit/model'
+import { useMemo } from 'react'
+
+import SVG from 'react-inlinesvg'
 
 interface IProps {
     habit: IHabit
@@ -10,6 +13,14 @@ interface IProps {
 }
 
 function HabitProgressComponent({ habit, width, height }: IProps) {
+    const percentage = useMemo(() => {
+        const percentage = Math.round(
+            (habit.finalCount / 100) * habit.currentCount * 100
+        )
+
+        return percentage
+    }, [habit])
+
     return (
         <Box
             sx={{
@@ -21,7 +32,7 @@ function HabitProgressComponent({ habit, width, height }: IProps) {
             <GaugeComponent
                 text={({ value }) => `${value}%`}
                 transformText="translate(0px, 13%)"
-                value={habit.percentage}
+                value={percentage}
                 fillColor={habit.color}
                 width={width}
                 height={height}
@@ -39,7 +50,7 @@ function HabitProgressComponent({ habit, width, height }: IProps) {
                     },
                 }}
             >
-                {habit.icon}
+                <SVG src={habit.icon}></SVG>
             </Box>
         </Box>
     )

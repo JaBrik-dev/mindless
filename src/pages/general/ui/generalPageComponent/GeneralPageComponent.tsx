@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import { Box, Button, IconButton } from '@mui/material'
 
@@ -14,6 +14,9 @@ import { ITask } from '@entities/task/model'
 import AddButton from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
 import icon from '@assets/icons/category-icons/briefcase.svg'
+import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
+import { getHabits } from '@entities/habit/model'
+import { fetchHabits } from '@entities/habit/api'
 
 const data: ITask[] = [
     {
@@ -46,10 +49,22 @@ const data: ITask[] = [
 
 function GeneralPageComponent() {
     const [tasks, setTasks] = useState(data)
+    const habits = useAppSelector(getHabits)
+    const dispatch = useAppDispatch()
+
+    useEffect(() => {
+        if (habits.length) return
+
+        dispatch(fetchHabits())
+    }, [])
 
     const handleDestroy = useCallback((taskId: string) => {
         setTasks((tasks) => tasks.filter(({ id }) => id !== taskId))
     }, [])
+
+    const sliderHabits = habits.map(({ id }) => {
+        return <HabitTrackerWidget habitId={id} />
+    })
 
     return (
         <>
@@ -68,14 +83,7 @@ function GeneralPageComponent() {
                 >
                     <AddButton />
                 </IconButton>
-                <SliderComponent
-                    slides={[
-                        <HabitTrackerWidget habitId="1" />,
-                        <HabitTrackerWidget habitId="1" />,
-                        <HabitTrackerWidget habitId="1" />,
-                        <HabitTrackerWidget habitId="1" />,
-                    ]}
-                />
+                <SliderComponent slides={sliderHabits} />
                 <Button
                     variant="contained"
                     sx={{

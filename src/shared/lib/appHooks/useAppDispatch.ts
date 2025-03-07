@@ -1,7 +1,7 @@
 import { useDispatch } from 'react-redux'
 
 function useAppDispatch() {
-    return useDispatch()
+    return useDispatch<AppDispatch>()
 }
 
 export default useAppDispatch

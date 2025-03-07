@@ -1,13 +1,11 @@
-import { RootState } from '@shared/model'
-
 export function getHabits(state: RootState) {
-    const habits = state.habits
+    const habits = state.habits.data
 
     return habits
 }
 
 export function getHabitById(state: RootState, habitId: string) {
-    const habit = state.habits.find(({ id }) => habitId === id)
+    const habit = state.habits.data.find(({ id }) => habitId === id)
 
     return habit
 }

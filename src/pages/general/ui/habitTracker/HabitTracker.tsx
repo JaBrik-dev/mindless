@@ -1,7 +1,9 @@
+import { changeHabitCount } from '@entities/habit/api/habitsApi'
+import { getHabitById } from '@entities/habit/model'
 import { SxProps, Theme } from '@mui/material'
+import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
 
 import { CounterComponent } from '@shared/ui'
-import { useState } from 'react'
 
 interface IProps {
     habitId: string
@@ -9,24 +11,37 @@ interface IProps {
 }
 
 function HabitTracker({ sx, habitId }: IProps) {
-    const [counter, setCounter] = useState(0)
+    const habit = useAppSelector((state) => getHabitById(state, habitId))
+
+    const dispatch = useAppDispatch()
 
     const incrementCounter = () => {
-        setCounter((count) => count + 1)
-    }
-    const decrementCounter = () => {
-        setCounter((count) => count - 1)
+        if (!habit) return
+
+        dispatch(changeHabitCount({ habitId, count: habit.currentCount + 1 }))
     }
 
-    console.log(habitId)
+    const decrementCounter = () => {
+        if (!habit) return
+
+        if (habit.currentCount > 0) {
+            dispatch(
+                changeHabitCount({ habitId, count: habit.currentCount - 1 })
+            )
+        }
+    }
 
     return (
-        <CounterComponent
-            onIncrement={incrementCounter}
-            onDecrement={decrementCounter}
-            count={counter}
-            sx={sx}
-        />
+        <>
+            {habit ? (
+                <CounterComponent
+                    onIncrement={incrementCounter}
+                    onDecrement={decrementCounter}
+                    count={habit.currentCount}
+                    sx={sx}
+                />
+            ) : null}
+        </>
     )
 }
 

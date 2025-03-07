@@ -27,22 +27,6 @@ function GaugeComponent({
     ...props
 }: IProps) {
     return (
-        // <Box
-        //     sx={{
-        //         position: 'relative',
-        //     }}
-        //     width={width}
-        //     height={height}
-        // >
-        // {/* <GaugeContainer
-        //     {...props}
-
-        //     value={30}
-        // >
-        //     <GaugeValueText />
-        //     <GaugeReferenceArc />
-        //     <GaugeValueArc />
-        // </GaugeContainer> */}
         <Gauge
             {...props}
             sx={(theme) => {
@@ -68,26 +52,9 @@ function GaugeComponent({
             }}
             width={width}
             height={height}
-            // text={({ value }) => `${value}%`}
         >
             {children}
         </Gauge>
-        // <Box
-        //     sx={{
-        //         position: 'absolute',
-        //         top: '45%',
-        //         left: '50%',
-        //         transform: 'translate(-50%, -50%)',
-        //         fontSize: width ? Math.floor(width / 4) : null,
-        //     }}
-        // >
-        //     <RemoveCircleOutlineIcon
-        //         sx={{
-        //             fontSize: 'inherit',
-        //         }}
-        //     />
-        // </Box>
-        // </Box>
     )
 }
 

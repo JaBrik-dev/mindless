@@ -2,9 +2,8 @@ interface IHabit {
     id: string
     finalCount: number
     currentCount: number
-    percentage: number
     color: string
-    icon: React.JSX.Element
+    icon: string
 }
 
 export default IHabit
