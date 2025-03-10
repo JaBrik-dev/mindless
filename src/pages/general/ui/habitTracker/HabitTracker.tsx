@@ -1,4 +1,4 @@
-import { changeHabitCount } from '@entities/habit/api/habitsApi'
+import { changeHabitCount } from '@entities/habit/api'
 import { getHabitById } from '@entities/habit/model'
 import { SxProps, Theme } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'

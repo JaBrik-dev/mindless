@@ -13,7 +13,7 @@ import { createSelector } from '@reduxjs/toolkit'
 // }
 
 export const getCurrScreenNum = createSelector(
-    (state: RootState) => state.emotionPage,
+    (state: RootState) => state.emotionTracker,
     (state) => {
         const { currScreenNum } = state
 
@@ -22,7 +22,7 @@ export const getCurrScreenNum = createSelector(
 )
 
 export const getSendData = createSelector(
-    (state: RootState) => state.emotionPage,
+    (state: RootState) => state.emotionTracker,
     (state) => {
         const { selectedEmotions, selectedCategory, selectedMood } = state
 

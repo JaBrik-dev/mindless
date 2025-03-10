@@ -6,6 +6,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import icon from '@assets/icons/category-icons/briefcase.svg'
 
 import { ITask } from '../model'
+import { addDays, addMonths, startOfToday, startOfWeek } from 'date-fns'
 
 // const api = baseApiInstance
 
@@ -16,7 +17,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
     const tasks: ITask[] = [
         {
             id: '1',
-            date: '2025-02-24T09:42:36.266895',
+            date: startOfToday().toISOString(),
             title: 'Закончить задачу',
             subtitle: 'Подготовить отчет',
             isFavorite: true,
@@ -29,7 +30,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
         },
         {
             id: '2',
-            date: '2025-02-26T09:42:36.266930',
+            date: startOfWeek(new Date()).toISOString(),
             title: 'Сдать проект',
             subtitle: 'Подготовить отчет',
             isFavorite: true,
@@ -42,7 +43,20 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
         },
         {
             id: '3',
-            date: '2025-02-19T09:42:36.266940',
+            date: addMonths(new Date(), 1).toISOString(),
+            title: 'Закончить задачу',
+            subtitle: 'Написать реферат',
+            isFavorite: true,
+            category: {
+                id: '2',
+                name: 'personal',
+                color: '#8696FF',
+                icon: icon,
+            },
+        },
+        {
+            id: '4',
+            date: addDays(new Date(), 1).toISOString(),
             title: 'Закончить задачу',
             subtitle: 'Написать реферат',
             isFavorite: true,
@@ -85,6 +99,16 @@ export const createTask = createAsyncThunk(
 
 export const deleteTask = createAsyncThunk(
     'tasks/deleteTask',
+    async (taskId: string) => {
+        // await api.delete(`${tasksPath}/${taskId}`)
+
+        // Mock implementation - just return the id that was deleted
+        return taskId
+    }
+)
+
+export const completeTask = createAsyncThunk(
+    'tasks/completeTask',
     async (taskId: string) => {
         // await api.delete(`${tasksPath}/${taskId}`)
 

@@ -2,8 +2,8 @@ import {
     fetchTasks,
     toggleFavoriteTask,
     createTask,
-    deleteTask,
-    updateTask
+    updateTask,
+    completeTask,
 } from '../api'
 
 import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
@@ -20,44 +20,49 @@ const initialState: IDefaultInitialSliceState<ITask[]> = {
 const tasksSlice = createSlice({
     name: 'tasks',
     initialState,
-    reducers: {},
+    reducers: {
+        setTasksStatus: (state, action: { payload: StateMachineStatuses }) => {
+            state.status = action.payload
+        },
+    },
     extraReducers: (builder) => {
         getDefaultExtraReducers<
             typeof initialState,
             ITask[],
             typeof fetchTasks
         >(builder, fetchTasks)
-        .addCase(toggleFavoriteTask.fulfilled, (state, action) => {
-            const { id, isFavorite } = action.payload
-            state.data = state.data.map(task => {
-                if (task.id === id) {
-                    return {
-                        ...task,
-                        isFavorite: !task.isFavorite
+            .addCase(toggleFavoriteTask.fulfilled, (state, action) => {
+                const { id } = action.payload
+                state.data = state.data.map((task) => {
+                    if (task.id === id) {
+                        return {
+                            ...task,
+                            isFavorite: !task.isFavorite,
+                        }
                     }
-                }
-                return task
+                    return task
+                })
             })
-        })
-        .addCase(createTask.fulfilled, (state, action) => {
-            state.data.push(action.payload)
-        })
-        .addCase(deleteTask.fulfilled, (state, action) => {
-            const taskId = action.payload
-            state.data = state.data.filter(task => task.id !== taskId)
-        })
-        .addCase(updateTask.fulfilled, (state, action) => {
-            const updatedTask = action.payload
-            state.data = state.data.map(task => {
-                if (task.id === updatedTask.id) {
-                    return updatedTask
-                }
-                return task
+            .addCase(createTask.fulfilled, (state, action) => {
+                state.data.push(action.payload)
             })
-        })
+            .addCase(completeTask.fulfilled, (state, action) => {
+                const taskId = action.payload
+                state.data = state.data.filter((task) => task.id !== taskId)
+            })
+            .addCase(updateTask.fulfilled, (state, action) => {
+                const updatedTask = action.payload
+                state.data = state.data.map((task) => {
+                    if (task.id === updatedTask.id) {
+                        return updatedTask
+                    }
+                    return task
+                })
+            })
     },
 })
 
-const { reducer } = tasksSlice
+const { reducer, actions } = tasksSlice
+export const { setTasksStatus } = actions
 
 export default reducer

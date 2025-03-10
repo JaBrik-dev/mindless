@@ -5,7 +5,7 @@ import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
 import { createSlice } from '@reduxjs/toolkit'
 import { getDefaultExtraReducers } from '@shared/lib/reduxSliceHelpers'
 import IHabit from './IHabit.interface'
-import { changeHabitCount } from '../api/habitsApi'
+import { changeHabitCount } from '../api'
 
 const initialState: IDefaultInitialSliceState<IHabit[]> = {
     data: [],

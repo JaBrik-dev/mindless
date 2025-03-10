@@ -1,4 +1,4 @@
-import tasks from './tasksSlice'
+import tasks, { setTasksStatus } from './tasksSlice'
 import {
     getTasks,
     getTaskById,
@@ -7,7 +7,7 @@ import {
     getTomorrowTasks,
     getThisWeekTasks,
     getLaterTasks,
-    getFavoriteTasks
+    getFavoriteTasks,
 } from './selectors'
 import ITask from './ITask.interface'
 
@@ -22,5 +22,6 @@ export {
     getTomorrowTasks,
     getThisWeekTasks,
     getLaterTasks,
-    getFavoriteTasks
+    getFavoriteTasks,
+    setTasksStatus,
 }

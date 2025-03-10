@@ -3,5 +3,6 @@ export {
     toggleFavoriteTask,
     createTask,
     deleteTask,
-    updateTask
-} from './tasksApi'
+    updateTask,
+    completeTask,
+} from './tasksApi'
