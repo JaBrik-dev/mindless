@@ -1,1 +1,6 @@
-export { fetchHabits } from './habitsApi'
+export { 
+    fetchTaskCategories, 
+    createTaskCategory, 
+    updateTaskCategory, 
+    deleteTaskCategory 
+} from './taskCategoriesApi'

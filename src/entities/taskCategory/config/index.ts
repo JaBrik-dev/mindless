@@ -1,3 +1,3 @@
-import habitsPath from './habitsPath'
+import tasksPath from './tasksPath'
 
-export { habitsPath }
+export { tasksPath }

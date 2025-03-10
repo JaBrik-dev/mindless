@@ -17,6 +17,7 @@
 - Error handling: Status enums for API states, conditional rendering for errors
 - Architecture: Feature-based folders (entities, features, widgets, pages)
 - CSS: Emotion/styled-components with .scss for complex components
+- Redux: RootState and AppDispatch are globally declared in src/types - don't import them from store
 
 ## Project Structure
 - src/entities: Domain entities (task, habit, mood)

@@ -3,9 +3,10 @@ import { configureStore } from '@reduxjs/toolkit'
 import { habits } from '@entities/habit/model'
 import { emotionTracker } from '@pages/emotions-tracker/model'
 import { tasks } from '@entities/task/model'
+import { taskCategories } from '@entities/taskCategory/model'
 
 const store = configureStore({
-    reducer: { habits, emotionTracker, tasks },
+    reducer: { habits, emotionTracker, tasks, taskCategories },
     devTools: process.env.NODE_ENV !== 'production',
 })
 
