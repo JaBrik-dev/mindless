@@ -15,6 +15,9 @@ import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
 import { completeTask, fetchTasks } from '@entities/task/api'
 import { getStatus } from '@entities/task/model/selectors'
+import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
+import { fetchTaskCategories } from '@entities/taskCategory/api'
+import { ITaskCategory } from '@entities/taskCategory/model'
 
 interface ITasks {
     [key: string]: {
@@ -24,35 +27,39 @@ interface ITasks {
     }
 }
 
-const categoriesData = [
-    {
-        id: 'all',
-    },
-    {
-        id: '1',
-        name: 'Работа',
-        color: '#88A4C9',
-    },
-    {
-        id: '2',
-        name: 'Дом',
-        color: '#88A4C9',
-    },
-    {
-        id: '3',
-        name: 'Здоровье',
-        color: '#88A4C9',
-    },
-]
+// const categoriesData = [
+//     {
+//         id: 'all',
+//     },
+//     {
+//         id: '1',
+//         name: 'Работа',
+//         color: '#88A4C9',
+//     },
+//     {
+//         id: '2',
+//         name: 'Дом',
+//         color: '#88A4C9',
+//     },
+//     {
+//         id: '3',
+//         name: 'Здоровье',
+//         color: '#88A4C9',
+//     },
+// ]
+
+type TaskPageCategory = Partial<ITaskCategory>
 
 function TasksPageComponent() {
     // const oldTasks = useRef<ITasks>({})
     const dataTasks = useAppSelector(getTasks)
     const status = useAppSelector(getStatus)
+    const dataCategories = useAppSelector(getAllTaskCategories)
 
     const dispatch = useAppDispatch()
 
     const [tasks, setTasks] = useState<ITasks | null>(null)
+    const [taskCategories, setTaskCategories] = useState<TaskPageCategory[]>([])
     const [selectedCategory, setSelectedCategory] = useState('all')
 
     const handleDestroy = useCallback(
@@ -88,10 +95,26 @@ function TasksPageComponent() {
         if (!dataTasks.length) {
             dispatch(fetchTasks())
         }
-    }, [dataTasks, dispatch])
+
+        if (!dataCategories.length) {
+            dispatch(fetchTaskCategories())
+        }
+    }, [dataCategories.length, dataTasks, dispatch])
 
     useEffect(() => {
-        if (tasks || !dataTasks.length) return
+        if (!dataCategories.length) return
+
+        const newCategories: TaskPageCategory[] = [...dataCategories]
+
+        newCategories.push({
+            id: 'all',
+        })
+
+        setTaskCategories(newCategories)
+    }, [dataCategories])
+
+    useEffect(() => {
+        if (tasks || !dataTasks.length || !taskCategories.length) return
 
         setStatus(StateMachineStatuses.Loading)
 
@@ -100,7 +123,9 @@ function TasksPageComponent() {
         dataTasks.forEach(({ date, id, ...task }) => {
             const categoryLabel = getTaskCategoryLabelByDate(new Date(date))
 
-            categoriesData.forEach(({ id }) => {
+            taskCategories.forEach(({ id }) => {
+                if (!id) return
+
                 if (!categories[id]) {
                     categories[id] = {}
                 }
@@ -130,7 +155,7 @@ function TasksPageComponent() {
         setTasks(categories)
 
         setStatus(StateMachineStatuses.Idle)
-    }, [dataTasks, setStatus, tasks])
+    }, [dataCategories, dataTasks, setStatus, taskCategories, tasks])
 
     const items = useMemo(() => {
         if (status !== StateMachineStatuses.Idle || !tasks) return null

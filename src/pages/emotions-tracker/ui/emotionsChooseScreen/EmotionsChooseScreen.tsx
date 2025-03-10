@@ -1,4 +1,4 @@
-import { IEmotion, emotionsSelectors } from '@entities/emotion/model'
+import { emotionsSelectors } from '@entities/emotion/model'
 import { Box } from '@mui/material'
 import ClickableEmotion from '@pages/emotions-tracker/model/ClickableEmotion.type'
 import { useCallback, useEffect, useState } from 'react'
@@ -11,7 +11,9 @@ import { fetchEmotions } from '@entities/emotion/api'
 function EmotionsChooseScreen() {
     const dispatch = useAppDispatch()
     const emotionsList = useAppSelector(emotionsSelectors.getAllEmotions)
-    const { setEmotions: setSelectedEmotions, selectedEmotions } = useTrackerData()
+
+    const { setEmotions: setSelectedEmotions, selectedEmotions } =
+        useTrackerData()
 
     const [emotions, setEmotions] = useState<ClickableEmotion[]>([])
 
@@ -20,6 +22,8 @@ function EmotionsChooseScreen() {
     }, [dispatch])
 
     useEffect(() => {
+        if (!emotionsList.length || emotions.length) return
+
         if (emotionsList.length > 0) {
             const emotions = emotionsList.map((emotion) => {
                 const isThatEmotionSelected = selectedEmotions.find(
@@ -34,7 +38,7 @@ function EmotionsChooseScreen() {
 
             setEmotions(emotions)
         }
-    }, [emotionsList, selectedEmotions])
+    }, [emotions.length, emotionsList, selectedEmotions])
 
     const handleChooseEmotion = useCallback((emotionId: string) => {
         setEmotions((emotions) => {

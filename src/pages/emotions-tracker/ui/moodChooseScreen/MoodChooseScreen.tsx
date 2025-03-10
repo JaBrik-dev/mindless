@@ -5,9 +5,9 @@ import Mood from '../mood/Mood'
 import NextButton from '../nextButton/NextButton'
 
 import ClickableMood from '@pages/emotions-tracker/model/ClickableMood.type'
-import { IMood, moodsSelectors } from '@entities/mood/model'
+import { moodsSelectors } from '@entities/mood/model'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import { fetchMoods, trackMood } from '@entities/mood/api'
+import { fetchMoods } from '@entities/mood/api'
 import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 
 function MoodChooseScreen() {
@@ -24,6 +24,8 @@ function MoodChooseScreen() {
 
     // Update local state when moods are loaded or selected mood changes
     useEffect(() => {
+        if (!moodsList.length || moods.length) return
+
         if (moodsList.length > 0) {
             const items = moodsList.map((mood) => ({
                 ...mood,
@@ -32,7 +34,7 @@ function MoodChooseScreen() {
 
             setMoods(items)
         }
-    }, [moodsList, selectedMood?.id])
+    }, [moods.length, moodsList, selectedMood?.id])
 
     // Update tracker data when selected mood changes
     useEffect(() => {
@@ -40,7 +42,7 @@ function MoodChooseScreen() {
 
         if (selectedMood) {
             setMood(selectedMood)
-            
+
             // Track the mood selection with the current date
             // Only in a real app - commented out to avoid recording every selection during development
             // dispatch(trackMood({

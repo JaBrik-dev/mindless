@@ -10,6 +10,7 @@ function EmotionsTracker() {
         <CreatePageLayout
             btns={[
                 <Button
+                    key={1}
                     sx={{
                         visibility: currScreenNum <= 0 ? 'hidden' : 'visible',
                         fontWeight: 700,

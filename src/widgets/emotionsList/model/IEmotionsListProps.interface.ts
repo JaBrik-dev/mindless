@@ -1,4 +1,4 @@
-import { IEmotionContainer } from '@entities/emotion/model'
+import { IEmotionContainer } from '@entities/emotionContainer/model'
 
 import { BoxProps } from '@mui/material'
 

@@ -6,33 +6,14 @@ import { Box, BoxProps } from '@mui/material'
 import { ChipComponent } from '@shared/ui'
 import SVG from 'react-inlinesvg'
 
-import home from '@assets/icons/category-icons/briefcase.svg'
+import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
+import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
+import { fetchTaskCategories } from '@entities/taskCategory/api'
 
 interface IProps extends BoxProps {
     onSelectCategory: (categoryId?: string) => void
     disableDelete?: boolean
 }
-
-const data: ITaskCategory[] = [
-    {
-        id: '1',
-        name: 'Работа',
-        color: '#88A4C9',
-        icon: home,
-    },
-    {
-        id: '2',
-        name: 'Дом',
-        color: '#88A4C9',
-        icon: home,
-    },
-    {
-        id: '3',
-        name: 'Здоровье',
-        color: '#88A4C9',
-        icon: home,
-    },
-]
 
 function CategoriesListComponent({
     onSelectCategory,
@@ -40,18 +21,30 @@ function CategoriesListComponent({
     disableDelete = false,
     ...props
 }: IProps) {
+    const dataCategories = useAppSelector(getAllTaskCategories)
+
+    const dispatch = useAppDispatch()
+
     const [categories, setCategories] = useState<
         (ITaskCategory & { isActive: boolean })[]
     >([])
 
     useEffect(() => {
-        const categoriesWithActiveProp = data.map((category) => ({
+        if (dataCategories.length) return
+
+        dispatch(fetchTaskCategories())
+    }, [dataCategories.length, dispatch])
+
+    useEffect(() => {
+        if (!dataCategories.length) return
+
+        const categoriesWithActiveProp = dataCategories.map((category) => ({
             ...category,
             isActive: false,
         }))
 
         setCategories(categoriesWithActiveProp)
-    }, [])
+    }, [dataCategories])
 
     const handleDelete = useCallback(() => {
         setCategories((categories) =>

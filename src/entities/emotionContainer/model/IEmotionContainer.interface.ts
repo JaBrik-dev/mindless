@@ -1,4 +1,4 @@
-import IEmotion from './IEmotion.interface'
+import { IEmotion } from '@entities/emotion/@x/emotionContainer'
 
 interface IEmotionContainer extends IEmotion {
     value: number

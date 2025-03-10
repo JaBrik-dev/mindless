@@ -23,6 +23,7 @@ import { CalendarComponent } from '@features/calendar/ui'
 import { HabitCreate } from '@pages/habit-create/ui'
 import GeneralPageComponent from '@pages/general/ui'
 import { TasksPageComponent } from '@pages/tasks/ui'
+import { EmotionsPageComponent } from '@pages/emotions/ui'
 // import { TasksPageComponent } from '@pages/tasks/ui'
 // import EmotionComponent from '@pages/emotions/ui/emotionComponent/EmotionComponent'
 // import { Box } from '@mui/material'
@@ -45,8 +46,8 @@ function App() {
     return (
         <GeneralProvider>
             {/* <GeneralPageComponent /> */}
-            {/* <EmotionsPageComponent /> */}
-            <TasksPageComponent />
+            <EmotionsPageComponent />
+            {/* <TasksPageComponent /> */}
             {/* <CalendarComponent nobg withoutBtns /> */}
             {/* <MoodChooseScreen /> */}
             {/* <EmotionsChooseScreen /> */}
