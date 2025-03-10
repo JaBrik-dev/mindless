@@ -1,43 +1,40 @@
-import { IEmotion } from '@entities/emotion/model'
+import { IEmotion, emotionsSelectors } from '@entities/emotion/model'
 import { Box } from '@mui/material'
 import ClickableEmotion from '@pages/emotions-tracker/model/ClickableEmotion.type'
 import { useCallback, useEffect, useState } from 'react'
 import NextButton from '../nextButton/NextButton'
 import EmotionList from '../emotionList/EmotionList'
 import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
-
-const data: IEmotion[] = [
-    { label: 'Спокойствие', id: '1' },
-    { label: 'Усталость', id: '2' },
-    { label: 'Усталость', id: '3' },
-    { label: 'Усталость', id: '4' },
-    { label: 'Усталость', id: '5' },
-    { label: 'Усталость', id: '6' },
-    { label: 'Усталость', id: '7' },
-    { label: 'Усталость', id: '8' },
-]
+import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
+import { fetchEmotions } from '@entities/emotion/api'
 
 function EmotionsChooseScreen() {
-    const { setEmotions: setSelectedEmotions, selectedEmotions } =
-        useTrackerData()
+    const dispatch = useAppDispatch()
+    const emotionsList = useAppSelector(emotionsSelectors.getAllEmotions)
+    const { setEmotions: setSelectedEmotions, selectedEmotions } = useTrackerData()
 
     const [emotions, setEmotions] = useState<ClickableEmotion[]>([])
 
     useEffect(() => {
-        const emotions = data.map((emotion) => {
-            const isThatEmotionSelected = selectedEmotions.find(
-                ({ id }) => id === emotion.id
-            )?.isActive
+        dispatch(fetchEmotions())
+    }, [dispatch])
 
-            return {
-                ...emotion,
-                isActive: isThatEmotionSelected ?? false,
-            }
-        })
+    useEffect(() => {
+        if (emotionsList.length > 0) {
+            const emotions = emotionsList.map((emotion) => {
+                const isThatEmotionSelected = selectedEmotions.find(
+                    ({ id }) => id === emotion.id
+                )?.isActive
 
-        setEmotions(emotions)
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
+                return {
+                    ...emotion,
+                    isActive: isThatEmotionSelected ?? false,
+                }
+            })
+
+            setEmotions(emotions)
+        }
+    }, [emotionsList, selectedEmotions])
 
     const handleChooseEmotion = useCallback((emotionId: string) => {
         setEmotions((emotions) => {
