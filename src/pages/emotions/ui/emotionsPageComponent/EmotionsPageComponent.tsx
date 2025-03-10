@@ -1,8 +1,11 @@
+import { useState, useEffect } from 'react'
 import { CalendarComponent } from '@features/calendar/ui'
-import { Box, Typography } from '@mui/material'
+import { Box, Typography, CircularProgress } from '@mui/material'
 import MoodList from '../moodList/MoodList'
 import { IMoods } from '@entities/mood/model'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
+import { fetchEmotionContainers } from '@entities/emotionContainer/api'
+import { IEmotionContainer } from '@entities/emotionContainer/model'
 
 const moods: IMoods = {
     sad: {
@@ -31,7 +34,8 @@ const moods: IMoods = {
     },
 }
 
-const emotions = [
+// Fallback data in case API fails
+const fallbackEmotions = [
     {
         id: '1',
         label: 'Работа',
@@ -53,6 +57,29 @@ const emotions = [
 ]
 
 function EmotionsPageComponent() {
+    const [loading, setLoading] = useState(true)
+    const [emotions, setEmotions] = useState<IEmotionContainer[]>(fallbackEmotions)
+    
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                setLoading(true)
+                const data = await fetchEmotionContainers()
+                if (data && data.length > 0) {
+                    setEmotions(data)
+                }
+            } catch (error) {
+                console.error('Failed to fetch emotions:', error)
+                // Fall back to default data
+                setEmotions(fallbackEmotions)
+            } finally {
+                setLoading(false)
+            }
+        }
+        
+        fetchData()
+    }, [])
+    
     return (
         <>
             <Typography textAlign={'center'} variant="h5">
@@ -69,15 +96,21 @@ function EmotionsPageComponent() {
                 <Typography textAlign={'center'} variant="h5">
                     Задачи и эмоции
                 </Typography>
-                <EmotionsListComponent
-                    mt={'24px'}
-                    itemFontWeight={700}
-                    labelPlaceSide="up"
-                    maxItemWidth="86px"
-                    itemHeight="259px"
-                    emotionsGap="20px"
-                    emotions={emotions}
-                />
+                {loading ? (
+                    <Box display="flex" justifyContent="center" mt="24px">
+                        <CircularProgress />
+                    </Box>
+                ) : (
+                    <EmotionsListComponent
+                        mt={'24px'}
+                        itemFontWeight={700}
+                        labelPlaceSide="up"
+                        maxItemWidth="86px"
+                        itemHeight="259px"
+                        emotionsGap="20px"
+                        emotions={emotions}
+                    />
+                )}
             </Box>
         </>
     )

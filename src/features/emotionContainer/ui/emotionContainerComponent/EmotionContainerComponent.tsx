@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 
 import { ICapacityComponentProps } from '@shared/model'
+import { IEmotionContainer } from '@entities/emotionContainer/model'
 
 import { CapacityComponent } from '@shared/ui'
 
 interface IProps extends Omit<ICapacityComponentProps, 'color' | 'value'> {
     colors: string[]
     value: number
+    id?: string
+    label?: string
 }
 
 function getGradientColors(colors: string[]) {
@@ -25,7 +28,7 @@ function getGradientColors(colors: string[]) {
     return []
 }
 
-function EmotionContainerComponent({ colors, value, ...props }: IProps) {
+function EmotionContainerComponent({ colors, value, id, label, ...props }: IProps) {
     const gradientColor =
         colors.length > 1
             ? `linear-gradient(${getGradientColors(colors)})`
