@@ -6,6 +6,8 @@ import IDefaultInitialSliceState from './IDefaultInitialState.interface'
 import StateMachineStatuses from './StateMachineStatuses.enum'
 import CounterSizes from './CounterSizes.enum'
 
+import { menuPages } from './menuPages'
+
 export type {
     ICounterProps,
     IDefaultInitialSliceState,
@@ -13,4 +15,4 @@ export type {
     ICapacityComponentProps,
 }
 
-export { StateMachineStatuses, CounterSizes }
+export { StateMachineStatuses, CounterSizes, menuPages }

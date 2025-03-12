@@ -8,9 +8,4 @@ import { setMoodsStatus, setMoodHistoryStatus } from './moodsSlice'
 
 export type { IMood, IMoods, IMoodTrack, IMoodRecord }
 
-export {
-    moods,
-    moodsSelectors,
-    setMoodsStatus,
-    setMoodHistoryStatus
-}
+export { moods, moodsSelectors, setMoodsStatus, setMoodHistoryStatus }

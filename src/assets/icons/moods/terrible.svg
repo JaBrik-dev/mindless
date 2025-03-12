@@ -1,11 +1,16 @@
 <svg
-    width="98"
-    height="98"
+    width="1em"
+    height="1em"
     viewBox="0 0 98 98"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
 >
-    <rect width="98" height="98" rx="12" fill="url(#terrible-mood_gradient)" />
+    <rect
+        width="1em"
+        height="1em"
+        rx="12"
+        fill="url(#terrible-mood_gradient)"
+    />
     <path
         d="M19 59.9412L27.2353 53.4706L19 47"
         stroke="white"

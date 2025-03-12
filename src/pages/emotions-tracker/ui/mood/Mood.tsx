@@ -8,6 +8,8 @@ interface IProps extends Omit<CheckboxProps, 'onClick'> {
     onClick?: (moodId: string) => void
 }
 
+const moodSize = '98px'
+
 function Mood({ mood, onClick, ...props }: IProps) {
     return (
         <Box
@@ -29,11 +31,17 @@ function Mood({ mood, onClick, ...props }: IProps) {
                         onClick(mood.id)
                     }}
                     checked={mood.isActive}
-                    checkedIcon={<SVG src={mood.icon} />}
-                    icon={<SVG opacity={'0.7'} src={mood.icon} />}
+                    checkedIcon={<SVG fontSize={moodSize} src={mood.icon} />}
+                    icon={
+                        <SVG
+                            fontSize={moodSize}
+                            opacity={'0.7'}
+                            src={mood.icon}
+                        />
+                    }
                 />
             ) : (
-                <SVG src={mood.icon} />
+                <SVG fontSize={moodSize} src={mood.icon} />
             )}
             <Typography align="center">{mood.name}</Typography>
         </Box>

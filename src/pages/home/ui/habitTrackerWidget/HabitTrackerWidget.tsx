@@ -3,7 +3,7 @@ import HabitTracker from '../habitTracker/HabitTracker'
 
 import { Box } from '@mui/material'
 
-import { HABIT_TRACKER_HEIGHT, HABIT_TRACKER_WIDTH } from '@pages/general/model'
+import { HABIT_TRACKER_HEIGHT, HABIT_TRACKER_WIDTH } from '@pages/home/model'
 import { getHabitById } from '@entities/habit/model'
 import { useAppSelector } from '@shared/lib/appHooks'
 

@@ -19,6 +19,8 @@ import { getHabits } from '@entities/habit/model'
 import { fetchHabits } from '@entities/habit/api'
 import { completeTask, fetchTasks } from '@entities/task/api'
 import { isSameDay } from 'date-fns'
+import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
+import { Link } from 'react-router'
 
 // const data: ITask[] = [
 //     {
@@ -49,7 +51,7 @@ import { isSameDay } from 'date-fns'
 //     },
 // ]
 
-function GeneralPageComponent() {
+function HomePageComponent() {
     const tasks = useAppSelector(getThisWeekTasks)
     const habits = useAppSelector(getHabits)
     const dispatch = useAppDispatch()
@@ -88,7 +90,7 @@ function GeneralPageComponent() {
     }, [currDate, tasks])
 
     return (
-        <>
+        <MenuLayout>
             <Box
                 sx={{
                     display: 'flex',
@@ -98,6 +100,8 @@ function GeneralPageComponent() {
                 }}
             >
                 <IconButton
+                    component={Link}
+                    to={'/habit-create'}
                     sx={{
                         fontSize: '36px',
                     }}
@@ -123,6 +127,8 @@ function GeneralPageComponent() {
                     mt: '24px',
                 }}
                 fullWidth
+                component={Link}
+                to={'/emotions-tracker'}
                 color="secondary"
                 variant="contained"
             >
@@ -130,6 +136,8 @@ function GeneralPageComponent() {
             </Button>
             <EmotionsCalendar mt={'24px'} />
             <Button
+                component={Link}
+                to={'/task-create'}
                 sx={{
                     mt: '24px',
                 }}
@@ -154,8 +162,8 @@ function GeneralPageComponent() {
                 items={filtredTasksByDate}
                 mt={'34px'}
             />
-        </>
+        </MenuLayout>
     )
 }
 
-export default GeneralPageComponent
+export default HomePageComponent

@@ -29,7 +29,8 @@
             "@entities/*": ["src/entities/*"],
             "@features/*": ["src/features/*"],
             "@widgets/*": ["src/widgets/*"],
-            "@pages/*": ["src/pages/*"]
+            "@pages/*": ["src/pages/*"],
+            "@app/*": ["src/app/*"]
         }
     },
     "include": ["src"]

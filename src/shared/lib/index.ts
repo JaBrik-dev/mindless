@@ -4,4 +4,6 @@ import numberUtilities from './numberUtilities'
 
 import appHooks from './appHooks'
 
-export { typescriptGuards, numberUtilities, appHooks }
+import localStorage from './localStorage'
+
+export { typescriptGuards, numberUtilities, appHooks, localStorage }

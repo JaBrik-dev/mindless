@@ -99,6 +99,7 @@ function TaskCreate() {
 
             <CategoriesListComponent
                 onSelectCategory={handleCategorySelect}
+                disableDelete
                 sx={{
                     justifyContent: 'center',
                     gap: '8px',

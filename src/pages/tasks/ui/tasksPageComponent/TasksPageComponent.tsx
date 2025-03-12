@@ -18,6 +18,7 @@ import { getStatus } from '@entities/task/model/selectors'
 import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
 import { fetchTaskCategories } from '@entities/taskCategory/api'
 import { ITaskCategory } from '@entities/taskCategory/model'
+import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 
 interface ITasks {
     [key: string]: {
@@ -178,7 +179,7 @@ function TasksPageComponent() {
     }, [status, handleDestroy, tasks, selectedCategory])
 
     return (
-        <>
+        <MenuLayout>
             <Typography textAlign={'center'} variant="h5">
                 Дневник задач
             </Typography>
@@ -187,7 +188,7 @@ function TasksPageComponent() {
                 onSelectCategory={handleFilterTasksByCategory}
             />
             {items}
-        </>
+        </MenuLayout>
     )
 }
 

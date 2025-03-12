@@ -3,6 +3,7 @@ import { PropsWithChildren, ReactNode } from 'react'
 import { Box, IconButton } from '@mui/material'
 
 import CloseIcon from '@assets/icons/close-icon.svg?react'
+import { Link } from 'react-router'
 
 interface IProps extends PropsWithChildren {
     btns?: ReactNode[]
@@ -20,8 +21,8 @@ function CreatePageLayout({ children, btns = [] }: IProps) {
             >
                 {btns}
                 <IconButton
-                    LinkComponent={'a'}
-                    href="/"
+                    component={Link}
+                    to="/home"
                     sx={{
                         fontSize: '32px',
                     }}

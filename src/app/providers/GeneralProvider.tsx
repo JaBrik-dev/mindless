@@ -1,21 +1,18 @@
-import { ReactNode } from 'react'
-
 import CustomThemeProvider from './CustomThemeProvider'
 import ReduxProvider from './ReduxProvider'
 import LocaleProvider from './LocaleProvider'
-import { Container } from '@mui/material'
+import RoutesProvider from './RoutesProvider'
+import AuthProvider from './AuthProvider'
 
-interface IProps {
-    children: ReactNode
-}
-
-function GeneralProvider({ children }: IProps) {
+function GeneralProvider() {
     return (
         <CustomThemeProvider>
             <LocaleProvider>
-                <ReduxProvider>
-                    <Container>{children}</Container>
-                </ReduxProvider>
+                <AuthProvider>
+                    <ReduxProvider>
+                        <RoutesProvider />
+                    </ReduxProvider>
+                </AuthProvider>
             </LocaleProvider>
         </CustomThemeProvider>
     )

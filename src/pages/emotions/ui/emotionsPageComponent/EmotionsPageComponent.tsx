@@ -6,6 +6,7 @@ import { IMoods } from '@entities/mood/model'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
 import { fetchEmotionContainers } from '@entities/emotionContainer/api'
 import { IEmotionContainer } from '@entities/emotionContainer/model'
+import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 
 const moods: IMoods = {
     sad: {
@@ -58,8 +59,9 @@ const fallbackEmotions = [
 
 function EmotionsPageComponent() {
     const [loading, setLoading] = useState(true)
-    const [emotions, setEmotions] = useState<IEmotionContainer[]>(fallbackEmotions)
-    
+    const [emotions, setEmotions] =
+        useState<IEmotionContainer[]>(fallbackEmotions)
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -76,12 +78,12 @@ function EmotionsPageComponent() {
                 setLoading(false)
             }
         }
-        
+
         fetchData()
     }, [])
-    
+
     return (
-        <>
+        <MenuLayout>
             <Typography textAlign={'center'} variant="h5">
                 Дневник эмоций
             </Typography>
@@ -112,7 +114,7 @@ function EmotionsPageComponent() {
                     />
                 )}
             </Box>
-        </>
+        </MenuLayout>
     )
 }
 

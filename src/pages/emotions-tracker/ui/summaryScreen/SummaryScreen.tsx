@@ -10,6 +10,7 @@ import EmotionList from '../emotionList/EmotionList'
 import { MiniRoundedInput } from '@shared/ui'
 import { useAppDispatch } from '@shared/lib/appHooks'
 import { trackMood } from '@entities/mood/api'
+import dayjs from 'dayjs'
 
 // const emotions: IEmotion[] = [
 //     { label: 'Спокойствие', id: '1' },
@@ -30,16 +31,18 @@ function SummaryScreen() {
     function handleSelectCategory(categoryId?: string) {
         setCategory(categoryId ?? null)
     }
-    
+
     const handleSubmit = () => {
         // When submitting data, also track the mood in our mood tracking system
         if (selectedMood) {
-            dispatch(trackMood({
-                moodId: selectedMood.id,
-                date: new Date().toISOString()
-            }))
+            dispatch(
+                trackMood({
+                    moodId: selectedMood.id,
+                    date: new Date().toISOString(),
+                })
+            )
         }
-        
+
         // Then send the rest of the data
         sendData()
     }
@@ -59,7 +62,7 @@ function SummaryScreen() {
                     sx={{
                         maxWidth: '98px',
                     }}
-                    value={'12:00'}
+                    value={dayjs(new Date()).format('HH:mm')}
                 />
             </Box>
             <Box mt={'32px'}>
