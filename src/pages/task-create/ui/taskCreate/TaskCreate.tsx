@@ -6,6 +6,13 @@ import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import DatePicker from '../datePicker/DatePicker'
 import TimeInput from '../timeInput/TimeInput'
 import { CreatePageLayout } from '@shared/ui'
+import { useAppDispatch } from '@shared/lib/appHooks'
+import { createTask } from '@entities/task/api'
+import { useNavigate } from 'react-router'
+
+function formatTime(time: string) {
+    return time + ':00'
+}
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
@@ -16,6 +23,8 @@ function TaskCreate() {
         string | undefined
     >()
     const [isFormValid, setIsFormValid] = useState(false)
+
+    const dispatch = useAppDispatch()
 
     const handleTimeChange = useCallback((time: string) => {
         setSelectedTime(time)
@@ -41,17 +50,20 @@ function TaskCreate() {
         )
     }, [taskTitle, taskDescription, selectedTime, selectedCategory])
 
+    const navigate = useNavigate()
+
     const handleCreateTask = useCallback(() => {
         // Task creation logic will go here
         const taskData = {
             title: taskTitle,
             subtitle: taskDescription,
             date: selectedDate.toISOString(),
-            time: selectedTime,
-            category: selectedCategory,
+            time: formatTime(selectedTime),
+            categoryId: selectedCategory!,
         }
 
-        console.log('Task data to submit:', taskData)
+        dispatch(createTask(taskData))
+        navigate(-1)
         // Add code to dispatch a create task action here
     }, [
         taskTitle,
@@ -59,6 +71,8 @@ function TaskCreate() {
         selectedDate,
         selectedTime,
         selectedCategory,
+        dispatch,
+        navigate,
     ])
 
     return (

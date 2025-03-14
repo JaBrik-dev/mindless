@@ -1,25 +1,33 @@
 import { Box } from '@mui/material'
 import EmotionComponent from '../emotionComponent/EmotionComponent'
-import { IMoods, moodsSelectors } from '@entities/mood/model'
-import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import { useEffect } from 'react'
-import { fetchMoods, fetchMoodHistory } from '@entities/mood/api'
+import { IMoods } from '@entities/mood/model'
+import { useEffect, useState } from 'react'
+import { fetchMoodHistory } from '@entities/mood/api'
+import { StateMachineStatuses } from '@shared/model'
+import { StatusRenderer } from '@shared/ui'
 
-interface IProps {
-    moods?: IMoods
-}
-
-function MoodList({ moods: propMoods }: IProps) {
-    const dispatch = useAppDispatch()
-    const moodStats = useAppSelector(moodsSelectors.getMoodStatsForPeriod)
-    const moods = propMoods || formatMoodStats(moodStats)
+function MoodList() {
+    const [moods, setMoods] = useState<IMoods | null>()
+    const [status, setStatus] = useState(StateMachineStatuses.Loading)
 
     // Fetch moods and mood history data on component mount
     useEffect(() => {
-        dispatch(fetchMoods())
-        dispatch(fetchMoodHistory())
-    }, [dispatch])
+        setStatus(StateMachineStatuses.Loading)
+        fetchMoodHistory().then((data) => {
+            setMoods(data)
+            setStatus(StateMachineStatuses.Idle)
+        })
+    }, [])
 
+    return (
+        <StatusRenderer status={status} component={<View moods={moods!} />} />
+    )
+}
+interface IProps {
+    moods: IMoods
+}
+
+function View({ moods }: IProps) {
     const { sad, terrible, good, normal } = moods
 
     return (
@@ -68,28 +76,40 @@ function MoodList({ moods: propMoods }: IProps) {
 }
 
 // Helper function to format mood stats from the Redux store into IMoods format
-function formatMoodStats(moodStats: ReturnType<typeof moodsSelectors.getMoodStatsForPeriod>): IMoods {
-    // Default values in case some moods are missing
-    const defaultMoods: IMoods = {
-        good: { id: 'good', name: 'Отличное', color: '#E98900', percents: 0 },
-        normal: { id: 'normal', name: 'Хорошее', color: '#FED101', percents: 0 },
-        sad: { id: 'sad', name: 'Грустное', color: '#3997CA', percents: 0 },
-        terrible: { id: 'terrible', name: 'Ужасное', color: '#9358A0', percents: 0 }
-    }
+// function formatMoodStats(
+//     moodStats: ReturnType<typeof moodsSelectors.getMoodStatsForPeriod>
+// ): IMoods {
+//     // Default values in case some moods are missing
+//     const defaultMoods: IMoods = {
+//         good: { id: 'good', name: 'Отличное', color: '#E98900', percents: 0 },
+//         normal: {
+//             id: 'normal',
+//             name: 'Хорошее',
+//             color: '#FED101',
+//             percents: 0,
+//         },
+//         sad: { id: 'sad', name: 'Грустное', color: '#3997CA', percents: 0 },
+//         terrible: {
+//             id: 'terrible',
+//             name: 'Ужасное',
+//             color: '#9358A0',
+//             percents: 0,
+//         },
+//     }
 
-    // Update with actual values from stats if available
-    moodStats.forEach(stat => {
-        if (stat.id in defaultMoods) {
-            defaultMoods[stat.id as keyof IMoods] = {
-                id: stat.id as keyof IMoods,
-                name: stat.name,
-                color: stat.color,
-                percents: stat.percents
-            }
-        }
-    })
+//     // Update with actual values from stats if available
+//     moodStats.forEach((stat) => {
+//         if (stat.id in defaultMoods) {
+//             defaultMoods[stat.id as keyof IMoods] = {
+//                 id: stat.id as keyof IMoods,
+//                 name: stat.name,
+//                 color: stat.color,
+//                 percents: stat.percents,
+//             }
+//         }
+//     })
 
-    return defaultMoods
-}
+//     return defaultMoods
+// }
 
 export default MoodList

@@ -1,71 +1,23 @@
 import { useState, useEffect } from 'react'
-import { CalendarComponent } from '@features/calendar/ui'
-import { Box, Typography, CircularProgress } from '@mui/material'
+import { Box, Typography } from '@mui/material'
 import MoodList from '../moodList/MoodList'
-import { IMoods } from '@entities/mood/model'
+// import { IMoods } from '@entities/mood/model'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
 import { fetchEmotionContainers } from '@entities/emotionContainer/api'
 import { IEmotionContainer } from '@entities/emotionContainer/model'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
-
-const moods: IMoods = {
-    sad: {
-        percents: 20,
-        color: '#3997CA',
-        id: 'normal',
-        name: 'Грустное',
-    },
-    good: {
-        percents: 40,
-        color: '#FED101',
-        id: 'normal',
-        name: 'Отличное',
-    },
-    normal: {
-        percents: 50,
-        color: '#E98900',
-        id: 'normal',
-        name: 'Нормальное',
-    },
-    terrible: {
-        percents: 100,
-        color: '#9358A0',
-        id: 'normal',
-        name: 'Ужасное',
-    },
-}
-
-// Fallback data in case API fails
-const fallbackEmotions = [
-    {
-        id: '1',
-        label: 'Работа',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-    {
-        id: '2',
-        label: 'Дом',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-    {
-        id: '3',
-        label: 'Спорт',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-]
+import EmotionsCalandar from '../emotionsCalendar/EmotionsCalandar'
+import { StateMachineStatuses } from '@shared/model'
+import { StatusRenderer } from '@shared/ui'
 
 function EmotionsPageComponent() {
-    const [loading, setLoading] = useState(true)
-    const [emotions, setEmotions] =
-        useState<IEmotionContainer[]>(fallbackEmotions)
+    const [status, setStatus] = useState(StateMachineStatuses.Loading)
+    const [emotions, setEmotions] = useState<IEmotionContainer[]>([])
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLoading(true)
+                setStatus(StateMachineStatuses.Loading)
                 const data = await fetchEmotionContainers()
                 if (data && data.length > 0) {
                     setEmotions(data)
@@ -73,9 +25,9 @@ function EmotionsPageComponent() {
             } catch (error) {
                 console.error('Failed to fetch emotions:', error)
                 // Fall back to default data
-                setEmotions(fallbackEmotions)
+                setStatus(StateMachineStatuses.Error)
             } finally {
-                setLoading(false)
+                setStatus(StateMachineStatuses.Idle)
             }
         }
 
@@ -87,32 +39,32 @@ function EmotionsPageComponent() {
             <Typography textAlign={'center'} variant="h5">
                 Дневник эмоций
             </Typography>
-            <CalendarComponent mt={'24px'} disabled />
+            <EmotionsCalandar />
             <Box mt={'24px'}>
                 <Typography textAlign={'center'} variant="h5">
                     Какие эмоции я <br /> испытывал за неделю
                 </Typography>
-                <MoodList moods={moods} />
+                <MoodList />
             </Box>
             <Box mt={'24px'}>
                 <Typography textAlign={'center'} variant="h5">
                     Задачи и эмоции
                 </Typography>
-                {loading ? (
-                    <Box display="flex" justifyContent="center" mt="24px">
-                        <CircularProgress />
-                    </Box>
-                ) : (
-                    <EmotionsListComponent
-                        mt={'24px'}
-                        itemFontWeight={700}
-                        labelPlaceSide="up"
-                        maxItemWidth="86px"
-                        itemHeight="259px"
-                        emotionsGap="20px"
-                        emotions={emotions}
-                    />
-                )}
+
+                <StatusRenderer
+                    status={status}
+                    component={
+                        <EmotionsListComponent
+                            mt={'24px'}
+                            itemFontWeight={700}
+                            labelPlaceSide="up"
+                            maxItemWidth="86px"
+                            itemHeight="259px"
+                            emotionsGap="20px"
+                            emotions={emotions}
+                        />
+                    }
+                />
             </Box>
         </MenuLayout>
     )

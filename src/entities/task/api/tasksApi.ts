@@ -85,15 +85,32 @@ export const toggleFavoriteTask = createAsyncThunk(
 
 export const createTask = createAsyncThunk(
     'tasks/createTask',
-    async (task: Omit<ITask, 'id'>) => {
+    async (task: {
+        title: string
+        subtitle: string
+        date: string
+        time: string
+        categoryId: string
+    }) => {
         // const response = await api.post<ITask>(`${tasksPath}`, task)
         // return response.data
 
         // Mock implementation
-        return {
-            ...task,
+        const newTask: ITask = {
+            title: task.title,
+            subtitle: task.subtitle,
+            date: task.date,
+            isFavorite: false,
+            category: {
+                id: '1',
+                name: 'personal',
+                color: '#96FF86',
+                icon,
+            },
             id: Math.random().toString(36).substring(2, 9),
-        } as ITask
+        }
+
+        return newTask
     }
 )
 

@@ -4,95 +4,99 @@ import { baseApiInstance } from '@shared/api'
 
 // Mock data for development
 const mockEmotionContainers: IEmotionContainer[] = [
-  {
-    id: '1',
-    label: 'Joy',
-    value: 80,
-    colors: ['#FFD700', '#FFA500']
-  },
-  {
-    id: '2',
-    label: 'Calm',
-    value: 60,
-    colors: ['#87CEEB', '#4169E1']
-  },
-  {
-    id: '3',
-    label: 'Energy',
-    value: 40,
-    colors: ['#FF6347', '#FF0000']
-  },
-  {
-    id: '4',
-    label: 'Focus',
-    value: 70,
-    colors: ['#32CD32', '#006400']
-  }
+    {
+        id: '1',
+        label: 'Работа',
+        value: 100,
+        colors: ['#FF9600', '#FED101', '#9358A0'],
+    },
+    {
+        id: '2',
+        label: 'Дом',
+        value: 100,
+        colors: ['#FF9600', '#FED101', '#9358A0'],
+    },
+    {
+        id: '3',
+        label: 'Спорт',
+        value: 100,
+        colors: ['#FF9600', '#FED101', '#9358A0'],
+    },
 ]
 
 // Mock containers with categories
 const mockCategorizedContainers = {
-  'work': [
-    {
-      id: '5',
-      label: 'Productivity',
-      value: 65,
-      colors: ['#9370DB', '#4B0082']
-    },
-    {
-      id: '6',
-      label: 'Creativity',
-      value: 75,
-      colors: ['#FF69B4', '#C71585']
-    }
-  ],
-  'personal': [
-    {
-      id: '7',
-      label: 'Happiness',
-      value: 85,
-      colors: ['#FFFF00', '#FFD700']
-    },
-    {
-      id: '8',
-      label: 'Relaxation',
-      value: 55,
-      colors: ['#00FFFF', '#008B8B']
-    }
-  ]
+    work: [
+        {
+            id: '5',
+            label: 'Productivity',
+            value: 65,
+            colors: ['#9370DB', '#4B0082'],
+        },
+        {
+            id: '6',
+            label: 'Creativity',
+            value: 75,
+            colors: ['#FF69B4', '#C71585'],
+        },
+    ],
+    personal: [
+        {
+            id: '7',
+            label: 'Happiness',
+            value: 85,
+            colors: ['#FFFF00', '#FFD700'],
+        },
+        {
+            id: '8',
+            label: 'Relaxation',
+            value: 55,
+            colors: ['#00FFFF', '#008B8B'],
+        },
+    ],
 }
 
 // Mock weekly data
 const mockWeeklyContainers = {
-  'monday': [
-    { id: '9', label: 'Energy', value: 70, colors: ['#FF6347', '#8B0000'] },
-    { id: '10', label: 'Focus', value: 65, colors: ['#00FA9A', '#006400'] }
-  ],
-  'wednesday': [
-    { id: '11', label: 'Energy', value: 55, colors: ['#FF6347', '#8B0000'] },
-    { id: '12', label: 'Focus', value: 80, colors: ['#00FA9A', '#006400'] }
-  ],
-  'friday': [
-    { id: '13', label: 'Energy', value: 40, colors: ['#FF6347', '#8B0000'] },
-    { id: '14', label: 'Focus', value: 90, colors: ['#00FA9A', '#006400'] }
-  ]
+    monday: [
+        { id: '9', label: 'Energy', value: 70, colors: ['#FF6347', '#8B0000'] },
+        { id: '10', label: 'Focus', value: 65, colors: ['#00FA9A', '#006400'] },
+    ],
+    wednesday: [
+        {
+            id: '11',
+            label: 'Energy',
+            value: 55,
+            colors: ['#FF6347', '#8B0000'],
+        },
+        { id: '12', label: 'Focus', value: 80, colors: ['#00FA9A', '#006400'] },
+    ],
+    friday: [
+        {
+            id: '13',
+            label: 'Energy',
+            value: 40,
+            colors: ['#FF6347', '#8B0000'],
+        },
+        { id: '14', label: 'Focus', value: 90, colors: ['#00FA9A', '#006400'] },
+    ],
 }
 
 /**
  * Fetch all emotion containers
  */
 export const fetchEmotionContainers = async () => {
-  try {
-    // For development, return mock data
-    return mockEmotionContainers
+    try {
+        // For development, return mock data
+        return mockEmotionContainers
 
-    // When API is ready:
-    // const response = await baseApiInstance.get(emotionContainerPath)
-    // return response.data
-  } catch (error) {
-    console.error('Failed to fetch emotion containers:', error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.get(emotionContainerPath)
+        // return response.data
+    } catch (error) {
+        console.error('Failed to fetch emotion containers:', error)
+        throw error
+    }
 }
 
 /**
@@ -100,17 +104,24 @@ export const fetchEmotionContainers = async () => {
  * @param category - The category to filter by
  */
 export const fetchEmotionContainersByCategory = async (category: string) => {
-  try {
-    // For development, return mock data for the specified category
-    return mockCategorizedContainers[category as keyof typeof mockCategorizedContainers] || []
+    try {
+        // For development, return mock data for the specified category
+        return (
+            mockCategorizedContainers[
+                category as keyof typeof mockCategorizedContainers
+            ] || []
+        )
 
-    // When API is ready:
-    // const response = await baseApiInstance.get(`${emotionContainerPath}?category=${category}`)
-    // return response.data
-  } catch (error) {
-    console.error(`Failed to fetch emotion containers for category ${category}:`, error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.get(`${emotionContainerPath}?category=${category}`)
+        // return response.data
+    } catch (error) {
+        console.error(
+            `Failed to fetch emotion containers for category ${category}:`,
+            error
+        )
+        throw error
+    }
 }
 
 /**
@@ -118,75 +129,86 @@ export const fetchEmotionContainersByCategory = async (category: string) => {
  * @param day - The day of the week (monday, tuesday, etc.)
  */
 export const fetchEmotionContainersByDay = async (day: string) => {
-  try {
-    // For development, return mock data for the specified day
-    return mockWeeklyContainers[day.toLowerCase() as keyof typeof mockWeeklyContainers] || []
+    try {
+        // For development, return mock data for the specified day
+        return (
+            mockWeeklyContainers[
+                day.toLowerCase() as keyof typeof mockWeeklyContainers
+            ] || []
+        )
 
-    // When API is ready:
-    // const response = await baseApiInstance.get(`${emotionContainerPath}?day=${day}`)
-    // return response.data
-  } catch (error) {
-    console.error(`Failed to fetch emotion containers for day ${day}:`, error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.get(`${emotionContainerPath}?day=${day}`)
+        // return response.data
+    } catch (error) {
+        console.error(
+            `Failed to fetch emotion containers for day ${day}:`,
+            error
+        )
+        throw error
+    }
 }
 
 /**
  * Fetch weekly emotion containers
  */
 export const fetchWeeklyEmotionContainers = async () => {
-  try {
-    // For development, return all mock weekly data
-    return mockWeeklyContainers
+    try {
+        // For development, return all mock weekly data
+        return mockWeeklyContainers
 
-    // When API is ready:
-    // const response = await baseApiInstance.get(`${emotionContainerPath}/weekly`)
-    // return response.data
-  } catch (error) {
-    console.error('Failed to fetch weekly emotion containers:', error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.get(`${emotionContainerPath}/weekly`)
+        // return response.data
+    } catch (error) {
+        console.error('Failed to fetch weekly emotion containers:', error)
+        throw error
+    }
 }
 
 /**
  * Update an emotion container
  * @param emotionContainer - The updated emotion container
  */
-export const updateEmotionContainer = async (emotionContainer: IEmotionContainer) => {
-  try {
-    // For development, return the updated container
-    return emotionContainer
+export const updateEmotionContainer = async (
+    emotionContainer: IEmotionContainer
+) => {
+    try {
+        // For development, return the updated container
+        return emotionContainer
 
-    // When API is ready:
-    // const response = await baseApiInstance.put(
-    //   `${emotionContainerPath}/${emotionContainer.id}`,
-    //   emotionContainer
-    // )
-    // return response.data
-  } catch (error) {
-    console.error('Failed to update emotion container:', error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.put(
+        //   `${emotionContainerPath}/${emotionContainer.id}`,
+        //   emotionContainer
+        // )
+        // return response.data
+    } catch (error) {
+        console.error('Failed to update emotion container:', error)
+        throw error
+    }
 }
 
 /**
  * Create a new emotion container
  * @param emotionContainer - The emotion container to create
  */
-export const createEmotionContainer = async (emotionContainer: Omit<IEmotionContainer, 'id'>) => {
-  try {
-    // For development, create a mock ID and return
-    const newEmotionContainer = {
-      ...emotionContainer,
-      id: Date.now().toString()
-    }
-    return newEmotionContainer
+export const createEmotionContainer = async (
+    emotionContainer: Omit<IEmotionContainer, 'id'>
+) => {
+    try {
+        // For development, create a mock ID and return
+        const newEmotionContainer = {
+            ...emotionContainer,
+            id: Date.now().toString(),
+        }
+        return newEmotionContainer
 
-    // When API is ready:
-    // const response = await baseApiInstance.post(emotionContainerPath, emotionContainer)
-    // return response.data
-  } catch (error) {
-    console.error('Failed to create emotion container:', error)
-    throw error
-  }
+        // When API is ready:
+        // const response = await baseApiInstance.post(emotionContainerPath, emotionContainer)
+        // return response.data
+    } catch (error) {
+        console.error('Failed to create emotion container:', error)
+        throw error
+    }
 }

@@ -3,6 +3,9 @@ import CalendarDayComponent from '../calendarDayComponent/CalendarDayComponent'
 import {
     addMonths,
     getDaysInMonth,
+    isMonday,
+    isSameMonth,
+    previousMonday,
     setDate,
     startOfMonth,
     startOfWeek,
@@ -11,18 +14,24 @@ import {
 import { ColoredText } from './styles'
 import { resetHours } from '@shared/lib/hours'
 import { getFirstDay } from '@features/calendar/lib/calendar'
-import { alpha, Box, BoxProps, Grid2, Typography } from '@mui/material'
+import {
+    alpha,
+    Box,
+    BoxProps,
+    Grid2,
+    Typography,
+    useTheme,
+} from '@mui/material'
 import weekNames from '@features/calendar/config/weekNames.config'
 import formatDateToMonth from '@features/calendar/lib/date/formatDateToMonth'
 import formatDateToYear from '@features/calendar/lib/date/formatDateToYear'
 
+import { IDay } from '@features/calendar/model'
+
 import RightArrow from '@assets/icons/calendar-icons/arrow-right.svg?react'
 import LeftArrow from '@assets/icons/calendar-icons/arrow-left.svg?react'
 import ButtonWithIcon from '../buttonWithIcon/ButtonWithIcon'
-
-interface IDay {
-    color: string
-}
+import dateToStringFormat from '@features/calendar/lib/date/dateToStringFormat'
 
 interface IProps extends BoxProps {
     isWeeklyCalendar?: boolean
@@ -41,6 +50,30 @@ interface IProps extends BoxProps {
 }
 
 const currDate = new Date()
+
+function getMonthDays(month: Date, isWeekly: boolean) {
+    let firstDay = isWeekly
+        ? startOfWeek(month, { weekStartsOn: 1 })
+        : startOfMonth(month)
+
+    let days: number[]
+
+    if (!isMonday(firstDay) && !isWeekly) {
+        // Меняю первый день на предыдущий понедельник, чтобы отсчёт дней вёлся с предыдущего понедельника
+        firstDay = previousMonday(firstDay)
+
+        // Первый день не является понедельником, а мы хотим начать отсчёт дней, именно с понедельника
+        const daysFromMonday = getDaysInMonth(firstDay) - firstDay.getDate() + 1
+
+        days = Array.from(Array(getDaysInMonth(month) + daysFromMonday).keys())
+    } else if (!isWeekly) {
+        days = Array.from(Array(getDaysInMonth(month)).keys())
+    } else {
+        days = Array.from(Array(7).keys())
+    }
+
+    return { days, firstDay }
+}
 
 function CalendarComponent({
     isWeeklyCalendar = false,
@@ -64,7 +97,7 @@ function CalendarComponent({
     const [month, setMonth] = useState(startDay)
     const [selectedDates, setSelectedDates] = useState(
         selectedDays ?? {
-            [`${getFirstDay(isWeeklyCalendar, month)}`]: {
+            [dateToStringFormat(getFirstDay(isWeeklyCalendar, month))]: {
                 color: activeColor,
             },
         }
@@ -97,16 +130,18 @@ function CalendarComponent({
                 onDateSelect(date)
             }
 
+            const stringDate = dateToStringFormat(date)
+
             setSelectedDates((dates) => {
-                if (toggleDay && dates[`${date}`]) {
+                if (toggleDay && dates[stringDate]) {
                     const newDates = { ...dates }
 
-                    delete newDates[`${date}`]
+                    delete newDates[stringDate]
 
                     return newDates
                 }
 
-                const newDate = { [`${date}`]: { color: activeColor } }
+                const newDate = { [stringDate]: { color: activeColor } }
 
                 return allowMultiplySelect
                     ? {
@@ -119,33 +154,42 @@ function CalendarComponent({
         [activeColor, allowMultiplySelect, disabled, onDateSelect, toggleDay]
     )
 
+    const theme = useTheme()
+
     const days = useMemo(() => {
-        const days = isWeeklyCalendar
-            ? Array.from(Array(7).keys())
-            : Array.from(Array(getDaysInMonth(month)).keys())
-        const firstDay = isWeeklyCalendar
-            ? startOfWeek(month, { weekStartsOn: 1 })
-            : startOfMonth(month)
+        const { firstDay, days } = getMonthDays(month, isWeeklyCalendar)
 
         const daysItems = days.map((dayNumber) => {
             const day = resetHours(
                 setDate(firstDay, firstDay.getDate() + dayNumber)
             )
+            const stringDay = dateToStringFormat(day)
 
-            const selectedDay = selectedDates[`${day}`]
+            const selectedDay = selectedDates[stringDay]
+
+            const isPrevMonth = !isSameMonth(day, month)
 
             return (
                 <Grid2 key={dayNumber} size={1.71428571429}>
                     <CalendarDayComponent
-                        disabled={disabled}
+                        disabled={isPrevMonth || disabled || !!selectedDay}
                         nobg={nobg}
                         date={day}
+                        color={
+                            isPrevMonth
+                                ? theme.palette.text.disabled + ' !important'
+                                : undefined
+                        }
                         contrastColor={contrastColor}
                         isActive={selectedDay ? true : false}
                         activeColor={
                             selectedDay ? selectedDay.color : undefined
                         }
-                        onSelectDate={handleSelectDate}
+                        onSelectDate={
+                            isPrevMonth || disabled || !!selectedDay
+                                ? undefined
+                                : handleSelectDate
+                        }
                     />
                 </Grid2>
             )
@@ -153,11 +197,12 @@ function CalendarComponent({
 
         return daysItems
     }, [
-        isWeeklyCalendar,
         month,
+        isWeeklyCalendar,
         selectedDates,
         disabled,
         nobg,
+        theme.palette.text.disabled,
         contrastColor,
         handleSelectDate,
     ])

@@ -8,8 +8,7 @@ import NextButton from '../nextButton/NextButton'
 import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 import EmotionList from '../emotionList/EmotionList'
 import { MiniRoundedInput } from '@shared/ui'
-import { useAppDispatch } from '@shared/lib/appHooks'
-import { trackMood } from '@entities/mood/api'
+// import { useAppDispatch } from '@shared/lib/appHooks'
 import dayjs from 'dayjs'
 
 // const emotions: IEmotion[] = [
@@ -19,7 +18,7 @@ import dayjs from 'dayjs'
 // ]
 
 function SummaryScreen() {
-    const dispatch = useAppDispatch()
+    // const dispatch = useAppDispatch()
     const {
         selectedEmotions,
         selectedMood,
@@ -34,14 +33,14 @@ function SummaryScreen() {
 
     const handleSubmit = () => {
         // When submitting data, also track the mood in our mood tracking system
-        if (selectedMood) {
-            dispatch(
-                trackMood({
-                    moodId: selectedMood.id,
-                    date: new Date().toISOString(),
-                })
-            )
-        }
+        // if (selectedMood) {
+        //     dispatch(
+        //         trackMood({
+        //             moodId: selectedMood.id,
+        //             date: new Date().toISOString(),
+        //         })
+        //     )
+        // }
 
         // Then send the rest of the data
         sendData()

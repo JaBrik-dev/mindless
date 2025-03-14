@@ -7,20 +7,22 @@ interface IProps {
     activeColor?: string
     contrastColor?: string
     isActive: boolean
-    onSelectDate: (date: Date) => void
+    onSelectDate?: (date: Date) => void
     nobg?: boolean
     date: Date
     disabled?: boolean
+    color?: string
 }
 
 function CalendarDayComponent({
     activeColor,
     contrastColor,
     isActive,
-    onSelectDate,
+    onSelectDate = () => {},
     date,
     nobg,
     disabled = false,
+    color,
 }: IProps) {
     const day = useMemo(() => {
         if (date && isValid(date)) {
@@ -54,6 +56,7 @@ function CalendarDayComponent({
                     width: '42px',
                     height: '40px',
                     mt: '2px',
+                    color: color,
                     boxShadow: nobg ? 'none !important' : null,
                     '& .MuiChip-label': {
                         padding: '0px 0px !important',

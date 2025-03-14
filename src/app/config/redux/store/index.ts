@@ -5,10 +5,9 @@ import { emotionTracker } from '@pages/emotions-tracker/model'
 import { tasks } from '@entities/task/model'
 import { taskCategories } from '@entities/taskCategory/model'
 import { emotions } from '@entities/emotion/model'
-import { moods } from '@entities/mood/model'
 
 const store = configureStore({
-    reducer: { habits, emotionTracker, tasks, taskCategories, emotions, moods },
+    reducer: { habits, emotionTracker, tasks, taskCategories, emotions },
     devTools: process.env.NODE_ENV !== 'production',
 })
 

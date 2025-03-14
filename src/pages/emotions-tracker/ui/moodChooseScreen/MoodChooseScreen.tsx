@@ -5,22 +5,27 @@ import Mood from '../mood/Mood'
 import NextButton from '../nextButton/NextButton'
 
 import ClickableMood from '@pages/emotions-tracker/model/ClickableMood.type'
-import { moodsSelectors } from '@entities/mood/model'
-import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
+import { IMood } from '@entities/mood/model'
 import { fetchMoods } from '@entities/mood/api'
 import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
+import { StateMachineStatuses } from '@shared/model'
+import { StatusRenderer } from '@shared/ui'
 
 function MoodChooseScreen() {
-    const dispatch = useAppDispatch()
-    const moodsList = useAppSelector(moodsSelectors.getAllMoods)
+    const [moodsList, setMoodsList] = useState<IMood[]>([])
+    const [status, setStatus] = useState(StateMachineStatuses.Loading)
     const { setMood, selectedMood } = useTrackerData()
 
     const [moods, setMoods] = useState<ClickableMood[]>([])
 
     // Fetch moods on component mount
     useEffect(() => {
-        dispatch(fetchMoods())
-    }, [dispatch])
+        setStatus(StateMachineStatuses.Loading)
+        fetchMoods().then((data) => {
+            setMoodsList(data)
+            setStatus(StateMachineStatuses.Idle)
+        })
+    }, [])
 
     // Update local state when moods are loaded or selected mood changes
     useEffect(() => {
@@ -42,15 +47,8 @@ function MoodChooseScreen() {
 
         if (selectedMood) {
             setMood(selectedMood)
-
-            // Track the mood selection with the current date
-            // Only in a real app - commented out to avoid recording every selection during development
-            // dispatch(trackMood({
-            //    moodId: selectedMood.id,
-            //    date: new Date().toISOString()
-            // }))
         }
-    }, [moods, setMood, dispatch])
+    }, [moods, setMood])
 
     const handleChooseMood = useCallback((moodId: string) => {
         setMoods((moods) => {
@@ -70,19 +68,25 @@ function MoodChooseScreen() {
                 Ваше настроение сегодня?
             </Typography>
 
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    margin: '0 auto',
-                    gap: '16px 42px',
-                    width: '70%',
-                    flexWrap: 'wrap',
-                    mt: '32px',
-                }}
-            >
-                {renderItems}
-            </Box>
+            <StatusRenderer
+                component={
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            justifyContent: 'center',
+                            margin: '0 auto',
+                            gap: '16px 42px',
+                            width: '70%',
+                            flexWrap: 'wrap',
+                            mt: '32px',
+                        }}
+                    >
+                        {renderItems}
+                    </Box>
+                }
+                status={status}
+            />
+
             <NextButton disabled={!selectedMood}>Продолжить</NextButton>
         </Box>
     )
