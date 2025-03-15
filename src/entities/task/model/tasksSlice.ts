@@ -48,7 +48,14 @@ const tasksSlice = createSlice({
             })
             .addCase(completeTask.fulfilled, (state, action) => {
                 const taskId = action.payload
-                state.data = state.data.filter((task) => task.id !== taskId)
+
+                state.data = state.data.map((task) => {
+                    if (task.id === taskId) {
+                        return { ...task, isChecked: !task.isChecked }
+                    }
+
+                    return task
+                })
             })
             .addCase(updateTask.fulfilled, (state, action) => {
                 const updatedTask = action.payload

@@ -13,12 +13,17 @@ import getTaskCategoryLabelByDate from '@pages/tasks/lib/tasks/getTaskCategoryBy
 import { StateMachineStatuses } from '@shared/model'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import { completeTask, fetchTasks } from '@entities/task/api'
+import {
+    completeTask,
+    fetchCompletedTasks,
+    fetchTasks,
+} from '@entities/task/api'
 import { getStatus } from '@entities/task/model/selectors'
 import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
 import { fetchTaskCategories } from '@entities/taskCategory/api'
 import { ITaskCategory } from '@entities/taskCategory/model'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
+import formatTasks from '@pages/tasks/lib/tasks/formatTasks'
 
 interface ITasks {
     [key: string]: {
@@ -60,6 +65,7 @@ function TasksPageComponent() {
     const dispatch = useAppDispatch()
 
     const [tasks, setTasks] = useState<ITasks | null>(null)
+    // const [completedTasks, setCompletedTasks] = useState<ITasks | null>(null)
     const [taskCategories, setTaskCategories] = useState<TaskPageCategory[]>([])
     const [selectedCategory, setSelectedCategory] = useState('all')
 
@@ -70,7 +76,17 @@ function TasksPageComponent() {
 
                 Object.keys(newTasks).forEach((category) => {
                     Object.keys(newTasks[category]).forEach((timeName) => {
+                        const task = newTasks[category][timeName][taskId]
+
                         delete newTasks[category][timeName][taskId]
+
+                        if (task) {
+                            formatTasks(
+                                [{ ...task, isChecked: !task.isChecked }],
+                                taskCategories
+                            )
+                        }
+
                         dispatch(completeTask(taskId))
                     })
                 })
@@ -78,7 +94,7 @@ function TasksPageComponent() {
                 return newTasks
             })
         },
-        [dispatch]
+        [dispatch, taskCategories]
     )
 
     const handleFilterTasksByCategory = useCallback((categoryId?: string) => {
@@ -100,7 +116,7 @@ function TasksPageComponent() {
         if (!dataCategories.length) {
             dispatch(fetchTaskCategories())
         }
-    }, [dataCategories.length, dataTasks, dispatch])
+    }, [dataCategories.length, dataTasks, dispatch, taskCategories])
 
     useEffect(() => {
         if (!dataCategories.length) return
@@ -119,41 +135,9 @@ function TasksPageComponent() {
 
         setStatus(StateMachineStatuses.Loading)
 
-        const categories: ITasks = {}
+        const formatedTasks = formatTasks(dataTasks, taskCategories)
 
-        dataTasks.forEach(({ date, id, ...task }) => {
-            const categoryLabel = getTaskCategoryLabelByDate(new Date(date))
-
-            taskCategories.forEach(({ id }) => {
-                if (!id) return
-
-                if (!categories[id]) {
-                    categories[id] = {}
-                }
-
-                if (!categoryLabel.length || !categories[id]) return
-
-                if (!categories[id][categoryLabel]) {
-                    categories[id][categoryLabel] = {}
-                }
-            })
-
-            if (
-                categories[task.category.id] &&
-                categories['all'] &&
-                categories['all'][categoryLabel] &&
-                categories[task.category.id][categoryLabel]
-            ) {
-                categories[task.category.id][categoryLabel][id] = {
-                    ...task,
-                    id,
-                    date,
-                }
-                categories['all'][categoryLabel][id] = { ...task, id, date }
-            }
-        })
-
-        setTasks(categories)
+        setTasks(formatedTasks)
 
         setStatus(StateMachineStatuses.Idle)
     }, [dataCategories, dataTasks, setStatus, taskCategories, tasks])
@@ -162,21 +146,23 @@ function TasksPageComponent() {
         if (status !== StateMachineStatuses.Idle || !tasks) return null
 
         return tasksCategories.map(({ name, id }) => {
+            let items: ITask[] = []
+
+            if (tasks[selectedCategory][name]) {
+                items = Object.values(tasks[selectedCategory][name])
+            }
+
             return (
                 <TasksList
                     handleDestroy={handleDestroy}
                     mt={'24px'}
                     key={id}
-                    items={
-                        tasks[selectedCategory][name]
-                            ? Object.values(tasks[selectedCategory][name])
-                            : []
-                    }
+                    items={items}
                     label={name}
                 />
             )
         })
-    }, [status, handleDestroy, tasks, selectedCategory])
+    }, [status, tasks, selectedCategory, handleDestroy])
 
     return (
         <MenuLayout>

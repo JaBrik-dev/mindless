@@ -6,6 +6,7 @@ interface ITask {
     title: string
     subtitle: string
     isFavorite: boolean
+    isChecked: boolean
     category: ITaskCategory
 }
 

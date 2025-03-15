@@ -16,16 +16,14 @@ const AuthContext = createContext<IAuthContext>({
 
 function AuthProvider({ children }: IProps) {
     const isAuth = useMemo(() => {
-        const isAuth = getLocalStorageItem('isAuth')
+        const isAuth = getLocalStorageItem('token')
 
-        if (typeof isAuth === 'boolean') {
-            return isAuth
+        if (typeof isAuth === 'string') {
+            return !!isAuth.length
         }
 
         return false
     }, [])
-
-    console.log(isAuth)
 
     return (
         <AuthContext.Provider value={{ isAuth }}>

@@ -29,9 +29,16 @@ function TaskComponent({
     destroyTimeSec = 0.5,
     sx,
 }: IProps) {
-    const { subtitle, title, category, isFavorite, date } = task
+    const {
+        subtitle,
+        title,
+        category,
+        isFavorite,
+        date,
+        isChecked: isTaskChecked,
+    } = task
 
-    const [isChecked, setIsChecked] = useState(false)
+    const [isChecked, setIsChecked] = useState(isTaskChecked)
     const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
 
     const handleToggleFavorite = useCallback(() => {
@@ -45,7 +52,7 @@ function TaskComponent({
     const theme = useTheme()
 
     useEffect(() => {
-        if (isChecked) {
+        if (isChecked !== isTaskChecked) {
             handleDestroy(task.id)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps

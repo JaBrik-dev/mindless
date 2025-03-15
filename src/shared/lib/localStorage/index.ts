@@ -1,4 +1,5 @@
 import getLocalStorageItem from './getLocalStorageItem'
+import resetLocalStorageAndReload from './resetLocalStorageAndReload'
 
-export { getLocalStorageItem }
-export default { getLocalStorageItem }
+export { getLocalStorageItem, resetLocalStorageAndReload }
+export default { getLocalStorageItem, resetLocalStorageAndReload }

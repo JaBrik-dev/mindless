@@ -5,4 +5,5 @@ export {
     deleteTask,
     updateTask,
     completeTask,
+    fetchCompletedTasks,
 } from './tasksApi'

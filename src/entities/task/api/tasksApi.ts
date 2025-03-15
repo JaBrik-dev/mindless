@@ -27,6 +27,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
                 color: '#FF8696',
                 icon: icon,
             },
+            isChecked: false,
         },
         {
             id: '2',
@@ -40,6 +41,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
                 color: '#96FF86',
                 icon: icon,
             },
+            isChecked: false,
         },
         {
             id: '3',
@@ -53,6 +55,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
                 color: '#8696FF',
                 icon: icon,
             },
+            isChecked: true,
         },
         {
             id: '4',
@@ -66,6 +69,7 @@ export const fetchTasks = createAsyncThunk('tasks/fetchTasks', async () => {
                 color: '#8696FF',
                 icon: icon,
             },
+            isChecked: false,
         },
     ]
 
@@ -101,6 +105,7 @@ export const createTask = createAsyncThunk(
             subtitle: task.subtitle,
             date: task.date,
             isFavorite: false,
+            isChecked: false,
             category: {
                 id: '1',
                 name: 'personal',
@@ -144,3 +149,24 @@ export const updateTask = createAsyncThunk(
         return task
     }
 )
+
+export const fetchCompletedTasks = async () => {
+    const tasks: ITask[] = [
+        {
+            id: '25',
+            date: startOfToday().toISOString(),
+            title: 'Закончить задачу',
+            subtitle: 'Подготовить отчет',
+            isFavorite: true,
+            isChecked: true,
+            category: {
+                id: '3',
+                name: 'work',
+                color: '#FF8696',
+                icon: icon,
+            },
+        },
+    ]
+
+    return tasks
+}
