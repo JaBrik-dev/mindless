@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 
 import { Box, BoxProps, Checkbox, Typography, useTheme } from '@mui/material'
 
@@ -17,141 +17,172 @@ import { RoundedButton } from '@shared/ui'
 import SVG from 'react-inlinesvg'
 import { isToday, isTomorrow } from 'date-fns'
 
+import { isEqual } from 'lodash'
+
 interface IProps extends BoxProps {
     task: ITask
     handleDestroy: (taskId: string) => void
     destroyTimeSec?: number
 }
 
-function TaskComponent({
-    task,
-    handleDestroy,
-    destroyTimeSec = 0.5,
-    sx,
-}: IProps) {
-    const {
-        subtitle,
-        title,
-        category,
-        isFavorite,
-        date,
-        isChecked: isTaskChecked,
-    } = task
+const TaskComponent = memo(
+    ({ task, handleDestroy, destroyTimeSec = 0.5, sx }: IProps) => {
+        const {
+            subtitle,
+            title,
+            category,
+            isFavorite,
+            date,
+            isChecked: isTaskChecked,
+        } = task
 
-    const [isChecked, setIsChecked] = useState(isTaskChecked)
-    const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
+        const [isChecked, setIsChecked] = useState(isTaskChecked)
+        const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)
 
-    const handleToggleFavorite = useCallback(() => {
-        setIsFavoriteChecked((favorite) => !favorite)
-    }, [])
+        const isDestroying = useMemo(() => {
+            return isChecked !== isTaskChecked
+        }, [isChecked, isTaskChecked])
 
-    const handleToggleChecked = useCallback(() => {
-        setIsChecked((checked) => !checked)
-    }, [])
+        const handleToggleFavorite = useCallback(() => {
+            setIsFavoriteChecked((favorite) => !favorite)
+        }, [])
 
-    const theme = useTheme()
+        const handleToggleChecked = useCallback(() => {
+            setIsChecked((checked) => !checked)
+        }, [])
 
-    useEffect(() => {
-        if (isChecked !== isTaskChecked) {
-            handleDestroy(task.id)
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [isChecked])
+        const theme = useTheme()
 
-    return (
-        <TaskWrapper
-            initial={{ height: 'auto', opacity: 1 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{
-                opacity: 0,
-                height: 0,
-                margin: 0,
-                transition: {
-                    duration: destroyTimeSec,
-                    height: {
-                        delay: destroyTimeSec,
+        useEffect(() => {
+            if (isDestroying) {
+                handleDestroy(task.id)
+
+                setTimeout(() => {
+                    if (isDestroying) {
+                        handleToggleChecked()
+                    }
+                }, 1000)
+            }
+        }, [handleDestroy, handleToggleChecked, isDestroying, task.id])
+
+        return (
+            <TaskWrapper
+                initial={{
+                    height: 0,
+                    opacity: 0,
+                    // margin: 0,
+                    transition: {
                         duration: destroyTimeSec,
-                        ease: 'easeInOut',
+                        height: {
+                            delay: destroyTimeSec,
+                            duration: destroyTimeSec,
+                            ease: 'easeInOut',
+                        },
+                        margin: {
+                            delay: destroyTimeSec,
+                            duration: destroyTimeSec,
+                            ease: 'easeInOut',
+                        },
                     },
-                    margin: {
-                        delay: destroyTimeSec,
+                }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{
+                    opacity: 0,
+                    height: 0,
+                    margin: 0,
+                    transition: {
                         duration: destroyTimeSec,
-                        ease: 'easeInOut',
+                        height: {
+                            delay: destroyTimeSec,
+                            duration: destroyTimeSec,
+                            ease: 'easeInOut',
+                        },
+                        margin: {
+                            delay: destroyTimeSec,
+                            duration: destroyTimeSec,
+                            ease: 'easeInOut',
+                        },
                     },
-                },
-            }}
-            transition={{ duration: destroyTimeSec }}
-            sx={{
-                ...sx,
-            }}
-        >
-            <Box
+                }}
+                transition={{ duration: destroyTimeSec }}
                 sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
+                    ...sx,
                 }}
             >
-                <Typography fontSize={'0.625rem'} fontWeight={500}>
-                    {isToday(date) || isTomorrow(date)
-                        ? dayjs(date).format('hh:mm')
-                        : dayjs(date).format('DD.MM')}
-                </Typography>
-                <RoundedButton
-                    isActive
-                    activeColor={
-                        isChecked ? theme.palette.text.disabled : category.color
-                    }
-                    disabled
-                >
-                    <SVG src={category.icon} />
-                </RoundedButton>
-                <Box>
-                    <Typography
-                        lineHeight={'1.1'}
-                        color={isChecked ? 'textDisabled' : 'secondary'}
-                        sx={
-                            isChecked
-                                ? {
-                                      textDecoration: 'line-through',
-                                      textDecorationThickness: '2px',
-                                  }
-                                : null
-                        }
-                        variant="h5"
-                    >
-                        {title}
-                    </Typography>
-                    <Typography
-                        fontWeight={500}
-                        color={isChecked ? 'textDisabled' : 'secondary'}
-                        fontSize={'0.625rem'}
-                    >
-                        {subtitle}
-                    </Typography>
-                </Box>
-            </Box>
-            <TaskWrapper>
-                <Checkbox
-                    icon={<StarIcon />}
-                    checked={isFavoriteChecked}
-                    onClick={handleToggleFavorite}
-                    checkedIcon={<CheckedStarIcon />}
-                />
-                <Checkbox
-                    icon={<PrimaryCheckbox />}
+                <Box
                     sx={{
-                        '& > svg': {
-                            fontSize: '32px',
-                        },
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
                     }}
-                    checked={isChecked}
-                    onClick={handleToggleChecked}
-                    checkedIcon={<PrimaryCheckboxChecked />}
-                />
+                >
+                    <Typography fontSize={'0.625rem'} fontWeight={500}>
+                        {isToday(date) || isTomorrow(date)
+                            ? dayjs(date).format('HH:mm')
+                            : dayjs(date).format('DD.MM')}
+                    </Typography>
+                    <RoundedButton
+                        isActive
+                        activeColor={
+                            isChecked
+                                ? theme.palette.text.disabled
+                                : category.color
+                        }
+                        disabled
+                    >
+                        <SVG src={category.icon} />
+                    </RoundedButton>
+                    <Box>
+                        <Typography
+                            lineHeight={'1.1'}
+                            color={isChecked ? 'textDisabled' : 'secondary'}
+                            sx={
+                                isChecked
+                                    ? {
+                                          textDecoration: 'line-through',
+                                          textDecorationThickness: '2px',
+                                      }
+                                    : null
+                            }
+                            variant="h5"
+                        >
+                            {title}
+                        </Typography>
+                        <Typography
+                            fontWeight={500}
+                            color={isChecked ? 'textDisabled' : 'secondary'}
+                            fontSize={'0.625rem'}
+                        >
+                            {subtitle}
+                        </Typography>
+                    </Box>
+                </Box>
+                <TaskWrapper>
+                    <Checkbox
+                        icon={<StarIcon />}
+                        checked={isFavoriteChecked}
+                        onClick={handleToggleFavorite}
+                        checkedIcon={<CheckedStarIcon />}
+                    />
+                    <Checkbox
+                        icon={<PrimaryCheckbox />}
+                        sx={{
+                            '& > svg': {
+                                fontSize: '32px',
+                            },
+                        }}
+                        checked={isChecked}
+                        disabled={isDestroying}
+                        onClick={handleToggleChecked}
+                        checkedIcon={<PrimaryCheckboxChecked />}
+                    />
+                </TaskWrapper>
             </TaskWrapper>
-        </TaskWrapper>
-    )
-}
+        )
+    },
+    (prevProps, nextProps) => {
+        return isEqual(prevProps.task, nextProps.task)
+    }
+)
 
 export default TaskComponent

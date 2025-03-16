@@ -7,6 +7,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import briefcase from '@assets/icons/category-icons/briefcase.svg'
 
 import { IHabit } from '../model'
+import { uniqueId } from 'lodash'
 
 // const api = baseApiInstance
 
@@ -41,20 +42,36 @@ export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
     return habits
 })
 
+export const createHabit = createAsyncThunk(
+    'habits/createHabit',
+    async (habit: { finalCount: number; icon: string }) => {
+        // const response = await api.post<ITask>(`${tasksPath}`, task)
+        // return response.data
+
+        // Mock implementation
+        const newHabit: IHabit = {
+            id: uniqueId('10'),
+            finalCount: habit.finalCount,
+            currentCount: 0,
+            color: '#000',
+            icon: habit.icon,
+        }
+
+        return newHabit
+    }
+)
+
 export const changeHabitCount = createAsyncThunk(
     'habits/changeHabitCount',
     async (habit: { count: number; habitId: string }) => {
         // const response = await api.get<IHabit[]>(`${habitsPath}`)
         // return response.data
 
-        const habits: IHabit = {
+        const changedHabit = {
             id: habit.habitId,
-            finalCount: 10,
             currentCount: habit.count,
-            color: 'red',
-            icon: briefcase,
         }
 
-        return habits
+        return changedHabit
     }
 )

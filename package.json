@@ -25,6 +25,7 @@
         "dayjs": "^1.11.13",
         "embla-carousel-react": "^8.5.2",
         "framer-motion": "^12.4.7",
+        "lodash": "^4.17.21",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "react-inlinesvg": "^4.2.0",
@@ -36,6 +37,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^9.17.0",
+        "@types/lodash": "^4.17.16",
         "@types/node": "^22.13.1",
         "@types/react": "^18.3.18",
         "@types/react-dom": "^18.3.5",

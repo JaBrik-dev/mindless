@@ -1,15 +1,23 @@
-import { ChangeEvent, useEffect, useState } from 'react'
+import { ChangeEvent, useCallback, useEffect, useState } from 'react'
 
 import { Box, Button, Container, TextField, Typography } from '@mui/material'
 
 import { CreatePageLayout } from '@shared/ui'
 import HabitCategoriesList from '../habitCategoriesList/HabitCategoriesList'
 import HabitCounter from '../habitCounter/HabitCounter'
+import { useAppDispatch } from '@shared/lib/appHooks'
+import { createHabit } from '@entities/habit/api'
+
+import home from '@assets/icons/category-icons/briefcase.svg'
+import { useNavigate } from 'react-router'
 
 function HabitCreate() {
-    const [name, setName] = useState<string>()
+    const [name, setName] = useState<string>('')
     const [category, setCategory] = useState<string>()
+    const [finalCount, setFinalCount] = useState<number>()
     const [isAllFieldsFilled, setIsAllFieldsFilled] = useState(false)
+
+    const dispatch = useAppDispatch()
 
     const onSelectCategory = (categoryId?: string) => {
         setCategory(categoryId)
@@ -21,6 +29,24 @@ function HabitCreate() {
 
         setName(value)
     }
+
+    const onCountChange = useCallback((count: number) => {
+        setFinalCount(count)
+    }, [])
+
+    const navigate = useNavigate()
+
+    const handleCreate = useCallback(() => {
+        if (isAllFieldsFilled) {
+            dispatch(
+                createHabit({
+                    finalCount: finalCount!,
+                    icon: home,
+                })
+            )
+            navigate(-1)
+        }
+    }, [dispatch, finalCount, isAllFieldsFilled, navigate])
 
     useEffect(() => {
         const isAllFieldsFilled = !!(name && category)
@@ -44,7 +70,7 @@ function HabitCreate() {
                     fullWidth
                 />
 
-                <HabitCounter mt={'20px'} />
+                <HabitCounter onCountChange={onCountChange} mt={'20px'} />
 
                 <Typography mt={'24px'} align="center" variant="h6">
                     Выбирите иконку
@@ -64,6 +90,7 @@ function HabitCreate() {
                 >
                     <Button
                         disabled={!isAllFieldsFilled}
+                        onClick={handleCreate}
                         sx={{
                             padding: '10px 70px !important',
                         }}

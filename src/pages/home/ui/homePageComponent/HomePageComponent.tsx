@@ -22,35 +22,6 @@ import { isSameDay } from 'date-fns'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import { Link } from 'react-router'
 
-// const data: ITask[] = [
-//     {
-//         id: '1',
-//         date: `${new Date()}`,
-//         title: 'Сдать проект',
-//         subtitle: 'Написать реферат',
-//         isFavorite: true,
-//         category: {
-//             id: '1',
-//             name: 'work',
-//             color: '#FF8696',
-//             icon: icon,
-//         },
-//     },
-//     {
-//         id: '2',
-//         date: `${new Date()}`,
-//         title: 'Сдать проект',
-//         subtitle: 'Написать реферат',
-//         isFavorite: true,
-//         category: {
-//             id: '1',
-//             name: 'work',
-//             color: '#FF8696',
-//             icon: icon,
-//         },
-//     },
-// ]
-
 function HomePageComponent() {
     const tasks = useAppSelector(getThisWeekTasks)
     const habits = useAppSelector(getHabits)
@@ -86,7 +57,9 @@ function HomePageComponent() {
     }
 
     const filtredTasksByDate = useMemo(() => {
-        return tasks.filter(({ date }) => isSameDay(date, currDate))
+        return tasks.filter(
+            ({ date, isChecked }) => isSameDay(date, currDate) && !isChecked
+        )
     }, [currDate, tasks])
 
     return (

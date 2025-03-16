@@ -1,22 +1,37 @@
+import { useEffect, useState } from 'react'
+
 import { Box, BoxProps, Typography } from '@mui/material'
 import { CounterComponent } from '@shared/ui'
-import { useState } from 'react'
 
-function HabitCounter({ ...props }: BoxProps) {
+interface IProps extends BoxProps {
+    onCountChange?: (count: number) => void
+}
+
+function HabitCounter({ onCountChange = () => {}, ...props }: IProps) {
     const [counter, setCounter] = useState(0)
 
     const incrementCounter = () => {
-        setCounter((count) => count + 1)
+        setCounter((count) => {
+            const newCountNum = count + 1
+
+            return newCountNum
+        })
     }
     const decrementCounter = () => {
         setCounter((count) => {
             if (count > 0) {
-                return count - 1
+                const newCountNum = count - 1
+
+                return newCountNum
             }
 
             return count
         })
     }
+
+    useEffect(() => {
+        onCountChange(counter)
+    }, [counter, onCountChange])
 
     return (
         <Box

@@ -7,57 +7,29 @@ import { tasksCategories } from '@pages/tasks/config'
 import { Typography } from '@mui/material'
 import { TasksList } from '@widgets/task/ui'
 
-// import { startOfToday, startOfTomorrow, startOfWeek } from 'date-fns'
-
-import getTaskCategoryLabelByDate from '@pages/tasks/lib/tasks/getTaskCategoryByDate'
 import { StateMachineStatuses } from '@shared/model'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import {
-    completeTask,
-    fetchCompletedTasks,
-    fetchTasks,
-} from '@entities/task/api'
+import { completeTask, fetchTasks } from '@entities/task/api'
 import { getStatus } from '@entities/task/model/selectors'
 import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
 import { fetchTaskCategories } from '@entities/taskCategory/api'
 import { ITaskCategory } from '@entities/taskCategory/model'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import formatTasks from '@pages/tasks/lib/tasks/formatTasks'
+import toggleTaskComplete from '@pages/tasks/lib/tasks/toggleTaskComplete'
 
 interface ITasks {
-    [key: string]: {
-        [key: string]: {
-            [key: string]: ITask
+    [categoryID: string]: {
+        [label: string]: {
+            [taskID: string]: ITask
         }
     }
 }
 
-// const categoriesData = [
-//     {
-//         id: 'all',
-//     },
-//     {
-//         id: '1',
-//         name: 'Работа',
-//         color: '#88A4C9',
-//     },
-//     {
-//         id: '2',
-//         name: 'Дом',
-//         color: '#88A4C9',
-//     },
-//     {
-//         id: '3',
-//         name: 'Здоровье',
-//         color: '#88A4C9',
-//     },
-// ]
-
 type TaskPageCategory = Partial<ITaskCategory>
 
 function TasksPageComponent() {
-    // const oldTasks = useRef<ITasks>({})
     const dataTasks = useAppSelector(getTasks)
     const status = useAppSelector(getStatus)
     const dataCategories = useAppSelector(getAllTaskCategories)
@@ -65,36 +37,24 @@ function TasksPageComponent() {
     const dispatch = useAppDispatch()
 
     const [tasks, setTasks] = useState<ITasks | null>(null)
-    // const [completedTasks, setCompletedTasks] = useState<ITasks | null>(null)
     const [taskCategories, setTaskCategories] = useState<TaskPageCategory[]>([])
     const [selectedCategory, setSelectedCategory] = useState('all')
 
     const handleDestroy = useCallback(
         (taskId: string) => {
             setTasks((tasks) => {
-                const newTasks: ITasks = JSON.parse(JSON.stringify(tasks))
+                const newTasks: ITasks | null = structuredClone(tasks)
 
-                Object.keys(newTasks).forEach((category) => {
-                    Object.keys(newTasks[category]).forEach((timeName) => {
-                        const task = newTasks[category][timeName][taskId]
+                if (!newTasks) return tasks
 
-                        delete newTasks[category][timeName][taskId]
+                toggleTaskComplete(newTasks, taskId)
 
-                        if (task) {
-                            formatTasks(
-                                [{ ...task, isChecked: !task.isChecked }],
-                                taskCategories
-                            )
-                        }
-
-                        dispatch(completeTask(taskId))
-                    })
-                })
+                dispatch(completeTask(taskId))
 
                 return newTasks
             })
         },
-        [dispatch, taskCategories]
+        [dispatch]
     )
 
     const handleFilterTasksByCategory = useCallback((categoryId?: string) => {

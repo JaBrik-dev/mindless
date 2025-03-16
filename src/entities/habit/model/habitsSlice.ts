@@ -1,4 +1,4 @@
-import { fetchHabits } from '../api'
+import { createHabit, fetchHabits } from '../api'
 
 import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
 
@@ -21,20 +21,24 @@ const habitsSlice = createSlice({
             typeof initialState,
             IHabit[],
             typeof fetchHabits
-        >(builder, fetchHabits).addCase(
-            changeHabitCount.fulfilled,
-            (state, action) => {
+        >(builder, fetchHabits)
+            .addCase(changeHabitCount.fulfilled, (state, action) => {
                 const newHabits = state.data.map((habit) => {
                     if (habit.id === action.payload.id) {
-                        return action.payload
+                        return {
+                            ...habit,
+                            currentCount: action.payload.currentCount,
+                        }
                     }
 
                     return habit
                 })
 
                 state.data = newHabits
-            }
-        )
+            })
+            .addCase(createHabit.fulfilled, (state, action) => {
+                state.data = [...state.data, action.payload]
+            })
     },
 })
 

@@ -47,8 +47,6 @@ function formatTasks(tasks: ITask[], taskCategories: TaskPageCategory[]) {
         }
     })
 
-    console.log(categories)
-
     return categories
 }
 

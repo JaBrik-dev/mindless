@@ -96,6 +96,12 @@ export const createTask = createAsyncThunk(
         time: string
         categoryId: string
     }) => {
+        const [hours, minutes, secs] = task.time.split(':')
+
+        const dateTime = new Date(task.date)
+
+        dateTime.setHours(+hours, +minutes, +secs)
+
         // const response = await api.post<ITask>(`${tasksPath}`, task)
         // return response.data
 
@@ -103,7 +109,7 @@ export const createTask = createAsyncThunk(
         const newTask: ITask = {
             title: task.title,
             subtitle: task.subtitle,
-            date: task.date,
+            date: dateTime.toISOString(),
             isFavorite: false,
             isChecked: false,
             category: {

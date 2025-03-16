@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import { ITask } from '@entities/task/model'
 import { TaskComponent } from '@widgets/task/ui'
@@ -19,18 +19,20 @@ function TasksList({ items, label, handleDestroy, ...props }: IProps) {
         setTasks(items)
     }, [items])
 
-    const renderItems = tasks.map(({ ...task }) => {
-        return (
-            <TaskComponent
-                sx={{
-                    mt: '32px',
-                }}
-                handleDestroy={handleDestroy}
-                key={task.id}
-                task={task}
-            />
-        )
-    })
+    const renderItems = useMemo(() => {
+        return tasks.map(({ ...task }) => {
+            return (
+                <TaskComponent
+                    sx={{
+                        mt: '32px',
+                    }}
+                    handleDestroy={handleDestroy}
+                    key={task.id}
+                    task={task}
+                />
+            )
+        })
+    }, [handleDestroy, tasks])
 
     return (
         <>

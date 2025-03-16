@@ -171,8 +171,6 @@ const mainTheme = createTheme({
                         color = theme.palette[ownerState.color].light
                     }
 
-                    console.log(color)
-
                     const buttonStyles = {
                         contained: {
                             background: `linear-gradient(60deg, ${alpha(
