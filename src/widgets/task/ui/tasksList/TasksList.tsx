@@ -40,7 +40,6 @@ function TasksList({ items, label, handleDestroy, ...props }: IProps) {
                 sx={{
                     display: 'flex',
                     flexDirection: 'column',
-                    overflow: 'hidden',
                 }}
                 {...props}
             >
