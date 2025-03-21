@@ -6,10 +6,10 @@ import getTaskCategoryLabelByDate from './getTaskCategoryByDate'
 function formatTasks(tasks: ITask[], taskCategories: TaskPageCategory[]) {
     const categories: ITasks = {}
 
-    tasks.forEach(({ date, id, isChecked, ...task }) => {
+    tasks.forEach(({ expire_date, id, is_checked, ...task }) => {
         const categoryLabel = getTaskCategoryLabelByDate(
-            new Date(date),
-            isChecked
+            new Date(expire_date),
+            is_checked
         )
 
         taskCategories.forEach(({ id }) => {
@@ -34,15 +34,15 @@ function formatTasks(tasks: ITask[], taskCategories: TaskPageCategory[]) {
         ) {
             categories[task.category.id][categoryLabel][id] = {
                 ...task,
-                isChecked,
+                is_checked,
                 id,
-                date,
+                expire_date,
             }
             categories['all'][categoryLabel][id] = {
                 ...task,
-                isChecked,
+                is_checked,
                 id,
-                date,
+                expire_date,
             }
         }
     })

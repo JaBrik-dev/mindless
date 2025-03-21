@@ -7,20 +7,20 @@ const api = baseApiInstance
 
 export const fetchEmotions = createAsyncThunk(
     'emotions/fetchEmotions',
-    async () => {
-        // const response = await api.get<IEmotion[]>(`${emotionsPath}`)
+    async (moodId: string) => {
+        // const response = await api.get<IEmotion[]>(`${emotionsPath}?mood_id=${moodId}`)
         // return response.data
 
         // Mock implementation
         const emotions: IEmotion[] = [
-            { id: '1', label: 'Спокойствие' },
-            { id: '2', label: 'Радость' },
-            { id: '3', label: 'Грусть' },
-            { id: '4', label: 'Усталость' },
-            { id: '5', label: 'Злость' },
-            { id: '6', label: 'Страх' },
-            { id: '7', label: 'Надежда' },
-            { id: '8', label: 'Воодушевление' },
+            { id: '1', title: 'Спокойствие' },
+            { id: '2', title: 'Радость' },
+            { id: '3', title: 'Грусть' },
+            { id: '4', title: 'Усталость' },
+            { id: '5', title: 'Злость' },
+            { id: '6', title: 'Страх' },
+            { id: '7', title: 'Надежда' },
+            { id: '8', title: 'Воодушевление' },
         ]
 
         return emotions
@@ -56,7 +56,7 @@ export const deleteEmotion = createAsyncThunk(
     'emotions/deleteEmotion',
     async (emotionId: string) => {
         // await api.delete(`${emotionsPath}/${emotionId}`)
-        
+
         // Mock implementation
         return emotionId
     }

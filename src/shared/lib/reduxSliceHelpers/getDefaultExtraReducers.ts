@@ -13,7 +13,8 @@ function isObject(value: unknown): value is object {
 function getDefaultExtraReducers<
     T extends IDefaultInitialSliceState<object>,
     G,
-    S extends ReturnType<typeof createAsyncThunk<G>>
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    S extends ReturnType<typeof createAsyncThunk<G, any>>
 >(builder: ActionReducerMapBuilder<T>, fetch: S) {
     return builder
         .addCase(fetch.pending, (state) => {

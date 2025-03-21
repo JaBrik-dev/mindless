@@ -18,15 +18,23 @@ function HabitTracker({ sx, habitId }: IProps) {
     const incrementCounter = () => {
         if (!habit) return
 
-        dispatch(changeHabitCount({ habitId, count: habit.currentCount + 1 }))
+        dispatch(
+            changeHabitCount({
+                habitId,
+                count: habit.current_number_of_injections + 1,
+            })
+        )
     }
 
     const decrementCounter = () => {
         if (!habit) return
 
-        if (habit.currentCount > 0) {
+        if (habit.current_number_of_injections > 0) {
             dispatch(
-                changeHabitCount({ habitId, count: habit.currentCount - 1 })
+                changeHabitCount({
+                    habitId,
+                    count: habit.current_number_of_injections - 1,
+                })
             )
         }
     }
@@ -37,7 +45,7 @@ function HabitTracker({ sx, habitId }: IProps) {
                 <CounterComponent
                     onIncrement={incrementCounter}
                     onDecrement={decrementCounter}
-                    count={habit.currentCount}
+                    count={habit.current_number_of_injections}
                     sx={sx}
                 />
             ) : null}

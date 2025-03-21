@@ -18,22 +18,22 @@ export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
     const habits: IHabit[] = [
         {
             id: '1',
-            finalCount: 10,
-            currentCount: 1,
+            desired_number_of_injections: 10,
+            current_number_of_injections: 1,
             color: 'red',
             icon: briefcase,
         },
         {
             id: '2',
-            finalCount: 10,
-            currentCount: 1,
+            desired_number_of_injections: 10,
+            current_number_of_injections: 1,
             color: 'red',
             icon: briefcase,
         },
         {
             id: '3',
-            finalCount: 10,
-            currentCount: 1,
+            desired_number_of_injections: 10,
+            current_number_of_injections: 1,
             color: 'red',
             icon: briefcase,
         },
@@ -45,14 +45,14 @@ export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
 export const createHabit = createAsyncThunk(
     'habits/createHabit',
     async (habit: { finalCount: number; icon: string }) => {
-        // const response = await api.post<ITask>(`${tasksPath}`, task)
+        // const response = await api.post<IHabit>(`${tasksPath}`, habit)
         // return response.data
 
         // Mock implementation
         const newHabit: IHabit = {
             id: uniqueId('10'),
-            finalCount: habit.finalCount,
-            currentCount: 0,
+            desired_number_of_injections: habit.finalCount,
+            current_number_of_injections: 0,
             color: '#000',
             icon: habit.icon,
         }
@@ -64,12 +64,12 @@ export const createHabit = createAsyncThunk(
 export const changeHabitCount = createAsyncThunk(
     'habits/changeHabitCount',
     async (habit: { count: number; habitId: string }) => {
-        // const response = await api.get<IHabit[]>(`${habitsPath}`)
+        // const response = await api.get<IHabit[]>(`${habitsPath}?id=${habitId}&number_of_injections=${count}`)
         // return response.data
 
         const changedHabit = {
             id: habit.habitId,
-            currentCount: habit.count,
+            current_number_of_injections: habit.count,
         }
 
         return changedHabit

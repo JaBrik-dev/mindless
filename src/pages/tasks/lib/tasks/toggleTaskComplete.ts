@@ -12,10 +12,10 @@ function toggleTaskComplete(tasks: ITasks, taskId: string) {
 
         const newTask = {
             ...task,
-            isChecked: !task.isChecked,
+            isChecked: !task.is_checked,
         }
         const newLabel = getTaskCategoryLabelByDate(
-            new Date(newTask.date),
+            new Date(newTask.expire_date),
             newTask.isChecked
         )
 

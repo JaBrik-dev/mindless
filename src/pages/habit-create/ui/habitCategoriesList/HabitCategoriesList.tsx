@@ -3,10 +3,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { IHabitCategory } from '@entities/habitCategory/model'
 
 import { Box, BoxProps } from '@mui/material'
-import { RoundedButton } from '@shared/ui'
+import { RoundedButton, StatusRenderer } from '@shared/ui'
 import SVG from 'react-inlinesvg'
 
 import home from '@assets/icons/category-icons/briefcase.svg'
+import { StateMachineStatuses } from '@shared/model'
 
 interface IProps extends BoxProps {
     onSelectCategory?: (categoryId?: string) => void
@@ -16,66 +17,57 @@ interface IProps extends BoxProps {
 const data: IHabitCategory[] = [
     {
         id: '1',
-        name: 'Работа',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '2',
-        name: 'Дом',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '3',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '4',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '5',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '6',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '7',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
     {
         id: '8',
-        name: 'Здоровье',
-        color: '#88A4C9',
         icon: home,
     },
 ]
 
-function HabitCategoriesList({ onSelectCategory, sx, ...props }: IProps) {
-    const [categories, setCategories] = useState<
-        (IHabitCategory & { isActive: boolean })[]
-    >([])
+type HabitCategoryWithActive = IHabitCategory & { isActive: boolean }
+
+function HabitCategoriesList({ onSelectCategory, ...props }: IProps) {
+    const [categories, setCategories] = useState<HabitCategoryWithActive[]>([])
+    const [status, setStatus] = useState<StateMachineStatuses>(
+        StateMachineStatuses.Loading
+    )
 
     useEffect(() => {
+        setStatus(StateMachineStatuses.Loading)
+
         const categoriesWithActiveProp = data.map((category) => ({
             ...category,
             isActive: false,
         }))
 
         setCategories(categoriesWithActiveProp)
+
+        setStatus(StateMachineStatuses.Idle)
     }, [])
 
     const handleSelect = useCallback(
@@ -93,12 +85,32 @@ function HabitCategoriesList({ onSelectCategory, sx, ...props }: IProps) {
         [onSelectCategory]
     )
 
+    return (
+        <StatusRenderer
+            status={status}
+            component={
+                <View
+                    categories={categories}
+                    {...props}
+                    handleSelect={handleSelect}
+                />
+            }
+        />
+    )
+}
+
+interface IViewProps extends BoxProps {
+    categories: HabitCategoryWithActive[]
+    handleSelect: (id: string) => void
+}
+
+function View({ categories, handleSelect, sx, ...props }: IViewProps) {
     const items = useMemo(() => {
-        return categories.map(({ isActive, color, icon, id }) => {
+        return categories.map(({ isActive, icon, id }) => {
             return (
                 <RoundedButton
                     onClick={() => handleSelect(id)}
-                    activeColor={color}
+                    activeColor={'#88A4C9'}
                     key={id}
                     isActive={isActive}
                 >

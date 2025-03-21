@@ -17,7 +17,7 @@ import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
 import { getHabits } from '@entities/habit/model'
 import { fetchHabits } from '@entities/habit/api'
-import { completeTask, fetchTasks } from '@entities/task/api'
+import { setCompletedTask, fetchTasks } from '@entities/task/api'
 import { isSameDay } from 'date-fns'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import { Link } from 'react-router'
@@ -43,8 +43,8 @@ function HomePageComponent() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
-    const handleDestroy = useCallback((taskId: string) => {
-        dispatch(completeTask(taskId))
+    const handleDestroy = useCallback((taskId: string, isChecked: boolean) => {
+        dispatch(setCompletedTask({ taskId, isChecked }))
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
@@ -58,7 +58,8 @@ function HomePageComponent() {
 
     const filtredTasksByDate = useMemo(() => {
         return tasks.filter(
-            ({ date, isChecked }) => isSameDay(date, currDate) && !isChecked
+            ({ expire_date, is_checked }) =>
+                isSameDay(expire_date, currDate) && !is_checked
         )
     }, [currDate, tasks])
 

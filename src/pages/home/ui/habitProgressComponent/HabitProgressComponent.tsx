@@ -17,7 +17,9 @@ const HabitProgressComponent = memo(
     ({ habit, width, height }: IProps) => {
         const percentage = useMemo(() => {
             const percentage = Math.round(
-                (habit.currentCount / habit.finalCount) * 100
+                (habit.current_number_of_injections /
+                    habit.desired_number_of_injections) *
+                    100
             )
 
             return percentage

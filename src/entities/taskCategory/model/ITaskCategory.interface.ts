@@ -1,6 +1,6 @@
 interface ITaskCategory {
     id: string
-    name: string
+    title: string
     color: string
     icon: string
 }

@@ -6,19 +6,19 @@ import { baseApiInstance } from '@shared/api'
 const mockEmotionContainers: IEmotionContainer[] = [
     {
         id: '1',
-        label: 'Работа',
+        title: 'Работа',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
         id: '2',
-        label: 'Дом',
+        title: 'Дом',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },
     {
         id: '3',
-        label: 'Спорт',
+        title: 'Спорт',
         value: 100,
         colors: ['#FF9600', '#FED101', '#9358A0'],
     },

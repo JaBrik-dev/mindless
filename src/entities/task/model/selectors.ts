@@ -31,7 +31,7 @@ export const getTasksByCategory = createSelector(
 export const getTodayTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
-            return isToday(new Date(task.date))
+            return isToday(new Date(task.expire_date))
         } catch {
             return false
         }
@@ -41,7 +41,7 @@ export const getTodayTasks = createSelector([getTasks], (tasks) => {
 export const getTomorrowTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
-            return isTomorrow(new Date(task.date))
+            return isTomorrow(new Date(task.expire_date))
         } catch {
             return false
         }
@@ -51,7 +51,7 @@ export const getTomorrowTasks = createSelector([getTasks], (tasks) => {
 export const getThisWeekTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
-            const taskDate = new Date(task.date)
+            const taskDate = new Date(task.expire_date)
             return isThisWeek(taskDate)
         } catch {
             return false
@@ -62,7 +62,7 @@ export const getThisWeekTasks = createSelector([getTasks], (tasks) => {
 export const getLaterTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
-            return !isThisWeek(new Date(task.date))
+            return !isThisWeek(new Date(task.expire_date))
         } catch {
             return false
         }
@@ -70,5 +70,5 @@ export const getLaterTasks = createSelector([getTasks], (tasks) => {
 })
 
 export const getFavoriteTasks = createSelector([getTasks], (tasks) =>
-    tasks.filter((task) => task.isFavorite)
+    tasks.filter((task) => task.is_favorite)
 )

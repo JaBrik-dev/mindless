@@ -82,11 +82,11 @@ function CategoriesList({ onSelectCategory, sx, ...props }: IProps) {
     )
 
     const items = useMemo(() => {
-        return categories.map(({ isActive, name, color, icon, id }) => {
+        return categories.map(({ isActive, title, color, icon, id }) => {
             return (
                 <ChipComponent
                     key={id}
-                    label={name}
+                    label={title}
                     onClick={() => handleSelect(id)}
                     onDelete={isActive ? handleDelete : undefined}
                     icon={<SVG src={icon} />}

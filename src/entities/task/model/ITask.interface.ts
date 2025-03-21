@@ -2,11 +2,11 @@ import { ITaskCategory } from '@entities/taskCategory/@x/task'
 
 interface ITask {
     id: string
-    date: string
+    expire_date: string
     title: string
-    subtitle: string
-    isFavorite: boolean
-    isChecked: boolean
+    description: string
+    is_favorite: boolean
+    is_checked: boolean
     category: ITaskCategory
 }
 

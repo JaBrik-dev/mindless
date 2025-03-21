@@ -18,22 +18,25 @@ import SVG from 'react-inlinesvg'
 import { isToday, isTomorrow } from 'date-fns'
 
 import { isEqual } from 'lodash'
+import { useAppDispatch } from '@shared/lib/appHooks'
+import { setFavoriteTask } from '@entities/task/api'
 
 interface IProps extends BoxProps {
     task: ITask
-    handleDestroy: (taskId: string) => void
+    handleDestroy: (taskId: string, isChecked: boolean) => void
     destroyTimeSec?: number
 }
 
 const TaskComponent = memo(
     ({ task, handleDestroy, destroyTimeSec = 0.5, sx }: IProps) => {
         const {
-            subtitle,
+            description,
             title,
             category,
-            isFavorite,
-            date,
-            isChecked: isTaskChecked,
+            is_favorite: isFavorite,
+            expire_date: expireDate,
+            is_checked: isTaskChecked,
+            id,
         } = task
 
         const [isChecked, setIsChecked] = useState(isTaskChecked)
@@ -43,9 +46,18 @@ const TaskComponent = memo(
             return isChecked !== isTaskChecked
         }, [isChecked, isTaskChecked])
 
+        const dispatch = useAppDispatch()
+
         const handleToggleFavorite = useCallback(() => {
-            setIsFavoriteChecked((favorite) => !favorite)
-        }, [])
+            setIsFavoriteChecked((favorite) => {
+                const newFavorite = !favorite
+
+                dispatch(
+                    setFavoriteTask({ taskId: id, isFavorite: newFavorite })
+                )
+                return newFavorite
+            })
+        }, [dispatch, id])
 
         const handleToggleChecked = useCallback(() => {
             setIsChecked((checked) => !checked)
@@ -55,7 +67,7 @@ const TaskComponent = memo(
 
         useEffect(() => {
             if (isDestroying) {
-                handleDestroy(task.id)
+                handleDestroy(task.id, isChecked)
 
                 setTimeout(() => {
                     if (isDestroying) {
@@ -63,7 +75,8 @@ const TaskComponent = memo(
                     }
                 }, 1000)
             }
-        }, [handleDestroy, handleToggleChecked, isDestroying, task.id])
+            // eslint-disable-next-line react-hooks/exhaustive-deps
+        }, [isDestroying])
 
         return (
             <TaskWrapper
@@ -117,9 +130,9 @@ const TaskComponent = memo(
                     }}
                 >
                     <Typography fontSize={'0.625rem'} fontWeight={500}>
-                        {isToday(date) || isTomorrow(date)
-                            ? dayjs(date).format('HH:mm')
-                            : dayjs(date).format('DD.MM')}
+                        {isToday(expireDate) || isTomorrow(expireDate)
+                            ? dayjs(expireDate).format('HH:mm')
+                            : dayjs(expireDate).format('DD.MM')}
                     </Typography>
                     <RoundedButton
                         isActive
@@ -153,7 +166,7 @@ const TaskComponent = memo(
                             color={isChecked ? 'textDisabled' : 'secondary'}
                             fontSize={'0.625rem'}
                         >
-                            {subtitle}
+                            {description}
                         </Typography>
                     </Box>
                 </Box>
