@@ -1,13 +1,13 @@
 import { Box } from '@mui/material'
 import EmotionComponent from '../emotionComponent/EmotionComponent'
-import { IMoods } from '@entities/mood/model'
+import { IMoodTrack } from '@entities/mood/model'
 import { useEffect, useState } from 'react'
 import { fetchMoodHistory } from '@entities/mood/api'
 import { StateMachineStatuses } from '@shared/model'
 import { StatusRenderer } from '@shared/ui'
 
 function MoodList() {
-    const [moods, setMoods] = useState<IMoods | null>()
+    const [moods, setMoods] = useState<IMoodTrack[] | null>()
     const [status, setStatus] = useState(StateMachineStatuses.Loading)
 
     // Fetch moods and mood history data on component mount
@@ -24,11 +24,11 @@ function MoodList() {
     )
 }
 interface IProps {
-    moods: IMoods
+    moods: IMoodTrack[]
 }
 
 function View({ moods }: IProps) {
-    const { sad, terrible, good, normal } = moods
+    const [firstMood, secondMood, thirdMood, lastMood] = moods
 
     return (
         <Box
@@ -39,8 +39,8 @@ function View({ moods }: IProps) {
             }}
         >
             <EmotionComponent
-                value={terrible.percents}
-                color={terrible.color}
+                value={firstMood.percents}
+                color={firstMood.color}
             />
             <Box
                 sx={{
@@ -53,63 +53,26 @@ function View({ moods }: IProps) {
                         marginTop: '10px',
                         marginBottom: '4px',
                     }}
-                    value={sad.percents}
-                    color={sad.color}
+                    value={secondMood.percents}
+                    color={secondMood.color}
                 />
                 <EmotionComponent
                     sx={{
                         marginRight: 'auto',
                     }}
-                    value={good.percents}
-                    color={good.color}
+                    value={thirdMood.percents}
+                    color={thirdMood.color}
                 />
             </Box>
             <EmotionComponent
                 sx={{
                     marginTop: '19px',
                 }}
-                value={normal.percents}
-                color={normal.color}
+                value={lastMood.percents}
+                color={lastMood.color}
             />
         </Box>
     )
 }
-
-// Helper function to format mood stats from the Redux store into IMoods format
-// function formatMoodStats(
-//     moodStats: ReturnType<typeof moodsSelectors.getMoodStatsForPeriod>
-// ): IMoods {
-//     // Default values in case some moods are missing
-//     const defaultMoods: IMoods = {
-//         good: { id: 'good', name: 'Отличное', color: '#E98900', percents: 0 },
-//         normal: {
-//             id: 'normal',
-//             name: 'Хорошее',
-//             color: '#FED101',
-//             percents: 0,
-//         },
-//         sad: { id: 'sad', name: 'Грустное', color: '#3997CA', percents: 0 },
-//         terrible: {
-//             id: 'terrible',
-//             name: 'Ужасное',
-//             color: '#9358A0',
-//             percents: 0,
-//         },
-//     }
-
-//     // Update with actual values from stats if available
-//     moodStats.forEach((stat) => {
-//         if (stat.id in defaultMoods) {
-//             defaultMoods[stat.id as keyof IMoods] = {
-//                 id: stat.id as keyof IMoods,
-//                 name: stat.name,
-//                 color: stat.color,
-//                 percents: stat.percents,
-//             }
-//         }
-//     })
-
-//     return defaultMoods
-// }
 
 export default MoodList

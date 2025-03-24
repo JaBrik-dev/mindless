@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Box, Typography } from '@mui/material'
 import MoodList from '../moodList/MoodList'
-// import { IMoods } from '@entities/mood/model'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
 import { fetchEmotionContainers } from '@entities/emotionContainer/api'
 import { IEmotionContainer } from '@entities/emotionContainer/model'

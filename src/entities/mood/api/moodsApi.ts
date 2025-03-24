@@ -1,5 +1,5 @@
 import { baseApiInstance } from '@shared/api'
-import { IMood, IMoods } from '../model'
+import { IMood, IMoodTrack } from '../model'
 
 import goodIcon from '@assets/icons/moods/good.svg'
 import terribleIcon from '@assets/icons/moods/terrible.svg'
@@ -48,33 +48,32 @@ export const fetchMoodHistory = async () => {
     // return response.data
 
     // Mock implementation with some sample mood tracking history
-
-    const moodHistory: IMoods = {
-        sad: {
-            percents: 20,
+    const moodHistory: IMoodTrack[] = [
+        {
+            percents: 80,
             color: '#3997CA',
-            id: 'normal',
+            id: 'sad',
             name: 'Грустное',
         },
-        good: {
-            percents: 40,
+        {
+            percents: 100,
             color: '#FED101',
             id: 'normal',
-            name: 'Отличное',
+            name: 'Хорошее',
         },
-        normal: {
+        {
             percents: 50,
             color: '#E98900',
-            id: 'normal',
-            name: 'Нормальное',
+            id: 'good',
+            name: 'Отличное',
         },
-        terrible: {
-            percents: 100,
+        {
+            percents: 40,
             color: '#9358A0',
-            id: 'normal',
+            id: 'terrible',
             name: 'Ужасное',
         },
-    }
+    ]
 
     return moodHistory
 }
