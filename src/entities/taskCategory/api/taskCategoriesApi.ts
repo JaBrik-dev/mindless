@@ -7,28 +7,28 @@ import icon from '@assets/icons/category-icons/briefcase.svg'
 const api = baseApiInstance
 
 export const fetchTaskCategories = createAsyncThunk(
-    'taskCategories/fetchTaskCategories', 
+    'taskCategories/fetchTaskCategories',
     async () => {
         // const response = await api.get<ITaskCategory[]>(`${tasksPath}/categories`)
         // return response.data
-        
+
         // Mock implementation
         const taskCategories: ITaskCategory[] = [
             {
                 id: '1',
-                name: 'personal',
+                title: 'personal',
                 color: '#96FF86',
                 icon,
             },
             {
                 id: '2',
-                name: 'study',
+                title: 'study',
                 color: '#8696FF',
                 icon,
             },
             {
                 id: '3',
-                name: 'work',
+                title: 'work',
                 color: '#FF8696',
                 icon,
             },
@@ -43,7 +43,7 @@ export const createTaskCategory = createAsyncThunk(
     async (category: Omit<ITaskCategory, 'id'>) => {
         // const response = await api.post<ITaskCategory>(`${tasksPath}/categories`, category)
         // return response.data
-        
+
         // Mock implementation
         return {
             ...category,
@@ -57,7 +57,7 @@ export const updateTaskCategory = createAsyncThunk(
     async (category: ITaskCategory) => {
         // const response = await api.put<ITaskCategory>(`${tasksPath}/categories/${category.id}`, category)
         // return response.data
-        
+
         // Mock implementation
         return category
     }
@@ -67,7 +67,7 @@ export const deleteTaskCategory = createAsyncThunk(
     'taskCategories/deleteTaskCategory',
     async (categoryId: string) => {
         // await api.delete(`${tasksPath}/categories/${categoryId}`)
-        
+
         // Mock implementation
         return categoryId
     }

@@ -12,14 +12,19 @@ function EmotionsChooseScreen() {
     const dispatch = useAppDispatch()
     const emotionsList = useAppSelector(emotionsSelectors.getAllEmotions)
 
-    const { setEmotions: setSelectedEmotions, selectedEmotions } =
-        useTrackerData()
+    const {
+        setEmotions: setSelectedEmotions,
+        selectedEmotions,
+        selectedMood,
+    } = useTrackerData()
 
     const [emotions, setEmotions] = useState<ClickableEmotion[]>([])
 
     useEffect(() => {
-        dispatch(fetchEmotions())
-    }, [dispatch])
+        if (!selectedMood) return
+
+        dispatch(fetchEmotions(selectedMood?.id))
+    }, [dispatch, selectedMood])
 
     useEffect(() => {
         if (!emotionsList.length || emotions.length) return

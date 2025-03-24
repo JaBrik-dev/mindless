@@ -1,6 +1,6 @@
 interface IEmotion {
     id: string
-    label: string
+    title: string
 }
 
 export default IEmotion

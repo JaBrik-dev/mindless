@@ -9,7 +9,7 @@ import { Box, BoxProps, Button, Typography } from '@mui/material'
 interface IProps extends BoxProps {
     label?: string
     items: ITask[]
-    handleDestroy: (taskId: string) => void
+    handleDestroy: (taskId: string, isChecked: boolean) => void
 }
 
 function TasksList({ items, label, handleDestroy, ...props }: IProps) {

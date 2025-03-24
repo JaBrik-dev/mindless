@@ -1,0 +1,1 @@
+export { trackEmotion } from './emotionTrackerApi'

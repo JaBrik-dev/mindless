@@ -1,9 +1,9 @@
 export {
     fetchTasks,
-    toggleFavoriteTask,
+    setFavoriteTask,
     createTask,
     deleteTask,
     updateTask,
-    completeTask,
+    setCompletedTask,
     fetchCompletedTasks,
 } from './tasksApi'

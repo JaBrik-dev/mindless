@@ -1,7 +1,7 @@
 interface IHabit {
     id: string
-    finalCount: number
-    currentCount: number
+    desired_number_of_injections: number
+    current_number_of_injections: number
     color: string
     icon: string
 }

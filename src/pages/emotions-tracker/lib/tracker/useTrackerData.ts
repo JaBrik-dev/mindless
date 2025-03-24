@@ -9,6 +9,7 @@ import {
 } from '@pages/emotions-tracker/model/emotionTrackerSlice'
 
 import IInitialEmotionTrackerState from '@pages/emotions-tracker/model/IInitialEmotionTrackerState.interface'
+import { trackEmotion } from '@pages/emotions-tracker/api'
 
 function useTrackerData() {
     const data = useAppSelector(getSendData)
@@ -36,7 +37,7 @@ function useTrackerData() {
     )
 
     const sendData = useCallback(() => {
-        console.log(data)
+        trackEmotion(data)
     }, [data])
 
     return {

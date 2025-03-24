@@ -27,7 +27,8 @@ const habitsSlice = createSlice({
                     if (habit.id === action.payload.id) {
                         return {
                             ...habit,
-                            currentCount: action.payload.currentCount,
+                            current_number_of_injections:
+                                action.payload.current_number_of_injections,
                         }
                     }
 

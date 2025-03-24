@@ -10,7 +10,7 @@ import { TasksList } from '@widgets/task/ui'
 import { StateMachineStatuses } from '@shared/model'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import { completeTask, fetchTasks } from '@entities/task/api'
+import { setCompletedTask, fetchTasks } from '@entities/task/api'
 import { getStatus } from '@entities/task/model/selectors'
 import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
 import { fetchTaskCategories } from '@entities/taskCategory/api'
@@ -49,7 +49,7 @@ function TasksPageComponent() {
 
                 toggleTaskComplete(newTasks, taskId)
 
-                dispatch(completeTask(taskId))
+                dispatch(setCompletedTask(taskId))
 
                 return newTasks
             })
