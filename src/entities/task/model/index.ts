@@ -8,10 +8,13 @@ import {
     getThisWeekTasks,
     getLaterTasks,
     getFavoriteTasks,
+    getTasksStatus,
 } from './selectors'
-import ITask from './ITask.interface'
 
-export type { ITask }
+import ITask from './ITask.interface'
+import CreateTask from './CreateTask.type'
+
+export type { ITask, CreateTask }
 
 export {
     tasks,
@@ -24,4 +27,5 @@ export {
     getLaterTasks,
     getFavoriteTasks,
     setTasksStatus,
+    getTasksStatus,
 }

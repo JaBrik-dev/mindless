@@ -32,12 +32,14 @@ const TaskComponent = memo(
         const {
             description,
             title,
-            category,
+            base_category: category,
             is_favorite: isFavorite,
             expire_date: expireDate,
             is_checked: isTaskChecked,
             id,
         } = task
+
+        console.log(isTaskChecked)
 
         const [isChecked, setIsChecked] = useState(isTaskChecked)
         const [isFavoriteChecked, setIsFavoriteChecked] = useState(isFavorite)

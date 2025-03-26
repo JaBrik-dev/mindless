@@ -1,6 +1,6 @@
 export {
     fetchEmotions,
-    createEmotion,
-    updateEmotion,
-    deleteEmotion
+    // createEmotion,
+    // updateEmotion,
+    // deleteEmotion
 } from './emotionsApi'

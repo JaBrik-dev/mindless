@@ -1,6 +1,10 @@
 import { createHabit, fetchHabits } from '../api'
 
-import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
+import {
+    IDefaultInitialSliceState,
+    IResponse,
+    StateMachineStatuses,
+} from '@shared/model'
 
 import { createSlice } from '@reduxjs/toolkit'
 import { getDefaultExtraReducers } from '@shared/lib/reduxSliceHelpers'
@@ -19,16 +23,18 @@ const habitsSlice = createSlice({
     extraReducers: (builder) => {
         getDefaultExtraReducers<
             typeof initialState,
-            IHabit[],
+            IResponse<IHabit[]>,
             typeof fetchHabits
         >(builder, fetchHabits)
             .addCase(changeHabitCount.fulfilled, (state, action) => {
                 const newHabits = state.data.map((habit) => {
-                    if (habit.id === action.payload.id) {
+                    const data = action.payload.data
+
+                    if (habit.id === data.id) {
                         return {
                             ...habit,
                             current_number_of_injections:
-                                action.payload.current_number_of_injections,
+                                data.current_number_of_injections,
                         }
                     }
 
@@ -38,7 +44,9 @@ const habitsSlice = createSlice({
                 state.data = newHabits
             })
             .addCase(createHabit.fulfilled, (state, action) => {
-                state.data = [...state.data, action.payload]
+                const data = action.payload.data
+
+                state.data = [...state.data, data]
             })
     },
 })

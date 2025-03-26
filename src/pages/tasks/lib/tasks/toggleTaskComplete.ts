@@ -1,4 +1,6 @@
 import { ITasks } from '@pages/tasks/model'
+import { ITask } from '@entities/task/model'
+
 import findTaskById from './findTaskById'
 import getTaskCategoryLabelByDate from './getTaskCategoryByDate'
 
@@ -10,13 +12,13 @@ function toggleTaskComplete(tasks: ITasks, taskId: string) {
 
         delete tasks[category][label][taskId]
 
-        const newTask = {
+        const newTask: ITask = {
             ...task,
-            isChecked: !task.is_checked,
+            is_checked: !task.is_checked,
         }
         const newLabel = getTaskCategoryLabelByDate(
             new Date(newTask.expire_date),
-            newTask.isChecked
+            newTask.is_checked
         )
 
         if (!tasks[category][newLabel]) {

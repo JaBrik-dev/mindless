@@ -1,6 +1,9 @@
 import { IEmotionContainer } from '../model'
 import { emotionContainerPath } from '../config'
 import { baseApiInstance } from '@shared/api'
+import { IDateInterval, IResponse } from '@shared/model'
+
+const _api = baseApiInstance
 
 // Mock data for development
 const mockEmotionContainers: IEmotionContainer[] = [
@@ -85,18 +88,18 @@ const mockWeeklyContainers = {
 /**
  * Fetch all emotion containers
  */
-export const fetchEmotionContainers = async () => {
-    try {
-        // For development, return mock data
-        return mockEmotionContainers
+export const fetchEmotionContainers = async (interval?: IDateInterval) => {
+    const inter = interval
+        ? `?start=${(interval?.startDate ?? new Date()).toISOString()}&end=${(
+              interval?.endDate ?? new Date()
+          ).toISOString()}`
+        : ''
 
-        // When API is ready:
-        // const response = await baseApiInstance.get(emotionContainerPath)
-        // return response.data
-    } catch (error) {
-        console.error('Failed to fetch emotion containers:', error)
-        throw error
-    }
+    const response = await _api.get<IResponse<IEmotionContainer>>(
+        `${emotionContainerPath}/history` + inter
+    )
+
+    return response.data
 }
 
 /**
@@ -152,18 +155,18 @@ export const fetchEmotionContainersByDay = async (day: string) => {
 /**
  * Fetch weekly emotion containers
  */
-export const fetchWeeklyEmotionContainers = async () => {
-    try {
-        // For development, return all mock weekly data
-        return mockWeeklyContainers
+export const fetchWeeklyEmotionContainers = async (interval: IDateInterval) => {
+    const inter = interval
+        ? `?start=${(interval?.startDate ?? new Date()).toISOString()}&end=${(
+              interval?.endDate ?? new Date()
+          ).toISOString()}`
+        : ''
 
-        // When API is ready:
-        // const response = await baseApiInstance.get(`${emotionContainerPath}/weekly`)
-        // return response.data
-    } catch (error) {
-        console.error('Failed to fetch weekly emotion containers:', error)
-        throw error
-    }
+    const response = await _api.get<IResponse<IEmotionContainer>>(
+        `${emotionContainerPath}/history` + inter
+    )
+
+    return response.data
 }
 
 /**

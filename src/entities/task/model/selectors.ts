@@ -8,7 +8,7 @@ export const getTasks = (state: RootState) => {
     return tasks
 }
 
-export const getStatus = (state: RootState) => {
+export const getTasksStatus = (state: RootState) => {
     const status = state.tasks.status
 
     return status
@@ -24,7 +24,7 @@ export const getTasksByCategory = createSelector(
         if (categoryId === 'all') {
             return tasks
         }
-        return tasks.filter((task) => task.category.id === categoryId)
+        return tasks.filter((task) => task.base_category.id === categoryId)
     }
 )
 

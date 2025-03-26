@@ -11,7 +11,7 @@ import { StateMachineStatuses } from '@shared/model'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
 import { setCompletedTask, fetchTasks } from '@entities/task/api'
-import { getStatus } from '@entities/task/model/selectors'
+import { getTasksStatus } from '@entities/task/model/selectors'
 import { getAllTaskCategories } from '@entities/taskCategory/model/selectors'
 import { fetchTaskCategories } from '@entities/taskCategory/api'
 import { ITaskCategory } from '@entities/taskCategory/model'
@@ -31,7 +31,7 @@ type TaskPageCategory = Partial<ITaskCategory>
 
 function TasksPageComponent() {
     const dataTasks = useAppSelector(getTasks)
-    const status = useAppSelector(getStatus)
+    const status = useAppSelector(getTasksStatus)
     const dataCategories = useAppSelector(getAllTaskCategories)
 
     const dispatch = useAppDispatch()
@@ -41,7 +41,7 @@ function TasksPageComponent() {
     const [selectedCategory, setSelectedCategory] = useState('all')
 
     const handleDestroy = useCallback(
-        (taskId: string) => {
+        (taskId: string, isChecked: boolean) => {
             setTasks((tasks) => {
                 const newTasks: ITasks | null = structuredClone(tasks)
 
@@ -49,7 +49,7 @@ function TasksPageComponent() {
 
                 toggleTaskComplete(newTasks, taskId)
 
-                dispatch(setCompletedTask(taskId))
+                dispatch(setCompletedTask({ taskId, isChecked }))
 
                 return newTasks
             })
@@ -76,7 +76,8 @@ function TasksPageComponent() {
         if (!dataCategories.length) {
             dispatch(fetchTaskCategories())
         }
-    }, [dataCategories.length, dataTasks, dispatch, taskCategories])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [])
 
     useEffect(() => {
         if (!dataCategories.length) return

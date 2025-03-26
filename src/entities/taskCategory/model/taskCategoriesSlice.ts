@@ -5,7 +5,11 @@ import {
     deleteTaskCategory,
 } from '../api'
 
-import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
+import {
+    IDefaultInitialSliceState,
+    IResponse,
+    StateMachineStatuses,
+} from '@shared/model'
 
 import { createSlice } from '@reduxjs/toolkit'
 import { getDefaultExtraReducers } from '@shared/lib/reduxSliceHelpers'
@@ -20,14 +24,17 @@ const taskCategoriesSlice = createSlice({
     name: 'taskCategories',
     initialState,
     reducers: {
-        setTaskCategoriesStatus: (state, action: { payload: StateMachineStatuses }) => {
+        setTaskCategoriesStatus: (
+            state,
+            action: { payload: StateMachineStatuses }
+        ) => {
             state.status = action.payload
         },
     },
     extraReducers: (builder) => {
         getDefaultExtraReducers<
             typeof initialState,
-            ITaskCategory[],
+            IResponse<ITaskCategory[]>,
             typeof fetchTaskCategories
         >(builder, fetchTaskCategories)
             .addCase(createTaskCategory.fulfilled, (state, action) => {
@@ -44,7 +51,9 @@ const taskCategoriesSlice = createSlice({
             })
             .addCase(deleteTaskCategory.fulfilled, (state, action) => {
                 const categoryId = action.payload
-                state.data = state.data.filter((category) => category.id !== categoryId)
+                state.data = state.data.filter(
+                    (category) => category.id !== categoryId
+                )
             })
     },
 })

@@ -40,7 +40,7 @@ function HabitCreate() {
         if (isAllFieldsFilled) {
             dispatch(
                 createHabit({
-                    finalCount: finalCount!,
+                    desired_number_of_injections: finalCount!,
                     icon: home,
                 })
             )

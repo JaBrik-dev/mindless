@@ -1,3 +1,5 @@
+import { baseApiInstance } from '@shared/api'
+
 const _api = baseApiInstance
 
 interface ITrackEmotion {

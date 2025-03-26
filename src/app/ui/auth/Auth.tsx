@@ -12,7 +12,10 @@ function Auth() {
     useEffect(() => {
         // if (!initData) return
 
-        localStorage.setItem('token', 'data.token')
+        localStorage.setItem(
+            'token',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTczOTkxMTExOSwianRpIjoiNmRjY2NjZmItMTBmMi00OTVmLTg5ZjMtOGEyMDhkYWEyN2JmIiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjExMTExMSIsIm5iZiI6MTczOTkxMTExOSwiY3NyZiI6IjI3MmZmN2I5LWE2YjItNDc3OS05OGUzLWI4Mzc2ZDM1NzlhMyIsImV4cCI6MTc0NzY4NzExOX0.2Rf_zk2cnSDRuULlUyPILmhnhEQ6CfhPHIOfb8Ceu8o'
+        )
         localStorage.setItem('refresh', 'data.refresh_token')
         location.reload()
         // auth(initData).then((data) => {

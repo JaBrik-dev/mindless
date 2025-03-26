@@ -9,6 +9,7 @@ import { CreatePageLayout } from '@shared/ui'
 import { useAppDispatch } from '@shared/lib/appHooks'
 import { createTask } from '@entities/task/api'
 import { useNavigate } from 'react-router'
+import { CreateTask } from '@entities/task/model'
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
@@ -50,16 +51,18 @@ function TaskCreate() {
 
     const handleCreateTask = useCallback(() => {
         // Task creation logic will go here
-        const taskData = {
+        const taskData: CreateTask = {
             title: taskTitle,
-            subtitle: taskDescription,
-            expireDate: selectedDate.toISOString(),
+            description: taskDescription,
+            expire_date: selectedDate.toISOString(),
             time: selectedTime,
-            categoryId: selectedCategory!,
+            category_id: selectedCategory!,
         }
 
-        dispatch(createTask(taskData))
-        navigate(-1)
+        dispatch(createTask(taskData)).then((data) => {
+            console.log(data)
+            navigate(-1)
+        })
         // Add code to dispatch a create task action here
     }, [
         taskTitle,

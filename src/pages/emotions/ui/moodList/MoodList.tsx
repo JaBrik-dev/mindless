@@ -13,10 +13,12 @@ function MoodList() {
     // Fetch moods and mood history data on component mount
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
-        fetchMoodHistory().then((data) => {
-            setMoods(data)
-            setStatus(StateMachineStatuses.Idle)
-        })
+        fetchMoodHistory()
+            .then((data) => {
+                setMoods(data)
+                setStatus(StateMachineStatuses.Idle)
+            })
+            .catch(() => setStatus(StateMachineStatuses.Error))
     }, [])
 
     return (

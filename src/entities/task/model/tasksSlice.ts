@@ -6,7 +6,11 @@ import {
     setCompletedTask,
 } from '../api'
 
-import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
+import {
+    IDefaultInitialSliceState,
+    IResponse,
+    StateMachineStatuses,
+} from '@shared/model'
 
 import { createSlice } from '@reduxjs/toolkit'
 import ITask from './ITask.interface'
@@ -28,11 +32,11 @@ const tasksSlice = createSlice({
     extraReducers: (builder) => {
         getDefaultExtraReducers<
             typeof initialState,
-            ITask[],
+            IResponse<ITask[]>,
             typeof fetchTasks
         >(builder, fetchTasks)
             .addCase(setFavoriteTask.fulfilled, (state, action) => {
-                const { id } = action.payload
+                const { id } = action.payload.data
                 state.data = state.data.map((task) => {
                     if (task.id === id) {
                         return {
@@ -44,7 +48,7 @@ const tasksSlice = createSlice({
                 })
             })
             .addCase(createTask.fulfilled, (state, action) => {
-                state.data.push(action.payload)
+                state.data.push(action.payload.data)
             })
             .addCase(setCompletedTask.fulfilled, (state, action) => {
                 const { taskId, isChecked } = action.payload

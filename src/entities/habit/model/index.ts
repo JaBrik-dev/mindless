@@ -1,7 +1,8 @@
-import habits from './habitsSlice'
-import { getHabits, getHabitById } from './selectors'
 import IHabit from './IHabit.interface'
+
+import habits from './habitsSlice'
+import { getHabits, getHabitById, getHabitsStatus } from './selectors'
 
 export type { IHabit }
 
-export { getHabitById, getHabits, habits }
+export { getHabitById, getHabits, habits, getHabitsStatus }

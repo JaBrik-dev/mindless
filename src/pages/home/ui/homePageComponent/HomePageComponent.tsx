@@ -1,30 +1,36 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { Box, Button, IconButton } from '@mui/material'
+import { Box, Button, IconButton, Typography } from '@mui/material'
 
 import EmotionsCalendar from '../emotionsCalendar/EmotionsCalendar'
 import HabitTrackerWidget from '../habitTrackerWidget/HabitTrackerWidget'
 
 import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
-import { SliderComponent } from '@shared/ui'
+import { SliderComponent, StatusRenderer } from '@shared/ui'
 import { TasksList } from '@widgets/task/ui'
 
-import { /* ITask */ getThisWeekTasks } from '@entities/task/model'
+import {
+    /* ITask */ getTasksStatus,
+    getThisWeekTasks,
+} from '@entities/task/model'
 
 import AddButton from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
 // import icon from '@assets/icons/category-icons/briefcase.svg'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
-import { getHabits } from '@entities/habit/model'
+import { getHabits, getHabitsStatus } from '@entities/habit/model'
 import { fetchHabits } from '@entities/habit/api'
 import { setCompletedTask, fetchTasks } from '@entities/task/api'
-import { isSameDay } from 'date-fns'
+import { endOfWeek, isSameDay, startOfWeek } from 'date-fns'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import { Link } from 'react-router'
+import { StateMachineStatuses } from '@shared/model'
 
 function HomePageComponent() {
     const tasks = useAppSelector(getThisWeekTasks)
+    const tasksStatus = useAppSelector(getTasksStatus)
     const habits = useAppSelector(getHabits)
+    const habitsStatus = useAppSelector(getHabitsStatus)
     const dispatch = useAppDispatch()
 
     const [currDate, setCurrDate] = useState(new Date())
@@ -38,6 +44,10 @@ function HomePageComponent() {
 
     useEffect(() => {
         if (tasks.length) return
+
+        // const currDate = new Date()
+        // const startDate = startOfWeek(currDate)
+        // const endDate = endOfWeek(currDate)
 
         dispatch(fetchTasks())
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,7 +92,19 @@ function HomePageComponent() {
                 >
                     <AddButton />
                 </IconButton>
-                <SliderComponent slides={sliderHabits} />
+
+                {habitsStatus === StateMachineStatuses.Idle &&
+                !sliderHabits.length ? (
+                    <Typography align="center">
+                        Здесь будут отображаться ваши привычки, чтобы создать
+                        привычку нажмите на "+"
+                    </Typography>
+                ) : (
+                    <StatusRenderer
+                        component={<SliderComponent slides={sliderHabits} />}
+                        status={habitsStatus}
+                    />
+                )}
                 <Button
                     variant="contained"
                     sx={{
@@ -131,10 +153,15 @@ function HomePageComponent() {
                     nobg
                 />
             </Box>
-            <TasksList
-                handleDestroy={handleDestroy}
-                items={filtredTasksByDate}
-                mt={'34px'}
+            <StatusRenderer
+                status={tasksStatus}
+                component={
+                    <TasksList
+                        handleDestroy={handleDestroy}
+                        items={filtredTasksByDate}
+                        mt={'34px'}
+                    />
+                }
             />
         </MenuLayout>
     )

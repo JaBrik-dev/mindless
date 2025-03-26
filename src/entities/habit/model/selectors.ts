@@ -9,3 +9,9 @@ export function getHabitById(state: RootState, habitId: string) {
 
     return habit
 }
+
+export const getHabitsStatus = (state: RootState) => {
+    const status = state.habits.status
+
+    return status
+}

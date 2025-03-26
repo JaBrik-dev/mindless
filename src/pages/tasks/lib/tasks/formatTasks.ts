@@ -27,12 +27,12 @@ function formatTasks(tasks: ITask[], taskCategories: TaskPageCategory[]) {
         })
 
         if (
-            categories[task.category.id] &&
+            categories[task.base_category.id] &&
             categories['all'] &&
             categories['all'][categoryLabel] &&
-            categories[task.category.id][categoryLabel]
+            categories[task.base_category.id][categoryLabel]
         ) {
-            categories[task.category.id][categoryLabel][id] = {
+            categories[task.base_category.id][categoryLabel][id] = {
                 ...task,
                 is_checked,
                 id,

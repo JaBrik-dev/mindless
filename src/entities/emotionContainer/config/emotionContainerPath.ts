@@ -1,1 +1,1 @@
-export const emotionContainerPath = 'emotion-containers'
+export const emotionContainerPath = '/emotions'

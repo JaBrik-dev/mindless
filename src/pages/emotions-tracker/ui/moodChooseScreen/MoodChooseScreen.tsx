@@ -21,10 +21,12 @@ function MoodChooseScreen() {
     // Fetch moods on component mount
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
-        fetchMoods().then((data) => {
-            setMoodsList(data)
-            setStatus(StateMachineStatuses.Idle)
-        })
+        fetchMoods()
+            .then((data) => {
+                setMoodsList(data)
+                setStatus(StateMachineStatuses.Idle)
+            })
+            .catch(() => setStatus(StateMachineStatuses.Error))
     }, [])
 
     // Update local state when moods are loaded or selected mood changes

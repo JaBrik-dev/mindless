@@ -1,40 +1,43 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { baseApiInstance } from '@shared/api'
-import { tasksPath } from '../config'
+import { tasksCategoriesPath } from '../config'
 import { ITaskCategory } from '../model'
-import icon from '@assets/icons/category-icons/briefcase.svg'
+// import icon from '@assets/icons/category-icons/briefcase.svg'
+import { IResponse } from '@shared/model'
 
 const api = baseApiInstance
 
 export const fetchTaskCategories = createAsyncThunk(
     'taskCategories/fetchTaskCategories',
     async () => {
-        // const response = await api.get<ITaskCategory[]>(`${tasksPath}/categories`)
-        // return response.data
+        const response = await api.get<IResponse<ITaskCategory[]>>(
+            `${tasksCategoriesPath}`
+        )
+        return response.data
 
-        // Mock implementation
-        const taskCategories: ITaskCategory[] = [
-            {
-                id: '1',
-                title: 'personal',
-                color: '#96FF86',
-                icon,
-            },
-            {
-                id: '2',
-                title: 'study',
-                color: '#8696FF',
-                icon,
-            },
-            {
-                id: '3',
-                title: 'work',
-                color: '#FF8696',
-                icon,
-            },
-        ]
+        // // Mock implementation
+        // const taskCategories: ITaskCategory[] = [
+        //     {
+        //         id: '1',
+        //         title: 'personal',
+        //         color: '#96FF86',
+        //         icon,
+        //     },
+        //     {
+        //         id: '2',
+        //         title: 'study',
+        //         color: '#8696FF',
+        //         icon,
+        //     },
+        //     {
+        //         id: '3',
+        //         title: 'work',
+        //         color: '#FF8696',
+        //         icon,
+        //     },
+        // ]
 
-        return taskCategories
+        // return taskCategories
     }
 )
 

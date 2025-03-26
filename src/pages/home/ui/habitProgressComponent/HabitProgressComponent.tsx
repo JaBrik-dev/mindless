@@ -25,8 +25,6 @@ const HabitProgressComponent = memo(
             return percentage
         }, [habit])
 
-        console.log(habit)
-
         return (
             <Box
                 sx={{

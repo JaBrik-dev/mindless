@@ -7,7 +7,7 @@ interface ITask {
     description: string
     is_favorite: boolean
     is_checked: boolean
-    category: ITaskCategory
+    base_category: ITaskCategory
 }
 
 export default ITask

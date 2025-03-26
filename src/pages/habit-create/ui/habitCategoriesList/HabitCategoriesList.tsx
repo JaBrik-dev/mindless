@@ -6,48 +6,49 @@ import { Box, BoxProps } from '@mui/material'
 import { RoundedButton, StatusRenderer } from '@shared/ui'
 import SVG from 'react-inlinesvg'
 
-import home from '@assets/icons/category-icons/briefcase.svg'
+// import home from '@assets/icons/category-icons/briefcase.svg'
 import { StateMachineStatuses } from '@shared/model'
+import { fetchHabitIcons } from '@entities/habitCategory/api'
 
 interface IProps extends BoxProps {
     onSelectCategory?: (categoryId?: string) => void
     disableDelete?: boolean
 }
 
-const data: IHabitCategory[] = [
-    {
-        id: '1',
-        icon: home,
-    },
-    {
-        id: '2',
-        icon: home,
-    },
-    {
-        id: '3',
-        icon: home,
-    },
-    {
-        id: '4',
-        icon: home,
-    },
-    {
-        id: '5',
-        icon: home,
-    },
-    {
-        id: '6',
-        icon: home,
-    },
-    {
-        id: '7',
-        icon: home,
-    },
-    {
-        id: '8',
-        icon: home,
-    },
-]
+// const data: IHabitCategory[] = [
+//     {
+//         id: '1',
+//         icon: home,
+//     },
+//     {
+//         id: '2',
+//         icon: home,
+//     },
+//     {
+//         id: '3',
+//         icon: home,
+//     },
+//     {
+//         id: '4',
+//         icon: home,
+//     },
+//     {
+//         id: '5',
+//         icon: home,
+//     },
+//     {
+//         id: '6',
+//         icon: home,
+//     },
+//     {
+//         id: '7',
+//         icon: home,
+//     },
+//     {
+//         id: '8',
+//         icon: home,
+//     },
+// ]
 
 type HabitCategoryWithActive = IHabitCategory & { isActive: boolean }
 
@@ -60,14 +61,18 @@ function HabitCategoriesList({ onSelectCategory, ...props }: IProps) {
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
 
-        const categoriesWithActiveProp = data.map((category) => ({
-            ...category,
-            isActive: false,
-        }))
+        fetchHabitIcons()
+            .then((resp) => {
+                const categoriesWithActiveProp = resp.data.map((category) => ({
+                    ...category,
+                    isActive: false,
+                }))
 
-        setCategories(categoriesWithActiveProp)
+                setCategories(categoriesWithActiveProp)
 
-        setStatus(StateMachineStatuses.Idle)
+                setStatus(StateMachineStatuses.Idle)
+            })
+            .catch(() => setStatus(StateMachineStatuses.Error))
     }, [])
 
     const handleSelect = useCallback(

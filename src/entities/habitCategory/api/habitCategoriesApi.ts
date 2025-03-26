@@ -1,14 +1,17 @@
-// import { createAsyncThunk } from '@reduxjs/toolkit'
+import { baseApiInstance } from '@shared/api'
 
-// import { baseApiInstance } from '@shared/api'
+import { habitsPath } from '@entities/habit/@x/habitCategory'
 
-// import { habitsPath } from '@entities/habit/config'
+import { IHabitCategory } from '../model'
+import { IResponse } from '@shared/model'
+// import { IResponse } from '@shared/model'
 
-// import { ITaskCategory } from '../model'
+const _api = baseApiInstance
 
-// const api = baseApiInstance
+export async function fetchHabitIcons() {
+    const response = await _api.get<IResponse<IHabitCategory[]>>(
+        `${habitsPath}/icons`
+    )
 
-// export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
-//     const response = await api.get<ITaskCategory[]>(`${habitsPath}`)
-//     return response.data
-// })
+    return response.data
+}

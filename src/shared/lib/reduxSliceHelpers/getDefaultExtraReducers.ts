@@ -1,6 +1,10 @@
 import { ActionReducerMapBuilder, createAsyncThunk } from '@reduxjs/toolkit'
 
-import { IDefaultInitialSliceState, StateMachineStatuses } from '@shared/model'
+import {
+    IDefaultInitialSliceState,
+    IResponse,
+    StateMachineStatuses,
+} from '@shared/model'
 
 function isObject(value: unknown): value is object {
     if ((typeof value === 'object' && value) || Array.isArray(value)) {
@@ -12,7 +16,8 @@ function isObject(value: unknown): value is object {
 
 function getDefaultExtraReducers<
     T extends IDefaultInitialSliceState<object>,
-    G,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    G extends IResponse<any>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     S extends ReturnType<typeof createAsyncThunk<G, any>>
 >(builder: ActionReducerMapBuilder<T>, fetch: S) {
@@ -22,7 +27,7 @@ function getDefaultExtraReducers<
         })
         .addCase(fetch.fulfilled, (state, action) => {
             if (isObject(action.payload)) {
-                state.data = action.payload
+                state.data = action.payload.data
             }
             state.status = StateMachineStatuses.Idle
         })

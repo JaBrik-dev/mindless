@@ -4,17 +4,20 @@ import formatDate from '@pages/task-create/lib/dates/formatDate'
 import { useCallback, useState, useEffect } from 'react'
 
 interface DatePickerProps {
-    selectedDate?: Date;
-    onDateChange?: (date: Date) => void;
+    selectedDate?: Date
+    onDateChange?: (date: Date) => void
 }
 
 function DatePicker({ selectedDate, onDateChange }: DatePickerProps) {
-    const [pickedDate, setPickedDate] = useState<Date>(selectedDate || new Date())
+    const [pickedDate, setPickedDate] = useState<Date>(
+        selectedDate || new Date()
+    )
     const [isDialogOpen, setIsDialogOpen] = useState(false)
 
     // Sync internal state with external prop
     useEffect(() => {
         if (selectedDate) {
+            console.log(selectedDate)
             setPickedDate(selectedDate)
         }
     }, [selectedDate])
@@ -31,7 +34,7 @@ function DatePicker({ selectedDate, onDateChange }: DatePickerProps) {
         (date: Date) => {
             setPickedDate(date)
             handleCloseDialog()
-            
+
             // Notify parent component about date change
             if (onDateChange) {
                 onDateChange(date)
