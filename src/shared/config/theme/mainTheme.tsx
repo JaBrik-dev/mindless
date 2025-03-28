@@ -17,6 +17,9 @@ const mainTheme = createTheme({
         secondary: { main: '#343333', light: '#b576c4', dark: '#ececec' },
         error: { main: '#da0f13' },
         text: { disabled: '#555555' },
+        background: {
+            default: '#FFF',
+        },
     },
     typography: {
         fontFamily: ['Nunito', 'Roboto', 'Arial', 'sans-serif'].join(','),

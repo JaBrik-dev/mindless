@@ -12,6 +12,7 @@ export const fetchEmotions = createAsyncThunk(
         const response = await api.get<IResponse<IEmotion[]>>(
             `${emotionsPath}?mood_id=${moodId}`
         )
+
         return response.data
 
         // Mock implementation

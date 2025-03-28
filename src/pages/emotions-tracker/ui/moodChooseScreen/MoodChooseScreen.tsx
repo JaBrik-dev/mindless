@@ -22,8 +22,8 @@ function MoodChooseScreen() {
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
         fetchMoods()
-            .then((data) => {
-                setMoodsList(data)
+            .then((resp) => {
+                setMoodsList(resp.data)
                 setStatus(StateMachineStatuses.Idle)
             })
             .catch(() => setStatus(StateMachineStatuses.Error))

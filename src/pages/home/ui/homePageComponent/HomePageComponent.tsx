@@ -8,23 +8,23 @@ import HabitTrackerWidget from '../habitTrackerWidget/HabitTrackerWidget'
 import CalendarComponent from '@features/calendar/ui/calendarComponent/CalendarComponent'
 import { SliderComponent, StatusRenderer } from '@shared/ui'
 import { TasksList } from '@widgets/task/ui'
+import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 
-import {
-    /* ITask */ getTasksStatus,
-    getThisWeekTasks,
-} from '@entities/task/model'
+import { getTasksStatus, getThisWeekTasks } from '@entities/task/model'
+import { StateMachineStatuses } from '@shared/model'
+
+import { isSameDay } from 'date-fns'
 
 import AddButton from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
-// import icon from '@assets/icons/category-icons/briefcase.svg'
+
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
+
 import { getHabits, getHabitsStatus } from '@entities/habit/model'
 import { fetchHabits } from '@entities/habit/api'
 import { setCompletedTask, fetchTasks } from '@entities/task/api'
-import { endOfWeek, isSameDay, startOfWeek } from 'date-fns'
-import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
+
 import { Link } from 'react-router'
-import { StateMachineStatuses } from '@shared/model'
 
 function HomePageComponent() {
     const tasks = useAppSelector(getThisWeekTasks)

@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@mui/material'
+import { CssBaseline, ThemeProvider } from '@mui/material'
 import { ReactNode } from 'react'
 import { mainTheme } from '@shared/config'
 
@@ -7,7 +7,12 @@ interface IProps {
 }
 
 const CustomThemeProvider = ({ children }: IProps) => {
-    return <ThemeProvider theme={mainTheme}>{children}</ThemeProvider>
+    return (
+        <ThemeProvider theme={mainTheme}>
+            {children}
+            <CssBaseline />
+        </ThemeProvider>
+    )
 }
 
 export default CustomThemeProvider

@@ -1,5 +1,5 @@
 interface IMood {
-    id: 'sad' | 'terrible' | 'normal' | 'good'
+    id: string
     name: string
     color: string
     icon: string

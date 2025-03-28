@@ -1,26 +1,25 @@
+import { emotionsPath } from '@entities/emotion/config'
+
 import { baseApiInstance } from '@shared/api'
+import { IResponse } from '@shared/model'
+import { ITrackEmotion } from '../model'
 
 const _api = baseApiInstance
 
-interface ITrackEmotion {
-    date: Date
-    moodId: string
-    categoryId: string
-    emotionsIds: string[]
-}
-
-export function trackEmotion({
+export async function trackEmotion({
     date,
     moodId,
     categoryId,
     emotionsIds,
 }: ITrackEmotion) {
-    // const response = await _api.get(`${emotionsPath}?mood_id=${moodId}`)
-    // return response.data
-
-    return {
-        status: 'error',
-        message: 'The data for this record has already been filled in',
-        errors: null,
-    }
+    const response = await _api.post<IResponse<null>>(
+        `${emotionsPath}/history`,
+        {
+            date: date.toISOString(),
+            mood_id: moodId,
+            base_category_id: categoryId,
+            emotion_ids: emotionsIds,
+        }
+    )
+    return response.data
 }

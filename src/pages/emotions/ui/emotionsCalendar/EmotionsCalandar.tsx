@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 import {
     fetchEmotionsCalendar,
@@ -9,8 +9,11 @@ import { CalendarComponent } from '@features/calendar/ui'
 import { getGradientFromColors } from '@shared/lib/colors'
 import { StateMachineStatuses } from '@shared/model'
 import { StatusRenderer } from '@shared/ui'
+import { lastDayOfMonth, startOfMonth } from 'date-fns'
 
 function EmotionsCalandar() {
+    const [currMonth, setCurrMonth] = useState<Date>(new Date())
+
     const [emotionsCalendarData, setEmotionsCalendarData] = useState<
         IEmotionCalendar[]
     >([])
@@ -18,13 +21,23 @@ function EmotionsCalandar() {
         StateMachineStatuses.Loading
     )
 
+    const handleDateSelect = useCallback((date: Date) => {
+        setCurrMonth(date)
+    }, [])
+
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
 
+        const firstDayOfMonth = startOfMonth(currMonth)
+        const endDayOfMonth = lastDayOfMonth(currMonth)
+
         setTimeout(() => {
-            fetchEmotionsCalendar()
-                .then((data) => {
-                    setEmotionsCalendarData(data)
+            fetchEmotionsCalendar({
+                startDate: firstDayOfMonth,
+                endDate: endDayOfMonth,
+            })
+                .then((resp) => {
+                    setEmotionsCalendarData(resp.data)
                     setStatus(StateMachineStatuses.Idle)
                 })
                 .catch(() => setStatus(StateMachineStatuses.Error))
@@ -45,7 +58,12 @@ function EmotionsCalandar() {
         <StatusRenderer
             status={status}
             component={
-                <CalendarComponent selectedDays={days} mt={'24px'} disabled />
+                <CalendarComponent
+                    onMonthChange={handleDateSelect}
+                    selectedDays={days}
+                    mt={'24px'}
+                    disabled
+                />
             }
         />
     )

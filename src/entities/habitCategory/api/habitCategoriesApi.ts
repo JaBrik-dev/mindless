@@ -4,7 +4,6 @@ import { habitsPath } from '@entities/habit/@x/habitCategory'
 
 import { IHabitCategory } from '../model'
 import { IResponse } from '@shared/model'
-// import { IResponse } from '@shared/model'
 
 const _api = baseApiInstance
 

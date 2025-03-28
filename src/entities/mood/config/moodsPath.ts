@@ -1,3 +1,3 @@
-const moodsPath = 'moods'
+const moodsPath = '/emotions'
 
 export default moodsPath

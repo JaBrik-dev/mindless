@@ -10,6 +10,8 @@ import {
 
 import IInitialEmotionTrackerState from '@pages/emotions-tracker/model/IInitialEmotionTrackerState.interface'
 import { trackEmotion } from '@pages/emotions-tracker/api'
+import { ITrackEmotion } from '@pages/emotions-tracker/model'
+import { useNavigate } from 'react-router'
 
 function useTrackerData() {
     const data = useAppSelector(getSendData)
@@ -36,9 +38,34 @@ function useTrackerData() {
         [dispatch]
     )
 
-    const sendData = useCallback(() => {
-        trackEmotion(data)
-    }, [data])
+    const navigate = useNavigate()
+
+    const sendData = useCallback(async () => {
+        if (
+            !data.selectedMood ||
+            !data.selectedCategory ||
+            !data.selectedEmotions
+        )
+            return
+
+        const emotionsIds = data.selectedEmotions.map(({ id }) => id)
+
+        const sendData: ITrackEmotion = {
+            date: new Date(),
+            moodId: data.selectedMood.id,
+            categoryId: data.selectedCategory,
+            emotionsIds,
+        }
+
+        return trackEmotion(sendData).then(() => {
+            navigate(-1)
+        })
+    }, [
+        data.selectedCategory,
+        data.selectedEmotions,
+        data.selectedMood,
+        navigate,
+    ])
 
     return {
         ...data,

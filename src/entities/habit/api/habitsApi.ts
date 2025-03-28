@@ -67,7 +67,7 @@ export const createHabit = createAsyncThunk(
 export const changeHabitCount = createAsyncThunk(
     'habits/changeHabitCount',
     async (habit: { count: number; habitId: string }) => {
-        const response = await _api.get<IResponse<IHabit>>(
+        const response = await _api.patch<IResponse<IHabit>>(
             `${habitsPath}?id=${habit.habitId}&number_of_injections=${habit.count}`
         )
         return response.data

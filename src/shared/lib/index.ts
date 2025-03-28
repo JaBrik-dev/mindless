@@ -8,4 +8,19 @@ import colors from './colors'
 
 import localStorage from './localStorage'
 
-export { typescriptGuards, numberUtilities, appHooks, localStorage, colors }
+import datelib from './date'
+
+import appToast from './appToast'
+
+import error from './error'
+
+export {
+    typescriptGuards,
+    numberUtilities,
+    appHooks,
+    localStorage,
+    colors,
+    datelib,
+    appToast,
+    error,
+}

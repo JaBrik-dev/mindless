@@ -1,10 +1,12 @@
 import { backendBaseUrl } from '@shared/config'
+import { errorHandler } from '@shared/lib/error'
 import {
     getLocalStorageItem,
     resetLocalStorageAndReload,
 } from '@shared/lib/localStorage'
+import { IResponseError } from '@shared/model'
 
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 
 const baseApiInstance = axios.create({
     baseURL: backendBaseUrl,
@@ -21,15 +23,16 @@ baseApiInstance.interceptors.response.use(
         return config
     },
     // в случае просроченного accessToken пытаемся его обновить:
-    async (error) => {
-        // предотвращаем зацикленный запрос, добавляя свойство _isRetry
+    async (
+        error: AxiosError<IResponseError> & { config: { _isRetry: boolean } }
+    ) => {
         const originalRequest = { ...error.config }
+
         originalRequest._isRetry = true
+
         if (
             // проверим, что ошибка именно из-за невалидного accessToken
-            error.response.status === 401 &&
-            error.response.data.error === 'bad_request' &&
-            error.response.data.error &&
+            error.response?.status === 401 &&
             error.config &&
             !error.config._isRetry
         ) {
@@ -43,17 +46,16 @@ baseApiInstance.interceptors.response.use(
 
                 return baseApiInstance.request(originalRequest)
             } catch (error: unknown) {
-                if (error instanceof Error) {
-                    throw new Error(error.message)
+                if (error instanceof AxiosError) {
+                    throw error
                 }
             }
-        } else if (
-            error.response.status === 400 &&
-            error.response.data.error === 'bad_request' &&
-            error.response.data.error &&
-            error.config
-        ) {
+        } else if (error.config && error.response?.status === 401) {
             resetLocalStorageAndReload()
+        }
+
+        if (error.response) {
+            errorHandler(error.response.data)
         }
 
         throw error

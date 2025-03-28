@@ -2,62 +2,64 @@ import { IEmotionContainer } from '../model'
 import { emotionContainerPath } from '../config'
 import { baseApiInstance } from '@shared/api'
 import { IDateInterval, IResponse } from '@shared/model'
+import { endOfMonth, endOfWeek, startOfMonth, startOfWeek } from 'date-fns'
+import { tasksCategoriesPath } from '@entities/taskCategory/@x/emotionContainer'
 
 const _api = baseApiInstance
 
 // Mock data for development
-const mockEmotionContainers: IEmotionContainer[] = [
-    {
-        id: '1',
-        title: 'Работа',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-    {
-        id: '2',
-        title: 'Дом',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-    {
-        id: '3',
-        title: 'Спорт',
-        value: 100,
-        colors: ['#FF9600', '#FED101', '#9358A0'],
-    },
-]
+// const mockEmotionContainers: IEmotionContainer[] = [
+//     {
+//         id: '1',
+//         title: 'Работа',
+//         value: 100,
+//         colors: ['#FF9600', '#FED101', '#9358A0'],
+//     },
+//     {
+//         id: '2',
+//         title: 'Дом',
+//         value: 100,
+//         colors: ['#FF9600', '#FED101', '#9358A0'],
+//     },
+//     {
+//         id: '3',
+//         title: 'Спорт',
+//         value: 100,
+//         colors: ['#FF9600', '#FED101', '#9358A0'],
+//     },
+// ]
 
 // Mock containers with categories
-const mockCategorizedContainers = {
-    work: [
-        {
-            id: '5',
-            label: 'Productivity',
-            value: 65,
-            colors: ['#9370DB', '#4B0082'],
-        },
-        {
-            id: '6',
-            label: 'Creativity',
-            value: 75,
-            colors: ['#FF69B4', '#C71585'],
-        },
-    ],
-    personal: [
-        {
-            id: '7',
-            label: 'Happiness',
-            value: 85,
-            colors: ['#FFFF00', '#FFD700'],
-        },
-        {
-            id: '8',
-            label: 'Relaxation',
-            value: 55,
-            colors: ['#00FFFF', '#008B8B'],
-        },
-    ],
-}
+// const mockCategorizedContainers = {
+//     work: [
+//         {
+//             id: '5',
+//             label: 'Productivity',
+//             value: 65,
+//             colors: ['#9370DB', '#4B0082'],
+//         },
+//         {
+//             id: '6',
+//             label: 'Creativity',
+//             value: 75,
+//             colors: ['#FF69B4', '#C71585'],
+//         },
+//     ],
+//     personal: [
+//         {
+//             id: '7',
+//             label: 'Happiness',
+//             value: 85,
+//             colors: ['#FFFF00', '#FFD700'],
+//         },
+//         {
+//             id: '8',
+//             label: 'Relaxation',
+//             value: 55,
+//             colors: ['#00FFFF', '#008B8B'],
+//         },
+//     ],
+// }
 
 // Mock weekly data
 const mockWeeklyContainers = {
@@ -95,7 +97,7 @@ export const fetchEmotionContainers = async (interval?: IDateInterval) => {
           ).toISOString()}`
         : ''
 
-    const response = await _api.get<IResponse<IEmotionContainer>>(
+    const response = await _api.get<IResponse<IEmotionContainer[]>>(
         `${emotionContainerPath}/history` + inter
     )
 
@@ -106,25 +108,19 @@ export const fetchEmotionContainers = async (interval?: IDateInterval) => {
  * Fetch emotion containers by category
  * @param category - The category to filter by
  */
-export const fetchEmotionContainersByCategory = async (category: string) => {
-    try {
-        // For development, return mock data for the specified category
-        return (
-            mockCategorizedContainers[
-                category as keyof typeof mockCategorizedContainers
-            ] || []
-        )
+export const fetchEmotionCategoryContainers = async (
+    interval?: IDateInterval
+) => {
+    const currDate = new Date()
 
-        // When API is ready:
-        // const response = await baseApiInstance.get(`${emotionContainerPath}?category=${category}`)
-        // return response.data
-    } catch (error) {
-        console.error(
-            `Failed to fetch emotion containers for category ${category}:`,
-            error
-        )
-        throw error
-    }
+    const response = await _api.get<IResponse<IEmotionContainer[]>>(
+        `${tasksCategoriesPath}/statistic?start=${(
+            interval?.startDate ?? startOfMonth(currDate)
+        ).toISOString()}&end=${(
+            interval?.endDate ?? endOfMonth(currDate)
+        ).toISOString()}`
+    )
+    return response.data
 }
 
 /**
@@ -155,18 +151,14 @@ export const fetchEmotionContainersByDay = async (day: string) => {
 /**
  * Fetch weekly emotion containers
  */
-export const fetchWeeklyEmotionContainers = async (interval: IDateInterval) => {
-    const inter = interval
-        ? `?start=${(interval?.startDate ?? new Date()).toISOString()}&end=${(
-              interval?.endDate ?? new Date()
-          ).toISOString()}`
-        : ''
+export const fetchWeeklyEmotionContainers = async () => {
+    const currDate = new Date()
+    const response = await fetchEmotionContainers({
+        startDate: startOfWeek(currDate, { weekStartsOn: 2 }),
+        endDate: endOfWeek(currDate, { weekStartsOn: 1 }),
+    })
 
-    const response = await _api.get<IResponse<IEmotionContainer>>(
-        `${emotionContainerPath}/history` + inter
-    )
-
-    return response.data
+    return response
 }
 
 /**

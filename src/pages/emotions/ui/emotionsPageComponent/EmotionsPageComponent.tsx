@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Box, Typography } from '@mui/material'
 import MoodList from '../moodList/MoodList'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
-import { fetchEmotionContainers } from '@entities/emotionContainer/api'
+import { fetchEmotionCategoryContainers } from '@entities/emotionContainer/api'
 import { IEmotionContainer } from '@entities/emotionContainer/model'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import EmotionsCalandar from '../emotionsCalendar/EmotionsCalandar'
@@ -17,9 +17,9 @@ function EmotionsPageComponent() {
         const fetchData = async () => {
             try {
                 setStatus(StateMachineStatuses.Loading)
-                const data = await fetchEmotionContainers()
-                if (data && data.length > 0) {
-                    setEmotions(data)
+                const data = await fetchEmotionCategoryContainers()
+                if (data && data.data.length > 0) {
+                    setEmotions(data.data)
                 }
             } catch (error) {
                 console.error('Failed to fetch emotions:', error)

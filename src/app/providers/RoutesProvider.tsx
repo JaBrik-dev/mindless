@@ -1,4 +1,4 @@
-import { Route, BrowserRouter as Router, Routes } from 'react-router'
+import { Route, HashRouter as Router, Routes } from 'react-router'
 
 import { Container } from '@mui/material'
 

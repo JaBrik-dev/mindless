@@ -1,24 +1,22 @@
 import { Box, Typography } from '@mui/material'
 
-// import { IEmotion } from '@entities/emotion/model'
 import Mood from '../mood/Mood'
-// import Emotion from '../emotion/Emotion'
 import { CategoriesListComponent } from '@widgets/categoriesList/ui'
 import NextButton from '../nextButton/NextButton'
 import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 import EmotionList from '../emotionList/EmotionList'
 import { MiniRoundedInput } from '@shared/ui'
-// import { useAppDispatch } from '@shared/lib/appHooks'
 import dayjs from 'dayjs'
+import { useState } from 'react'
+import { AxiosError } from 'axios'
+import { IResponseError } from '@shared/model'
+import ErrorText from '../errorText/ErrorText'
 
-// const emotions: IEmotion[] = [
-//     { label: 'Спокойствие', id: '1' },
-//     { label: 'Усталость', id: '2' },
-//     { label: 'Усталость', id: '3' },
-// ]
+interface IErrors {
+    [key: string]: string[] | null
+}
 
 function SummaryScreen() {
-    // const dispatch = useAppDispatch()
     const {
         selectedEmotions,
         selectedMood,
@@ -27,29 +25,33 @@ function SummaryScreen() {
         sendData,
     } = useTrackerData()
 
+    const [errors, setErrors] = useState<IErrors>({
+        date: null,
+        mood_id: null,
+        base_category_id: null,
+        emotion_ids: null,
+    })
+
     function handleSelectCategory(categoryId?: string) {
         setCategory(categoryId ?? null)
     }
 
     const handleSubmit = () => {
-        // When submitting data, also track the mood in our mood tracking system
-        // if (selectedMood) {
-        //     dispatch(
-        //         trackMood({
-        //             moodId: selectedMood.id,
-        //             date: new Date().toISOString(),
-        //         })
-        //     )
-        // }
-
-        // Then send the rest of the data
-        sendData()
+        sendData().catch((error: AxiosError<IResponseError>) => {
+            if (error.response) {
+                setErrors(error.response.data.errors)
+            }
+        })
     }
 
     return (
         <Box paddingTop={'40px'}>
             {selectedMood ? <Mood mood={selectedMood} /> : null}
+            {errors.mood_id ? <ErrorText>{errors.mood_id}</ErrorText> : null}
             <EmotionList m={'20px auto'} emotions={selectedEmotions} />
+            {errors.emotion_ids ? (
+                <ErrorText>{errors.emotion_ids}</ErrorText>
+            ) : null}
             <Box
                 sx={{
                     display: 'flex',
@@ -64,6 +66,8 @@ function SummaryScreen() {
                     value={dayjs(new Date()).format('HH:mm')}
                 />
             </Box>
+            {errors.date ? <ErrorText>{errors.date}</ErrorText> : null}
+
             <Box mt={'32px'}>
                 <Typography align="center" variant="h5">
                     Чем вы сейчас занимаетесь?
@@ -77,6 +81,9 @@ function SummaryScreen() {
                     }}
                     mt={'20px'}
                 />
+                {errors.base_category_id ? (
+                    <ErrorText>{errors.base_category_id}</ErrorText>
+                ) : null}
             </Box>
             <NextButton onClick={handleSubmit} disabled={!selectedCategory}>
                 Внести

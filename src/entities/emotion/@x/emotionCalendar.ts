@@ -1,0 +1,1 @@
+export { emotionsPath } from '../config'

@@ -12,7 +12,7 @@ function EmotionsListComponent({
     itemFontWeight = 600,
     ...props
 }: IEmotionListProps) {
-    const items = emotions.map(({ title: label, colors, value, id }) => {
+    const items = emotions.map(({ label: label, colors, value, id }) => {
         return (
             <Box
                 key={id}

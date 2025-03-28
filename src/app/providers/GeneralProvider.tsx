@@ -4,18 +4,21 @@ import LocaleProvider from './LocaleProvider'
 import RoutesProvider from './RoutesProvider'
 import AuthProvider from './AuthProvider'
 import { WebAppProvider } from '@vkruglikov/react-telegram-web-app'
+import ToastProvider from './ToastProvider'
 
 function GeneralProvider() {
     return (
         <CustomThemeProvider>
             <LocaleProvider>
-                <AuthProvider>
-                    <ReduxProvider>
-                        <WebAppProvider>
-                            <RoutesProvider />
-                        </WebAppProvider>
-                    </ReduxProvider>
-                </AuthProvider>
+                <WebAppProvider>
+                    <AuthProvider>
+                        <ReduxProvider>
+                            <ToastProvider>
+                                <RoutesProvider />
+                            </ToastProvider>
+                        </ReduxProvider>
+                    </AuthProvider>
+                </WebAppProvider>
             </LocaleProvider>
         </CustomThemeProvider>
     )

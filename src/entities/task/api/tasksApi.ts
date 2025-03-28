@@ -3,7 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import { baseApiInstance } from '@shared/api'
 import { tasksPath } from '../config'
 
-import { addDays, addMonths, startOfToday, startOfWeek } from 'date-fns'
+import { startOfToday } from 'date-fns'
 
 import icon from '@assets/icons/category-icons/briefcase.svg'
 

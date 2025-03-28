@@ -14,8 +14,8 @@ function MoodList() {
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
         fetchMoodHistory()
-            .then((data) => {
-                setMoods(data)
+            .then((resp) => {
+                setMoods(resp.data)
                 setStatus(StateMachineStatuses.Idle)
             })
             .catch(() => setStatus(StateMachineStatuses.Error))
@@ -29,6 +29,9 @@ interface IProps {
     moods: IMoodTrack[]
 }
 
+const defaultColor = '#000'
+const defaultPercents = 0
+
 function View({ moods }: IProps) {
     const [firstMood, secondMood, thirdMood, lastMood] = moods
 
@@ -41,8 +44,8 @@ function View({ moods }: IProps) {
             }}
         >
             <EmotionComponent
-                value={firstMood.percents}
-                color={firstMood.color}
+                value={firstMood?.percents ?? defaultPercents}
+                color={firstMood?.color ?? defaultColor}
             />
             <Box
                 sx={{
@@ -55,23 +58,23 @@ function View({ moods }: IProps) {
                         marginTop: '10px',
                         marginBottom: '4px',
                     }}
-                    value={secondMood.percents}
-                    color={secondMood.color}
+                    value={secondMood?.percents ?? defaultPercents}
+                    color={secondMood?.color ?? defaultColor}
                 />
                 <EmotionComponent
                     sx={{
                         marginRight: 'auto',
                     }}
-                    value={thirdMood.percents}
-                    color={thirdMood.color}
+                    value={thirdMood?.percents ?? defaultPercents}
+                    color={thirdMood?.color ?? defaultColor}
                 />
             </Box>
             <EmotionComponent
                 sx={{
                     marginTop: '19px',
                 }}
-                value={lastMood.percents}
-                color={lastMood.color}
+                value={lastMood?.percents ?? defaultPercents}
+                color={lastMood?.color ?? defaultColor}
             />
         </Box>
     )

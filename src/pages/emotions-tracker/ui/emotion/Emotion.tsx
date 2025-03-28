@@ -16,7 +16,7 @@ function Emotion({ emotion, onClick }: IProps) {
         <>
             <ChipComponent
                 isActive={emotion.isActive}
-                label={emotion.title}
+                label={emotion.label}
                 contrastColor={'#FFF'}
                 activeColor={`linear-gradient(0deg, ${alpha(
                     selectedMood?.color ?? '#FFF',
