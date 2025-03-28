@@ -1,0 +1,29 @@
+<svg
+    width="1em"
+    height="1em"
+    viewBox="0 0 40 40"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+>
+    <path
+        d="M23.6955 5.83275C21.3272 4.72242 18.6731 4.72242 16.3047 5.83275L5.1527 11.0611C2.72692 12.1983 2.72693 16.1351 5.15271 17.2723L16.3046 22.5006C18.6729 23.6109 21.327 23.6109 23.6954 22.5006L34.8474 17.2723C37.2732 16.135 37.2731 12.1982 34.8474 11.061L23.6955 5.83275Z"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M36.6666 14.1665V22.4998"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+    <path
+        d="M8.33337 19.1665V27.7089C8.33337 32.5714 16.1569 34.9998 20 34.9998C23.8432 34.9998 31.6667 32.5714 31.6667 27.7089V19.1665"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+    />
+</svg>

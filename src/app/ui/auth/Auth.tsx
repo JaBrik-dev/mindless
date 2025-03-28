@@ -25,10 +25,10 @@ function Auth() {
 
         auth(data).then((resp) => {
             const data = resp.data
-            console.log(data)
+
             localStorage.setItem('token', data.access_token)
             localStorage.setItem('refresh', data.refresh_token)
-            // location.reload()
+            location.reload()
         })
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [initData])
