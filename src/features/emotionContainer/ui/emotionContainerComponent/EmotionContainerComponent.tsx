@@ -12,13 +12,7 @@ interface IProps extends Omit<ICapacityComponentProps, 'color' | 'value'> {
     label?: string
 }
 
-function EmotionContainerComponent({
-    colors,
-    value,
-    id,
-    label,
-    ...props
-}: IProps) {
+function EmotionContainerComponent({ colors, value, ...props }: IProps) {
     const gradientColor =
         colors.length > 1
             ? `linear-gradient(${getGradientFromColors(colors)})`

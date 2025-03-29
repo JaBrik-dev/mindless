@@ -36,7 +36,7 @@ const tasksSlice = createSlice({
             typeof fetchTasks
         >(builder, fetchTasks)
             .addCase(setFavoriteTask.fulfilled, (state, action) => {
-                const { id } = action.payload.data
+                const { id } = action.payload
                 state.data = state.data.map((task) => {
                     if (task.id === id) {
                         return {
@@ -44,6 +44,7 @@ const tasksSlice = createSlice({
                             is_favorite: !task.is_favorite,
                         }
                     }
+
                     return task
                 })
             })

@@ -3,35 +3,33 @@ import { IEmotionListProps } from '@widgets/emotionsList/model'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
 import { fetchWeeklyEmotionContainers } from '@entities/emotionContainer/api'
 import { IEmotionContainer } from '@entities/emotionContainer/model'
-import { CircularProgress, Typography } from '@mui/material'
+import { Typography } from '@mui/material'
+import { StateMachineStatuses } from '@shared/model'
+import { StatusRenderer } from '@shared/ui'
 
 function EmotionsCalendar({ ...props }: Omit<IEmotionListProps, 'emotions'>) {
-    const [loading, setLoading] = useState(true)
+    const [status, setStatus] = useState(StateMachineStatuses.Idle)
     const [emotions, setEmotions] = useState<IEmotionContainer[]>([])
 
     useEffect(() => {
         const fetchData = async () => {
             try {
-                setLoading(true)
+                setStatus(StateMachineStatuses.Loading)
                 // Fetch data for Monday (you could choose any day)
                 const weekData = await fetchWeeklyEmotionContainers()
                 setEmotions(weekData.data)
+                setStatus(StateMachineStatuses.Idle)
             } catch (error) {
                 console.error('Failed to fetch emotions:', error)
                 setEmotions([])
-            } finally {
-                setLoading(false)
+                setStatus(StateMachineStatuses.Error)
             }
         }
 
         fetchData()
     }, [])
 
-    if (loading) {
-        return <CircularProgress />
-    }
-
-    if (emotions.length === 0) {
+    if (status === StateMachineStatuses.Idle && emotions.length === 0) {
         return (
             <Typography textAlign="center" paddingTop={2}>
                 Нет статистики, за последнюю неделю. Отмечайте своё настроение,
@@ -40,7 +38,12 @@ function EmotionsCalendar({ ...props }: Omit<IEmotionListProps, 'emotions'>) {
         )
     }
 
-    return <EmotionsListComponent {...props} emotions={emotions} />
+    return (
+        <StatusRenderer
+            status={status}
+            component={<EmotionsListComponent {...props} emotions={emotions} />}
+        />
+    )
 }
 
 export default EmotionsCalendar

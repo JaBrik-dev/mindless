@@ -3,36 +3,40 @@ import EmotionComponent from '../emotionComponent/EmotionComponent'
 import { IMoodTrack } from '@entities/mood/model'
 import { useEffect, useState } from 'react'
 import { fetchMoodHistory } from '@entities/mood/api'
-import { StateMachineStatuses } from '@shared/model'
+import { IDateInterval, StateMachineStatuses } from '@shared/model'
 import { StatusRenderer } from '@shared/ui'
 
-function MoodList() {
+interface IMoodListProps {
+    interval: Required<IDateInterval>
+}
+
+function MoodList({ interval }: IMoodListProps) {
     const [moods, setMoods] = useState<IMoodTrack[] | null>()
     const [status, setStatus] = useState(StateMachineStatuses.Loading)
 
     // Fetch moods and mood history data on component mount
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
-        fetchMoodHistory()
+        fetchMoodHistory(interval)
             .then((resp) => {
                 setMoods(resp.data)
                 setStatus(StateMachineStatuses.Idle)
             })
             .catch(() => setStatus(StateMachineStatuses.Error))
-    }, [])
+    }, [interval])
 
     return (
         <StatusRenderer status={status} component={<View moods={moods!} />} />
     )
 }
-interface IProps {
+interface IViewProps {
     moods: IMoodTrack[]
 }
 
 const defaultColor = '#000'
 const defaultPercents = 0
 
-function View({ moods }: IProps) {
+function View({ moods }: IViewProps) {
     const [firstMood, secondMood, thirdMood, lastMood] = moods
 
     return (

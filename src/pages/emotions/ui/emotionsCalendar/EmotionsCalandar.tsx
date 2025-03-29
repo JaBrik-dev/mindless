@@ -7,13 +7,23 @@ import {
 import { IDay } from '@features/calendar/model'
 import { CalendarComponent } from '@features/calendar/ui'
 import { getGradientFromColors } from '@shared/lib/colors'
-import { StateMachineStatuses } from '@shared/model'
+import { IDateInterval, StateMachineStatuses } from '@shared/model'
 import { StatusRenderer } from '@shared/ui'
-import { lastDayOfMonth, startOfMonth } from 'date-fns'
+import { resetHours } from '@shared/lib/hours'
+import { dateToStringFormat } from '@shared/lib/date'
 
-function EmotionsCalandar() {
-    const [currMonth, setCurrMonth] = useState<Date>(new Date())
+function formatToCalendarDate(date: string) {
+    const calendarDate = resetHours(new Date(date))
 
+    return dateToStringFormat(calendarDate)
+}
+
+interface IProps {
+    interval: Required<IDateInterval>
+    onMonthChange: (month: Date) => void
+}
+
+function EmotionsCalandar({ interval, onMonthChange }: IProps) {
     const [emotionsCalendarData, setEmotionsCalendarData] = useState<
         IEmotionCalendar[]
     >([])
@@ -21,33 +31,33 @@ function EmotionsCalandar() {
         StateMachineStatuses.Loading
     )
 
-    const handleDateSelect = useCallback((date: Date) => {
-        setCurrMonth(date)
-    }, [])
+    const handleMonthChange = useCallback(
+        (date: Date) => {
+            onMonthChange(date)
+        },
+        [onMonthChange]
+    )
 
     useEffect(() => {
         setStatus(StateMachineStatuses.Loading)
 
-        const firstDayOfMonth = startOfMonth(currMonth)
-        const endDayOfMonth = lastDayOfMonth(currMonth)
-
-        setTimeout(() => {
-            fetchEmotionsCalendar({
-                startDate: firstDayOfMonth,
-                endDate: endDayOfMonth,
+        fetchEmotionsCalendar(interval)
+            .then((resp) => {
+                setEmotionsCalendarData(resp.data)
+                setStatus(StateMachineStatuses.Idle)
             })
-                .then((resp) => {
-                    setEmotionsCalendarData(resp.data)
-                    setStatus(StateMachineStatuses.Idle)
-                })
-                .catch(() => setStatus(StateMachineStatuses.Error))
-        }, 1000)
+            .catch(() => setStatus(StateMachineStatuses.Error))
     }, [])
 
     const days = emotionsCalendarData.reduce(
         (prev: { [key: string]: IDay }, { colors, date }) => {
-            prev[`${date}`] = {
-                color: `linear-gradient(${getGradientFromColors(colors)})`,
+            const calendarDate = formatToCalendarDate(date)
+
+            prev[`${calendarDate}`] = {
+                color:
+                    colors.length > 1
+                        ? `linear-gradient(${getGradientFromColors(colors)})`
+                        : colors[0],
             }
             return prev
         },
@@ -59,7 +69,7 @@ function EmotionsCalandar() {
             status={status}
             component={
                 <CalendarComponent
-                    onMonthChange={handleDateSelect}
+                    onMonthChange={handleMonthChange}
                     selectedDays={days}
                     mt={'24px'}
                     disabled

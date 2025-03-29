@@ -1,6 +1,6 @@
-import { IEmotion } from '@entities/emotion/@x/emotionContainer'
-
-interface IEmotionContainer extends IEmotion {
+interface IEmotionContainer {
+    id: string
+    label: string
     value: number
     colors: string[]
 }

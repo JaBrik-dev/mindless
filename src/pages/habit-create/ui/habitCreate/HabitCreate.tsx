@@ -8,7 +8,6 @@ import HabitCounter from '../habitCounter/HabitCounter'
 import { useAppDispatch } from '@shared/lib/appHooks'
 import { createHabit } from '@entities/habit/api'
 
-import home from '@assets/icons/category-icons/briefcase.svg'
 import { useNavigate } from 'react-router'
 
 function HabitCreate() {
@@ -41,12 +40,12 @@ function HabitCreate() {
             dispatch(
                 createHabit({
                     desired_number_of_injections: finalCount!,
-                    icon: home,
+                    icon: category!,
                 })
             )
             navigate(-1)
         }
-    }, [dispatch, finalCount, isAllFieldsFilled, navigate])
+    }, [dispatch, finalCount, isAllFieldsFilled, navigate, category])
 
     useEffect(() => {
         const isAllFieldsFilled = !!(name && category)

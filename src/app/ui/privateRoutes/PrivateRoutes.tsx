@@ -13,7 +13,7 @@ function PrivateRoutes() {
     return isAuth ? (
         <>
             <Outlet />
-            {location.pathname !== 'home' ? (
+            {location.pathname !== '/home' ? (
                 <BackButton onClick={() => navigate(-1)} />
             ) : null}
         </>

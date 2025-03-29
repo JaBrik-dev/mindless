@@ -1,5 +1,6 @@
-import { isToday, isTomorrow, isThisWeek } from 'date-fns'
+import { isToday, isTomorrow } from 'date-fns'
 import { createSelector } from '@reduxjs/toolkit'
+import { isThisWeekRuLocale } from '@shared/lib/date'
 
 // Base selector
 export const getTasks = (state: RootState) => {
@@ -52,7 +53,7 @@ export const getThisWeekTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
             const taskDate = new Date(task.expire_date)
-            return isThisWeek(taskDate)
+            return isThisWeekRuLocale(taskDate)
         } catch {
             return false
         }
@@ -62,7 +63,7 @@ export const getThisWeekTasks = createSelector([getTasks], (tasks) => {
 export const getLaterTasks = createSelector([getTasks], (tasks) => {
     return tasks.filter((task) => {
         try {
-            return !isThisWeek(new Date(task.expire_date))
+            return !isThisWeekRuLocale(new Date(task.expire_date))
         } catch {
             return false
         }

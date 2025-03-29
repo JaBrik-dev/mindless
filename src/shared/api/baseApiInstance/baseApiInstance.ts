@@ -1,9 +1,6 @@
 import { backendBaseUrl } from '@shared/config'
 import { errorHandler } from '@shared/lib/error'
-import {
-    getLocalStorageItem,
-    resetLocalStorageAndReload,
-} from '@shared/lib/localStorage'
+import { getCookiesItem, resetCookiesAndReload } from '@shared/lib/cookies'
 import { IResponseError } from '@shared/model'
 
 import axios, { AxiosError } from 'axios'
@@ -13,7 +10,7 @@ const baseApiInstance = axios.create({
 })
 
 baseApiInstance.interceptors.request.use((config) => {
-    config.headers.Authorization = `Bearer ${getLocalStorageItem('token')}`
+    config.headers.Authorization = `Bearer ${getCookiesItem('token')}`
     return config
 })
 
@@ -38,7 +35,7 @@ baseApiInstance.interceptors.response.use(
         ) {
             try {
                 // const resp = await baseApiInstance.get('/auth/refresh_token')
-                const refreshToken = getLocalStorageItem('refresh')
+                const refreshToken = getCookiesItem('refresh')
 
                 if (typeof refreshToken === 'string') {
                     localStorage.setItem('token', refreshToken)
@@ -51,7 +48,7 @@ baseApiInstance.interceptors.response.use(
                 }
             }
         } else if (error.config && error.response?.status === 401) {
-            resetLocalStorageAndReload()
+            resetCookiesAndReload()
         }
 
         if (error.response) {

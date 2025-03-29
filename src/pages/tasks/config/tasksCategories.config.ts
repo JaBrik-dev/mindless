@@ -1,4 +1,5 @@
-import { isAfter, isThisWeek, isToday, isTomorrow } from 'date-fns'
+import { isThisWeekRuLocale } from '@shared/lib/date'
+import { isAfter, isToday, isTomorrow } from 'date-fns'
 
 const tasksCategories: {
     id: string
@@ -19,7 +20,7 @@ const tasksCategories: {
         name: 'На неделе',
         filter: (date, isChecked) =>
             !isChecked &&
-            isThisWeek(date) &&
+            isThisWeekRuLocale(date) &&
             !isToday(date) &&
             !isTomorrow(date),
         id: '3',
@@ -27,7 +28,9 @@ const tasksCategories: {
     {
         name: 'Позже',
         filter: (date, isChecked) =>
-            !isChecked && !isThisWeek(date) && isAfter(date, new Date()),
+            !isChecked &&
+            !isThisWeekRuLocale(date) &&
+            isAfter(date, new Date()),
         id: '4',
     },
     {

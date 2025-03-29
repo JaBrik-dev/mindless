@@ -1,10 +1,11 @@
 import { IDateInterval } from '@shared/model'
+import dateToStringFormat from './dateToStringFormat'
 
 function intervalToApiString(interval: IDateInterval) {
     const inter = interval
-        ? `?start=${(interval?.startDate ?? new Date()).toISOString()}&end=${(
-              interval?.endDate ?? new Date()
-          ).toISOString()}`
+        ? `?start=${dateToStringFormat(
+              interval?.startDate ?? new Date()
+          )}&end=${dateToStringFormat(interval?.endDate ?? new Date())}`
         : ''
     return inter
 }

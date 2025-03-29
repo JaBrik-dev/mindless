@@ -3,6 +3,7 @@ import { useCallback } from 'react'
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
 import { getSendData } from '@pages/emotions-tracker/model/selectors'
 import {
+    resetTracker,
     setSelectedCategory,
     setSelectedEmotions,
     setSelectedMood,
@@ -58,12 +59,14 @@ function useTrackerData() {
         }
 
         return trackEmotion(sendData).then(() => {
+            dispatch(resetTracker())
             navigate(-1)
         })
     }, [
         data.selectedCategory,
         data.selectedEmotions,
         data.selectedMood,
+        dispatch,
         navigate,
     ])
 

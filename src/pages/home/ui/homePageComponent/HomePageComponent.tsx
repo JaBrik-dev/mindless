@@ -25,6 +25,7 @@ import { fetchHabits } from '@entities/habit/api'
 import { setCompletedTask, fetchTasks } from '@entities/task/api'
 
 import { Link } from 'react-router'
+import { resetHours } from '@shared/lib/hours'
 
 function HomePageComponent() {
     const tasks = useAppSelector(getThisWeekTasks)
@@ -67,10 +68,18 @@ function HomePageComponent() {
     }
 
     const filtredTasksByDate = useMemo(() => {
-        return tasks.filter(
-            ({ expire_date, is_checked }) =>
-                isSameDay(expire_date, currDate) && !is_checked
-        )
+        console.log(tasks)
+
+        return tasks.filter(({ expire_date, is_checked }) => {
+            const expireDate = new Date(expire_date)
+            console.log(expireDate, currDate)
+            return (
+                isSameDay(
+                    resetHours(new Date(expire_date)),
+                    resetHours(currDate)
+                ) && !is_checked
+            )
+        })
     }, [currDate, tasks])
 
     return (

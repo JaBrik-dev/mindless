@@ -6,7 +6,7 @@ import appHooks from './appHooks'
 
 import colors from './colors'
 
-import localStorage from './localStorage'
+import localStorage from './cookies'
 
 import datelib from './date'
 

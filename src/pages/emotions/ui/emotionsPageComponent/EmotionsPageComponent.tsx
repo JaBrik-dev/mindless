@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Box, Typography } from '@mui/material'
 import MoodList from '../moodList/MoodList'
 import { EmotionsListComponent } from '@widgets/emotionsList/ui'
@@ -8,16 +8,23 @@ import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 import EmotionsCalandar from '../emotionsCalendar/EmotionsCalandar'
 import { StateMachineStatuses } from '@shared/model'
 import { StatusRenderer } from '@shared/ui'
+import { getMonthInterval } from '@shared/lib/date'
 
 function EmotionsPageComponent() {
     const [status, setStatus] = useState(StateMachineStatuses.Loading)
     const [emotions, setEmotions] = useState<IEmotionContainer[]>([])
+    const [interval, setInterval] = useState(getMonthInterval(new Date()))
+
+    const handleChangeInterval = useCallback((date: Date) => {
+        setInterval(getMonthInterval(date))
+    }, [])
 
     useEffect(() => {
         const fetchData = async () => {
             try {
                 setStatus(StateMachineStatuses.Loading)
-                const data = await fetchEmotionCategoryContainers()
+
+                const data = await fetchEmotionCategoryContainers(interval)
                 if (data && data.data.length > 0) {
                     setEmotions(data.data)
                 }
@@ -31,19 +38,22 @@ function EmotionsPageComponent() {
         }
 
         fetchData()
-    }, [])
+    }, [interval])
 
     return (
         <MenuLayout>
             <Typography textAlign={'center'} variant="h5">
                 Дневник эмоций
             </Typography>
-            <EmotionsCalandar />
+            <EmotionsCalandar
+                onMonthChange={handleChangeInterval}
+                interval={interval}
+            />
             <Box mt={'24px'}>
                 <Typography textAlign={'center'} variant="h5">
                     Какие эмоции я <br /> испытывал за неделю
                 </Typography>
-                <MoodList />
+                <MoodList interval={interval} />
             </Box>
             <Box mt={'24px'}>
                 <Typography textAlign={'center'} variant="h5">

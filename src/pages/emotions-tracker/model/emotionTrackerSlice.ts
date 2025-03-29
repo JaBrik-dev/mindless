@@ -37,6 +37,12 @@ const emotionTrackerSlice = createSlice({
         ) => {
             state.selectedCategory = action.payload
         },
+        resetTracker: (state) => {
+            state.currScreenNum = 0
+            state.selectedCategory = null
+            state.selectedEmotions = []
+            state.selectedMood = null
+        },
     },
 })
 
@@ -46,6 +52,7 @@ export const {
     setSelectedCategory,
     setSelectedEmotions,
     setSelectedMood,
+    resetTracker,
 } = actions
 
 export default reducer

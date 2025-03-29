@@ -10,6 +10,7 @@ import { useAppDispatch } from '@shared/lib/appHooks'
 import { createTask } from '@entities/task/api'
 import { useNavigate } from 'react-router'
 import { CreateTask } from '@entities/task/model'
+import { dateToStringFormat } from '@shared/lib/date'
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
@@ -54,7 +55,7 @@ function TaskCreate() {
         const taskData: CreateTask = {
             title: taskTitle,
             description: taskDescription,
-            expire_date: selectedDate.toISOString(),
+            expire_date: dateToStringFormat(selectedDate),
             time: selectedTime,
             category_id: selectedCategory!,
         }

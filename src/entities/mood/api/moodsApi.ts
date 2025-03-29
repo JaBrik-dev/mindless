@@ -8,6 +8,7 @@ import { IMood, IMoodTrack } from '../model'
 import { IDateInterval, IResponse } from '@shared/model'
 import { moodsPath } from '../config'
 import { endOfMonth, startOfMonth } from 'date-fns'
+import { dateToStringFormat } from '@shared/lib/date'
 
 const api = baseApiInstance
 
@@ -52,11 +53,9 @@ export const fetchMoodHistory = async (interval?: IDateInterval) => {
     const currDate = new Date()
 
     const response = await api.get<IResponse<IMoodTrack[]>>(
-        `${moodsPath}/statistic?start=${(
+        `${moodsPath}/statistic?start=${dateToStringFormat(
             interval?.startDate ?? startOfMonth(currDate)
-        ).toISOString()}&end=${(
-            interval?.endDate ?? endOfMonth(currDate)
-        ).toISOString()}`
+        )}&end=${dateToStringFormat(interval?.endDate ?? endOfMonth(currDate))}`
     )
     return response.data
 

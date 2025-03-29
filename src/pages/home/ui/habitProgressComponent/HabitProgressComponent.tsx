@@ -16,11 +16,13 @@ interface IProps {
 const HabitProgressComponent = memo(
     ({ habit, width, height }: IProps) => {
         const percentage = useMemo(() => {
-            const percentage = Math.round(
-                (habit.current_number_of_injections /
-                    habit.desired_number_of_injections) *
-                    100
-            )
+            const percentage = habit.desired_number_of_injections
+                ? Math.round(
+                      (habit.current_number_of_injections /
+                          habit.desired_number_of_injections) *
+                          100
+                  )
+                : 100 * (habit.current_number_of_injections + 1)
 
             return percentage
         }, [habit])

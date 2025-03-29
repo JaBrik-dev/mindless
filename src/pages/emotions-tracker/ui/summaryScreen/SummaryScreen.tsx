@@ -38,7 +38,7 @@ function SummaryScreen() {
 
     const handleSubmit = () => {
         sendData().catch((error: AxiosError<IResponseError>) => {
-            if (error.response) {
+            if (error.response && error.response.data.errors) {
                 setErrors(error.response.data.errors)
             }
         })

@@ -4,6 +4,7 @@ import { baseApiInstance } from '@shared/api'
 import { IDateInterval, IResponse } from '@shared/model'
 import { endOfMonth, endOfWeek, startOfMonth, startOfWeek } from 'date-fns'
 import { tasksCategoriesPath } from '@entities/taskCategory/@x/emotionContainer'
+import { dateToStringFormat } from '@shared/lib/date'
 
 const _api = baseApiInstance
 
@@ -92,9 +93,9 @@ const mockWeeklyContainers = {
  */
 export const fetchEmotionContainers = async (interval?: IDateInterval) => {
     const inter = interval
-        ? `?start=${(interval?.startDate ?? new Date()).toISOString()}&end=${(
-              interval?.endDate ?? new Date()
-          ).toISOString()}`
+        ? `?start=${dateToStringFormat(
+              interval?.startDate ?? new Date()
+          )}&end=${dateToStringFormat(interval?.endDate ?? new Date())}`
         : ''
 
     const response = await _api.get<IResponse<IEmotionContainer[]>>(
@@ -114,11 +115,9 @@ export const fetchEmotionCategoryContainers = async (
     const currDate = new Date()
 
     const response = await _api.get<IResponse<IEmotionContainer[]>>(
-        `${tasksCategoriesPath}/statistic?start=${(
+        `${tasksCategoriesPath}/statistic?start=${dateToStringFormat(
             interval?.startDate ?? startOfMonth(currDate)
-        ).toISOString()}&end=${(
-            interval?.endDate ?? endOfMonth(currDate)
-        ).toISOString()}`
+        )}&end=${dateToStringFormat(interval?.endDate ?? endOfMonth(currDate))}`
     )
     return response.data
 }

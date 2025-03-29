@@ -23,6 +23,7 @@ function EmotionsListComponent({
                     width: `calc(100%/${emotions.length} - ${emotionsGap})`,
                     maxWidth: maxItemWidth,
                     height: itemHeight,
+                    transition: 'all 0.3s',
                 }}
             >
                 {labelPlaceSide === 'up' ? (

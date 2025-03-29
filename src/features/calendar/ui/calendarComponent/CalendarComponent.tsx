@@ -31,7 +31,7 @@ import { IDay } from '@features/calendar/model'
 import RightArrow from '@assets/icons/calendar-icons/arrow-right.svg?react'
 import LeftArrow from '@assets/icons/calendar-icons/arrow-left.svg?react'
 import ButtonWithIcon from '../buttonWithIcon/ButtonWithIcon'
-import dateToStringFormat from '@features/calendar/lib/date/dateToStringFormat'
+import { dateToStringFormat } from '@shared/lib/date'
 
 interface IProps extends BoxProps {
     isWeeklyCalendar?: boolean

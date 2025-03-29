@@ -34,6 +34,8 @@ function CalendarDayComponent({
         return ''
     }, [date])
 
+    console.log(activeColor)
+
     return (
         <Box
             sx={{

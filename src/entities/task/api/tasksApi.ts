@@ -9,6 +9,7 @@ import icon from '@assets/icons/category-icons/briefcase.svg'
 
 import { CreateTask, ITask } from '../model'
 import { IDateInterval, IResponse } from '@shared/model'
+import { dateToStringFormat } from '@shared/lib/date'
 // import { resetHours } from '@shared/lib/hours'
 
 const api = baseApiInstance
@@ -17,11 +18,9 @@ export const fetchTasks = createAsyncThunk(
     'tasks/fetchTasks',
     async (interval?: IDateInterval) => {
         const inter = interval
-            ? `?start=${(
+            ? `?start=${dateToStringFormat(
                   interval?.startDate ?? new Date()
-              ).toISOString()}&end=${(
-                  interval?.endDate ?? new Date()
-              ).toISOString()}`
+              )}&end=${dateToStringFormat(interval?.endDate ?? new Date())}`
             : ''
 
         // if (interval) {
@@ -36,6 +35,8 @@ export const fetchTasks = createAsyncThunk(
         // }
 
         const response = await api.get<IResponse<ITask[]>>(tasksPath + inter)
+
+        console.log(response.data)
 
         return response.data
 
@@ -107,20 +108,11 @@ export const setFavoriteTask = createAsyncThunk(
     async (data: { taskId: string; isFavorite: boolean }) => {
         const { taskId, isFavorite } = data
 
-        // const response = await api.patch<ITask>(`${tasksPath}?id=${taskId}&favorite=${isFavorite}`)
-        // return response.data
-
-        // const { taskId, isChecked } = data
-
-        const response = await api.patch<IResponse<ITask>>(
+        await api.patch<IResponse<ITask>>(
             `${tasksPath}?id=${taskId}&favorite=${isFavorite}`
         )
 
-        // Mock implementation - just return the id that was deleted
-        return response.data
-
-        // Mock implementation
-        // return { id: taskId, isFavorite }
+        return { id: taskId }
     }
 )
 
@@ -135,7 +127,7 @@ export const createTask = createAsyncThunk(
 
         const data: Partial<CreateTask> = {
             ...task,
-            expire_date: dateTime.toISOString(),
+            expire_date: dateToStringFormat(dateTime),
         }
         delete data.time
 
@@ -201,7 +193,7 @@ export const fetchCompletedTasks = async () => {
     const tasks: ITask[] = [
         {
             id: '25',
-            expire_date: startOfToday().toISOString(),
+            expire_date: dateToStringFormat(startOfToday()),
             title: 'Закончить задачу',
             description: 'Подготовить отчет',
             is_favorite: true,
