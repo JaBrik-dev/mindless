@@ -7,14 +7,12 @@ import useTrackerData from '@pages/emotions-tracker/lib/tracker/useTrackerData'
 import EmotionList from '../emotionList/EmotionList'
 import { MiniRoundedInput } from '@shared/ui'
 import dayjs from 'dayjs'
-import { useState } from 'react'
-import { AxiosError } from 'axios'
-import { IResponseError } from '@shared/model'
 import ErrorText from '../errorText/ErrorText'
+import { useErrors } from '@shared/lib/apiHooks'
 
-interface IErrors {
-    [key: string]: string[] | null
-}
+// interface IErrors {
+//     [key: string]: string[] | null
+// }
 
 function SummaryScreen() {
     const {
@@ -25,22 +23,15 @@ function SummaryScreen() {
         sendData,
     } = useTrackerData()
 
-    const [errors, setErrors] = useState<IErrors>({
-        date: null,
-        mood_id: null,
-        base_category_id: null,
-        emotion_ids: null,
-    })
+    const [handleErrors, errors] = useErrors()
 
     function handleSelectCategory(categoryId?: string) {
         setCategory(categoryId ?? null)
     }
 
     const handleSubmit = () => {
-        sendData().catch((error: AxiosError<IResponseError>) => {
-            if (error.response && error.response.data.errors) {
-                setErrors(error.response.data.errors)
-            }
+        sendData().catch((error) => {
+            handleErrors(error)
         })
     }
 

@@ -44,11 +44,15 @@ export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
 
 export const createHabit = createAsyncThunk(
     'habits/createHabit',
-    async (habit: { desired_number_of_injections: number; icon: string }) => {
-        const response = await _api.post<IResponse<IHabit>>(`${habitsPath}`, {
-            ...habit,
-            title: 'title',
-        })
+    async (habit: {
+        desired_number_of_injections: number
+        icon: string
+        title: string
+    }) => {
+        const response = await _api.post<IResponse<IHabit>>(
+            `${habitsPath}`,
+            habit
+        )
         return response.data
 
         // Mock implementation

@@ -11,6 +11,8 @@ import { createTask } from '@entities/task/api'
 import { useNavigate } from 'react-router'
 import { CreateTask } from '@entities/task/model'
 import { dateToStringFormat } from '@shared/lib/date'
+import { useErrors } from '@shared/lib/apiHooks'
+import ErrorText from '../errorText/ErrorText'
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
@@ -21,6 +23,8 @@ function TaskCreate() {
         string | undefined
     >()
     const [isFormValid, setIsFormValid] = useState(false)
+
+    const [handleErrors, errors] = useErrors()
 
     const dispatch = useAppDispatch()
 
@@ -39,13 +43,10 @@ function TaskCreate() {
     // Validate form inputs
     useEffect(() => {
         const isTitleValid = taskTitle.trim() !== ''
-        const isDescriptionValid = taskDescription.trim() !== ''
         const isTimeValid = selectedTime !== ''
         const isCategoryValid = !!selectedCategory
 
-        setIsFormValid(
-            isTitleValid && isDescriptionValid && isTimeValid && isCategoryValid
-        )
+        setIsFormValid(isTitleValid && isTimeValid && isCategoryValid)
     }, [taskTitle, taskDescription, selectedTime, selectedCategory])
 
     const navigate = useNavigate()
@@ -60,10 +61,12 @@ function TaskCreate() {
             category_id: selectedCategory!,
         }
 
-        dispatch(createTask(taskData)).then((data) => {
-            console.log(data)
-            navigate(-1)
-        })
+        dispatch(createTask(taskData))
+            .unwrap()
+            .then(() => {
+                navigate(-1)
+            })
+            .catch((error) => handleErrors(error))
         // Add code to dispatch a create task action here
     }, [
         taskTitle,
@@ -73,6 +76,7 @@ function TaskCreate() {
         selectedCategory,
         dispatch,
         navigate,
+        handleErrors,
     ])
 
     return (
@@ -94,6 +98,7 @@ function TaskCreate() {
                     value={taskTitle}
                     onChange={(e) => setTaskTitle(e.target.value)}
                 />
+                <ErrorText>{errors.title}</ErrorText>
                 <TextField
                     sx={{
                         mt: '17px',
@@ -106,6 +111,7 @@ function TaskCreate() {
                     value={taskDescription}
                     onChange={(e) => setTaskDescription(e.target.value)}
                 />
+                <ErrorText>{errors.description}</ErrorText>
             </Box>
             <Typography align="center" variant="h6">
                 Выберите категорию задачи
@@ -121,6 +127,7 @@ function TaskCreate() {
                 mt={'11px'}
             />
 
+            <ErrorText>{errors.category_id}</ErrorText>
             <Box
                 sx={{
                     display: 'flex',
@@ -138,6 +145,7 @@ function TaskCreate() {
                     onChange={handleTimeChange}
                 />
             </Box>
+            <ErrorText>{errors.expire_date}</ErrorText>
             <Box
                 sx={{
                     mt: '52px',

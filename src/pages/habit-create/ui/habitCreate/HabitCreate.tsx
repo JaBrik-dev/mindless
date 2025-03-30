@@ -9,12 +9,16 @@ import { useAppDispatch } from '@shared/lib/appHooks'
 import { createHabit } from '@entities/habit/api'
 
 import { useNavigate } from 'react-router'
+import { useErrors } from '@shared/lib/apiHooks'
+import ErrorText from '../errorText/ErrorText'
 
 function HabitCreate() {
     const [name, setName] = useState<string>('')
     const [category, setCategory] = useState<string>()
     const [finalCount, setFinalCount] = useState<number>()
     const [isAllFieldsFilled, setIsAllFieldsFilled] = useState(false)
+
+    const [handleErrors, errors] = useErrors()
 
     const dispatch = useAppDispatch()
 
@@ -41,11 +45,22 @@ function HabitCreate() {
                 createHabit({
                     desired_number_of_injections: finalCount!,
                     icon: category!,
+                    title: name,
                 })
             )
-            navigate(-1)
+                .unwrap()
+                .then(() => navigate(-1))
+                .catch((error) => handleErrors(error))
         }
-    }, [dispatch, finalCount, isAllFieldsFilled, navigate, category])
+    }, [
+        isAllFieldsFilled,
+        dispatch,
+        finalCount,
+        category,
+        name,
+        navigate,
+        handleErrors,
+    ])
 
     useEffect(() => {
         const isAllFieldsFilled = !!(name && category)
@@ -68,8 +83,12 @@ function HabitCreate() {
                     onChange={handleChange}
                     fullWidth
                 />
+                {errors.title ? <ErrorText>{errors.title}</ErrorText> : null}
 
                 <HabitCounter onCountChange={onCountChange} mt={'20px'} />
+                {errors.desired_number_of_injections ? (
+                    <ErrorText>{errors.desired_number_of_injections}</ErrorText>
+                ) : null}
 
                 <Typography mt={'24px'} align="center" variant="h6">
                     Выбирите иконку
@@ -79,6 +98,7 @@ function HabitCreate() {
                     mt={'24px'}
                     onSelectCategory={onSelectCategory}
                 />
+                {errors.icon ? <ErrorText>{errors.icon}</ErrorText> : null}
 
                 <Box
                     sx={{
