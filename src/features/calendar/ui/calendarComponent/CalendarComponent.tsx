@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import CalendarDayComponent from '../calendarDayComponent/CalendarDayComponent'
 import {
     addMonths,
+    addWeeks,
     getDaysInMonth,
     isMonday,
     isSameMonth,
@@ -10,6 +11,7 @@ import {
     startOfMonth,
     startOfWeek,
     subMonths,
+    subWeeks,
 } from 'date-fns'
 import { ColoredText } from './styles'
 import { resetHours } from '@shared/lib/hours'
@@ -122,6 +124,18 @@ function CalendarComponent({
         [onMonthChange]
     )
 
+    const handleChangeWeek = useCallback((direction: 'next' | 'prev') => {
+        setMonth((currMonth) => {
+            let week: Date = subWeeks(currMonth, 1)
+
+            if (direction === 'next') {
+                week = addWeeks(currMonth, 1)
+            }
+
+            return week
+        })
+    }, [])
+
     const handleSelectDate = useCallback(
         (date: Date) => {
             if (disabled) return
@@ -169,27 +183,26 @@ function CalendarComponent({
 
             const isPrevMonth = !isSameMonth(day, month)
 
+            const isDisabled =
+                (isPrevMonth && !isWeeklyCalendar) || disabled || !!selectedDay
+            const color = isDisabled
+                ? theme.palette.text.disabled + ' !important'
+                : undefined
+            const isDayActive = selectedDay ? true : false
+            const dayActiveColor = selectedDay ? selectedDay.color : undefined
+            const onDateSelect = isDisabled ? undefined : handleSelectDate
+
             return (
                 <Grid2 key={dayNumber} size={1.71428571429}>
                     <CalendarDayComponent
-                        disabled={isPrevMonth || disabled || !!selectedDay}
+                        disabled={isDisabled}
                         nobg={nobg}
                         date={day}
-                        color={
-                            isPrevMonth
-                                ? theme.palette.text.disabled + ' !important'
-                                : undefined
-                        }
+                        color={color}
                         contrastColor={contrastColor}
-                        isActive={selectedDay ? true : false}
-                        activeColor={
-                            selectedDay ? selectedDay.color : undefined
-                        }
-                        onSelectDate={
-                            isPrevMonth || disabled || !!selectedDay
-                                ? undefined
-                                : handleSelectDate
-                        }
+                        isActive={isDayActive}
+                        activeColor={dayActiveColor}
+                        onSelectDate={onDateSelect}
                     />
                 </Grid2>
             )
@@ -249,12 +262,24 @@ function CalendarComponent({
                             display={'flex'}
                         >
                             <ButtonWithIcon
-                                onClick={() => handleChangeMonth('prev')}
+                                onClick={() => {
+                                    if (isWeeklyCalendar) {
+                                        handleChangeWeek('prev')
+                                    } else {
+                                        handleChangeMonth('prev')
+                                    }
+                                }}
                             >
                                 <LeftArrow />
                             </ButtonWithIcon>
                             <ButtonWithIcon
-                                onClick={() => handleChangeMonth('next')}
+                                onClick={() => {
+                                    if (isWeeklyCalendar) {
+                                        handleChangeWeek('next')
+                                    } else {
+                                        handleChangeMonth('next')
+                                    }
+                                }}
                             >
                                 <RightArrow />
                             </ButtonWithIcon>

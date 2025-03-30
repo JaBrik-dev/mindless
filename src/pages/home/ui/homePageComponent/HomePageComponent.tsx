@@ -154,7 +154,6 @@ function HomePageComponent() {
             </Button>
             <Box mt={'24px'}>
                 <CalendarComponent
-                    withoutBtns
                     startDay={currDate}
                     onDateSelect={handleChangeSelectedDate}
                     width={'100%'}
