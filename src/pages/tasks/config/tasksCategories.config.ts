@@ -21,6 +21,7 @@ const tasksCategories: {
         filter: (date, isChecked) =>
             !isChecked &&
             isThisWeekRuLocale(date) &&
+            isAfter(date, new Date()) &&
             !isToday(date) &&
             !isTomorrow(date),
         id: '3',

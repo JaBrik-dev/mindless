@@ -2,9 +2,10 @@ import { IEmotionContainer } from '../model'
 import { emotionContainerPath } from '../config'
 import { baseApiInstance } from '@shared/api'
 import { IDateInterval, IResponse } from '@shared/model'
-import { endOfMonth, endOfWeek, startOfMonth, startOfWeek } from 'date-fns'
+import { endOfWeek, startOfWeek } from 'date-fns'
 import { tasksCategoriesPath } from '@entities/taskCategory/@x/emotionContainer'
-import { dateToStringFormat } from '@shared/lib/date'
+import { intervalToApiString } from '@shared/lib/date'
+import { resetHours } from '@shared/lib/hours'
 
 const _api = baseApiInstance
 
@@ -92,11 +93,7 @@ const mockWeeklyContainers = {
  * Fetch all emotion containers
  */
 export const fetchEmotionContainers = async (interval?: IDateInterval) => {
-    const inter = interval
-        ? `?start=${dateToStringFormat(
-              interval?.startDate ?? new Date()
-          )}&end=${dateToStringFormat(interval?.endDate ?? new Date())}`
-        : ''
+    const inter = intervalToApiString(interval)
 
     const response = await _api.get<IResponse<IEmotionContainer[]>>(
         `${emotionContainerPath}/history` + inter
@@ -112,12 +109,10 @@ export const fetchEmotionContainers = async (interval?: IDateInterval) => {
 export const fetchEmotionCategoryContainers = async (
     interval?: IDateInterval
 ) => {
-    const currDate = new Date()
+    const inter = intervalToApiString(interval)
 
     const response = await _api.get<IResponse<IEmotionContainer[]>>(
-        `${tasksCategoriesPath}/statistic?start=${dateToStringFormat(
-            interval?.startDate ?? startOfMonth(currDate)
-        )}&end=${dateToStringFormat(interval?.endDate ?? endOfMonth(currDate))}`
+        `${tasksCategoriesPath}/statistic` + inter
     )
     return response.data
 }
@@ -152,9 +147,10 @@ export const fetchEmotionContainersByDay = async (day: string) => {
  */
 export const fetchWeeklyEmotionContainers = async () => {
     const currDate = new Date()
+
     const response = await fetchEmotionContainers({
-        startDate: startOfWeek(currDate, { weekStartsOn: 2 }),
-        endDate: endOfWeek(currDate, { weekStartsOn: 1 }),
+        startDate: resetHours(startOfWeek(currDate, { weekStartsOn: 1 })),
+        endDate: resetHours(endOfWeek(currDate, { weekStartsOn: 1 })),
     })
 
     return response

@@ -10,12 +10,12 @@ import { SliderComponent, StatusRenderer } from '@shared/ui'
 import { TasksList } from '@widgets/task/ui'
 import MenuLayout from '@shared/ui/menuLayout/MenuLayout'
 
-import { getTasksStatus, getThisWeekTasks } from '@entities/task/model'
+import { getTasks, getTasksStatus } from '@entities/task/model'
 import { StateMachineStatuses } from '@shared/model'
 
 import { isSameDay } from 'date-fns'
 
-import AddButton from '@assets/icons/add-icon.svg?react'
+import AddIcon from '@assets/icons/add-icon.svg?react'
 import RightArrow from '@assets/icons/slider-icons/chevron-right.svg?react'
 
 import { useAppDispatch, useAppSelector } from '@shared/lib/appHooks'
@@ -28,7 +28,7 @@ import { Link } from 'react-router'
 import { resetHours } from '@shared/lib/hours'
 
 function HomePageComponent() {
-    const tasks = useAppSelector(getThisWeekTasks)
+    const tasks = useAppSelector(getTasks)
     const tasksStatus = useAppSelector(getTasksStatus)
     const habits = useAppSelector(getHabits)
     const habitsStatus = useAppSelector(getHabitsStatus)
@@ -68,16 +68,12 @@ function HomePageComponent() {
     }
 
     const filtredTasksByDate = useMemo(() => {
-        console.log(tasks)
-
         return tasks.filter(({ expire_date, is_checked }) => {
             const expireDate = new Date(expire_date)
-            console.log(expireDate, currDate)
+
             return (
-                isSameDay(
-                    resetHours(new Date(expire_date)),
-                    resetHours(currDate)
-                ) && !is_checked
+                isSameDay(resetHours(expireDate), resetHours(currDate)) &&
+                !is_checked
             )
         })
     }, [currDate, tasks])
@@ -99,7 +95,7 @@ function HomePageComponent() {
                         fontSize: '36px',
                     }}
                 >
-                    <AddButton />
+                    <AddIcon />
                 </IconButton>
 
                 {habitsStatus === StateMachineStatuses.Idle &&

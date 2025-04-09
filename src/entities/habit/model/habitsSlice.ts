@@ -1,4 +1,4 @@
-import { createHabit, fetchHabits } from '../api'
+import { createHabit, deleteHabit, fetchHabits } from '../api'
 
 import {
     IDefaultInitialSliceState,
@@ -47,6 +47,15 @@ const habitsSlice = createSlice({
                 const data = action.payload.data
 
                 state.data = [...state.data, data]
+            })
+            .addCase(deleteHabit.fulfilled, (state, action) => {
+                const deleteHabitId = action.payload.data.habit_id
+
+                const newHabits = state.data.filter(
+                    ({ id }) => id !== deleteHabitId
+                )
+
+                state.data = newHabits
             })
     },
 })

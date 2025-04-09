@@ -14,32 +14,6 @@ const _api = baseApiInstance
 export const fetchHabits = createAsyncThunk('habits/fetchHabits', async () => {
     const response = await _api.get<IResponse<IHabit[]>>(`${habitsPath}`)
     return response.data
-
-    // const habits: IHabit[] = [
-    //     {
-    //         id: '1',
-    //         desired_number_of_injections: 10,
-    //         current_number_of_injections: 1,
-    //         color: 'red',
-    //         icon: briefcase,
-    //     },
-    //     {
-    //         id: '2',
-    //         desired_number_of_injections: 10,
-    //         current_number_of_injections: 1,
-    //         color: 'red',
-    //         icon: briefcase,
-    //     },
-    //     {
-    //         id: '3',
-    //         desired_number_of_injections: 10,
-    //         current_number_of_injections: 1,
-    //         color: 'red',
-    //         icon: briefcase,
-    //     },
-    // ]
-
-    // return habits
 })
 
 export const createHabit = createAsyncThunk(
@@ -52,6 +26,16 @@ export const createHabit = createAsyncThunk(
         const response = await _api.post<IResponse<IHabit>>(
             `${habitsPath}`,
             habit
+        )
+        return response.data
+    }
+)
+
+export const deleteHabit = createAsyncThunk(
+    'habits/deleteHabit',
+    async (habitId: string) => {
+        const response = await _api.delete<IResponse<{ habit_id: string }>>(
+            `${habitsPath}?id=${habitId}`
         )
         return response.data
 

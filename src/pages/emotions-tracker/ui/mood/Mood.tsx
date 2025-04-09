@@ -11,8 +11,6 @@ interface IProps extends Omit<CheckboxProps, 'onClick'> {
 const moodSize = '98px'
 
 function Mood({ mood, onClick, ...props }: IProps) {
-    console.log(mood.color)
-
     return (
         <Box
             sx={{

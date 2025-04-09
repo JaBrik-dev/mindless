@@ -1,1 +1,6 @@
-export { fetchHabits, changeHabitCount, createHabit } from './habitsApi'
+export {
+    fetchHabits,
+    changeHabitCount,
+    createHabit,
+    deleteHabit,
+} from './habitsApi'

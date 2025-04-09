@@ -78,7 +78,7 @@ function MoodChooseScreen() {
                             justifyContent: 'center',
                             margin: '0 auto',
                             gap: '16px 42px',
-                            width: '70%',
+                            // width: '70%',
                             flexWrap: 'wrap',
                             mt: '32px',
                         }}

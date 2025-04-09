@@ -27,7 +27,7 @@ function EmotionsChooseScreen() {
     }, [dispatch, selectedMood])
 
     useEffect(() => {
-        if (!emotionsList.length || emotions.length) return
+        if (!emotionsList.length) return
 
         if (emotionsList.length > 0) {
             const emotions = emotionsList.map((emotion) => {
@@ -43,7 +43,8 @@ function EmotionsChooseScreen() {
 
             setEmotions(emotions)
         }
-    }, [emotions.length, emotionsList, selectedEmotions])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [emotionsList])
 
     const handleChooseEmotion = useCallback((emotionId: string) => {
         setEmotions((emotions) => {

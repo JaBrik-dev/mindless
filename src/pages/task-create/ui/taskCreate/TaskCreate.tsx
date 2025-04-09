@@ -13,12 +13,15 @@ import { CreateTask } from '@entities/task/model'
 import { dateToStringFormat } from '@shared/lib/date'
 import { useErrors } from '@shared/lib/apiHooks'
 import ErrorText from '../errorText/ErrorText'
+import dayjs from 'dayjs'
 
 function TaskCreate() {
     const [taskTitle, setTaskTitle] = useState('')
     const [taskDescription, setTaskDescription] = useState('')
-    const [selectedTime, setSelectedTime] = useState('')
     const [selectedDate, setSelectedDate] = useState<Date>(new Date())
+    const [selectedTime, setSelectedTime] = useState(() => {
+        return dayjs(selectedDate).format('HH:mm')
+    })
     const [selectedCategory, setSelectedCategory] = useState<
         string | undefined
     >()

@@ -17,7 +17,6 @@ function DatePicker({ selectedDate, onDateChange }: DatePickerProps) {
     // Sync internal state with external prop
     useEffect(() => {
         if (selectedDate) {
-            console.log(selectedDate)
             setPickedDate(selectedDate)
         }
     }, [selectedDate])

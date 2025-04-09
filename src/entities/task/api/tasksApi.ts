@@ -9,7 +9,7 @@ import icon from '@assets/icons/category-icons/briefcase.svg'
 
 import { CreateTask, ITask } from '../model'
 import { IDateInterval, IResponse } from '@shared/model'
-import { dateToStringFormat } from '@shared/lib/date'
+import { dateToStringFormat, intervalToApiString } from '@shared/lib/date'
 // import { resetHours } from '@shared/lib/hours'
 
 const api = baseApiInstance
@@ -17,11 +17,7 @@ const api = baseApiInstance
 export const fetchTasks = createAsyncThunk(
     'tasks/fetchTasks',
     async (interval?: IDateInterval) => {
-        const inter = interval
-            ? `?start=${dateToStringFormat(
-                  interval?.startDate ?? new Date()
-              )}&end=${dateToStringFormat(interval?.endDate ?? new Date())}`
-            : ''
+        const inter = intervalToApiString(interval)
 
         // if (interval) {
         //     const start = interval?.startDate ?? new Date()
@@ -35,8 +31,6 @@ export const fetchTasks = createAsyncThunk(
         // }
 
         const response = await api.get<IResponse<ITask[]>>(tasksPath + inter)
-
-        console.log(response.data)
 
         return response.data
 
