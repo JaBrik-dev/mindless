@@ -1,3 +1,3 @@
-const backendBaseUrl = 'https://savychk1.fvds.ru/api/v1/'
+const backendBaseUrl = 'https://adelamaratova1.fvds.ru/api/v1/'
 
 export default backendBaseUrl
