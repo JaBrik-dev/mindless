@@ -1,4 +1,4 @@
-import { Route, HashRouter as Router, Routes } from 'react-router'
+import { Navigate, Route, HashRouter as Router, Routes } from 'react-router'
 
 import { Container } from '@mui/material'
 
@@ -21,6 +21,7 @@ function RoutesProvider(/* { children }: IProps */) {
             <Container>
                 <Routes>
                     <Route element={<PrivateRoutes />}>
+                        <Route index element={<Navigate to="home" replace />} />
                         <Route path="home" element={<HomePageComponent />} />
                         <Route
                             path="emotions"

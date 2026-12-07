@@ -5,6 +5,7 @@ import RoutesProvider from './RoutesProvider'
 import AuthProvider from './AuthProvider'
 import { WebAppProvider } from '@vkruglikov/react-telegram-web-app'
 import ToastProvider from './ToastProvider'
+import DemoProvider from './DemoProvider'
 
 function GeneralProvider() {
     return (
@@ -14,7 +15,9 @@ function GeneralProvider() {
                     <AuthProvider>
                         <ReduxProvider>
                             <ToastProvider>
-                                <RoutesProvider />
+                                <DemoProvider>
+                                    <RoutesProvider />
+                                </DemoProvider>
                             </ToastProvider>
                         </ReduxProvider>
                     </AuthProvider>

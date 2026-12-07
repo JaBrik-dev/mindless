@@ -1,5 +1,13 @@
 # React + TypeScript + Vite
 
+## Demo mode
+
+The project includes a browser-only demo mode with seeded tasks, habits, categories, moods and emotions. It does not call the backend and persists changes in localStorage.
+
+Run with yarn dev:demo. Build with yarn build:demo and preview with yarn preview:demo.
+
+The demo indicator in the top-right corner includes a reset action that restores the original fixture data.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

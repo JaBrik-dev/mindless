@@ -4,9 +4,13 @@ import { getCookiesItem, resetCookiesAndReload } from '@shared/lib/cookies'
 import { IResponseError } from '@shared/model'
 
 import axios, { AxiosError } from 'axios'
+import { demoApiAdapter } from '../demoApiAdapter'
+
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
 
 const baseApiInstance = axios.create({
     baseURL: backendBaseUrl,
+    ...(isDemoMode ? { adapter: demoApiAdapter } : {}),
 })
 
 baseApiInstance.interceptors.request.use((config) => {

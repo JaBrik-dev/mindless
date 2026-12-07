@@ -21,7 +21,8 @@ const AuthContext = createContext<IAuthContext>({
 })
 
 function AuthProvider({ children }: IProps) {
-    const [isAuth, setIsAuth] = useState(false)
+    const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
+    const [isAuth, setIsAuth] = useState(isDemoMode)
 
     return (
         <AuthContext.Provider value={{ isAuth, setAuth: setIsAuth }}>
