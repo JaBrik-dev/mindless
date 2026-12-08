@@ -8,7 +8,7 @@ function getGradientFromColors(colors: string[]) {
             }%${comma}`
         }, '')
 
-        return gradientColors
+        return gradientColors.trim()
     }
 
     return colors[0] ?? ''
