@@ -7,20 +7,32 @@ import goodIcon from '@assets/icons/moods/good.svg'
 import normalIcon from '@assets/icons/moods/normal.svg'
 import sadIcon from '@assets/icons/moods/sad.svg'
 import terribleIcon from '@assets/icons/moods/terrible.svg'
+import academicHatIcon from '@assets/icons/habit-category-icons/academic-hat.svg'
+import airpodsIcon from '@assets/icons/habit-category-icons/airpods.svg'
+import alarmIcon from '@assets/icons/habit-category-icons/alarm.svg'
+import archiveIcon from '@assets/icons/habit-category-icons/archive.svg'
+import babyIcon from '@assets/icons/habit-category-icons/baby.svg'
+import bookIcon from '@assets/icons/habit-category-icons/book.svg'
+import dribbbleIcon from '@assets/icons/habit-category-icons/brand-dribbble.svg'
+import controllerIcon from '@assets/icons/habit-category-icons/controller.svg'
 import type { ITask } from '@entities/task/model'
 import type { ITaskCategory } from '@entities/taskCategory/model'
 import type { IHabit } from '@entities/habit/model'
+import type { IHabitCategory } from '@entities/habitCategory/model'
 import type { IMood, IMoodTrack } from '@entities/mood/model'
 import type { IEmotion } from '@entities/emotion/model'
 import type { IEmotionCalendar } from '@entities/emotionCalendar/model'
 import type { IEmotionContainer } from '@entities/emotionContainer/model'
 import type { IResponse } from '@shared/model'
 
-const STORAGE_KEY = 'mindless-demo-state'
+// v2: habit icons switched from emoji to SVG urls, old saved state is dropped
+const STORAGE_KEY = 'mindless-demo-state-v2'
+const LEGACY_STORAGE_KEYS = ['mindless-demo-state']
 interface DemoState {
     tasks: ITask[]
     taskCategories: ITaskCategory[]
     habits: IHabit[]
+    habitIcons: IHabitCategory[]
     moods: IMood[]
     emotions: Record<string, IEmotion[]>
     moodHistory: IMoodTrack[]
@@ -41,8 +53,19 @@ const createInitialState = (): DemoState => {
         { id: 'work', title: 'Работа', color: '#FF8696', icon: briefcaseIcon },
     ]
     const category = (id: string) => taskCategories.find((item) => item.id === id) ?? taskCategories[0]
+    const habitIcons: IHabitCategory[] = [
+        { id: 'book', icon: bookIcon },
+        { id: 'alarm', icon: alarmIcon },
+        { id: 'academic-hat', icon: academicHatIcon },
+        { id: 'airpods', icon: airpodsIcon },
+        { id: 'archive', icon: archiveIcon },
+        { id: 'baby', icon: babyIcon },
+        { id: 'brand-dribbble', icon: dribbbleIcon },
+        { id: 'controller', icon: controllerIcon },
+    ]
     return {
         taskCategories,
+        habitIcons,
         tasks: [
             { id: 'demo-task-today', expire_date: date(0, 18), title: 'Подготовить презентацию', description: 'Собрать финальные слайды для демонстрации', is_favorite: true, is_checked: false, base_category: category('work') },
             { id: 'demo-task-tomorrow', expire_date: date(1, 10), title: 'Запланировать неделю', description: 'Разложить задачи по приоритетам', is_favorite: false, is_checked: false, base_category: category('personal') },
@@ -51,8 +74,8 @@ const createInitialState = (): DemoState => {
             { id: 'demo-task-completed', expire_date: date(-1, 16), title: 'Разобрать входящие письма', description: 'Закрыть все срочные вопросы', is_favorite: false, is_checked: true, base_category: category('work') },
         ],
         habits: [
-            { id: 'demo-habit-water', desired_number_of_injections: 8, current_number_of_injections: 5, color: '#4397CC', icon: '💧' },
-            { id: 'demo-habit-reading', desired_number_of_injections: 1, current_number_of_injections: 1, color: '#B576C4', icon: '📚' },
+            { id: 'demo-habit-wakeup', desired_number_of_injections: 8, current_number_of_injections: 5, color: '#4397CC', icon: alarmIcon },
+            { id: 'demo-habit-reading', desired_number_of_injections: 1, current_number_of_injections: 1, color: '#B576C4', icon: bookIcon },
         ],
         moods: [
             { id: 'good', name: 'Отличное', color: '#E98900', icon: goodIcon },
@@ -97,7 +120,10 @@ const getState = () => {
     return state
 }
 const persist = () => { if (state) localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) }
-export const resetDemoData = () => { state = createInitialState(); localStorage.removeItem(STORAGE_KEY) }
+export const resetDemoData = () => {
+    state = createInitialState()
+    for (const key of [STORAGE_KEY, ...LEGACY_STORAGE_KEYS]) localStorage.removeItem(key)
+}
 const parseBody = (config: InternalAxiosRequestConfig) => {
     if (!config.data) return {} as Record<string, unknown>
     if (typeof config.data === 'string') {
@@ -130,11 +156,13 @@ const handleRequest = (config: InternalAxiosRequestConfig) => {
     if (path === '/base_categories' && method === 'get') return apiResponse(demo.taskCategories)
     if (path === '/base_categories' && method === 'post') {
         const category = { ...body, id: 'demo-category-' + Date.now() } as ITaskCategory
-        demo.taskCategories.push(category); persist(); return category
+        demo.taskCategories.push(category); persist(); return apiResponse(category)
     }
     if (path === '/habits' && method === 'get') return apiResponse(demo.habits)
     if (path === '/habits' && method === 'post') {
-        const habit: IHabit = { id: 'demo-habit-' + Date.now(), desired_number_of_injections: Number(body.desired_number_of_injections ?? 1), current_number_of_injections: 0, color: '#4397CC', icon: String(body.icon ?? '✨') }
+        // the client sends the id of the chosen icon, the backend answers with its url
+        const icon = (demo.habitIcons.find((item) => item.id === body.icon) ?? demo.habitIcons[0]).icon
+        const habit: IHabit = { id: 'demo-habit-' + Date.now(), desired_number_of_injections: Number(body.desired_number_of_injections ?? 1), current_number_of_injections: 0, color: '#4397CC', icon }
         demo.habits.push(habit); persist(); return apiResponse(habit)
     }
     if (path === '/habits' && method === 'delete') {
@@ -145,7 +173,7 @@ const handleRequest = (config: InternalAxiosRequestConfig) => {
         if (habit) habit.current_number_of_injections = Number(params.get('number_of_injections') ?? habit.current_number_of_injections)
         persist(); return apiResponse(habit ?? null)
     }
-    if (path === '/habits/icons' && method === 'get') return apiResponse([])
+    if (path === '/habits/icons' && method === 'get') return apiResponse(demo.habitIcons)
     if (path === '/emotions/mood/categories' && method === 'get') return apiResponse(demo.moods)
     if (path === '/emotions/statistic' && method === 'get') return apiResponse(demo.moodHistory)
     if (path === '/emotions/history' && method === 'get' && params.get('calendar') === 'true') return apiResponse(demo.emotionCalendar)
@@ -157,5 +185,7 @@ const handleRequest = (config: InternalAxiosRequestConfig) => {
 }
 export const demoApiAdapter: AxiosAdapter = async (config) => {
     await new Promise((resolve) => setTimeout(resolve, 200 + Math.round(Math.random() * 200)))
-    return makeResponse(config, handleRequest(config))
+    // Copy the data: Redux (Immer) deep-freezes what it stores, and sharing objects
+    // with the demo state would make every later mutation here throw.
+    return makeResponse(config, structuredClone(handleRequest(config)))
 }
