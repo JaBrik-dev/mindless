@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 
@@ -23,4 +23,8 @@ export default defineConfig({
             '@app': path.resolve(__dirname, './src/app'),
         },
     },
+    test: {
+        environment: 'jsdom',
+        setupFiles: './vitest.setup.ts',
+    }
 })

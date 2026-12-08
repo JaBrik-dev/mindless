@@ -175,6 +175,9 @@ const TaskComponent = memo(
                         icon={<StarIcon />}
                         checked={isFavoriteChecked}
                         onClick={handleToggleFavorite}
+                        inputProps={{
+                            "aria-label": "favorite-checkbox"
+                        }}
                         checkedIcon={<CheckedStarIcon />}
                     />
                     <Checkbox
@@ -185,6 +188,9 @@ const TaskComponent = memo(
                             },
                         }}
                         checked={isChecked}
+                        inputProps={{
+                            "aria-label": "task-complete-checkbox"
+                        }}
                         disabled={isDestroying}
                         onClick={handleToggleChecked}
                         checkedIcon={<PrimaryCheckboxChecked />}
